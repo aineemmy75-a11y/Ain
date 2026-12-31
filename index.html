@@ -4,129 +4,87 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ain Chat</title>
+<title>AIN CHAT</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f7fc;
-  color: #17243b;
-}
-header {
-  background: #1769e0;
-  color: white;
-  padding: 22px 18px;
-  border-radius: 0 0 22px 22px;
-}
-header h2 { margin: 0 0 8px; }
-header p { margin: 0; opacity: .9; }
-.search {
-  width: 100%;
-  padding: 14px;
-  border: 0;
-  border-radius: 12px;
-  margin-top: 20px;
-}
-.tabs {
-  display: flex;
-  justify-content: space-around;
-  padding: 18px 5px;
-  background: white;
-}
-.tabs span { font-weight: bold; }
-main { padding: 18px; }
-h3 { margin-top: 10px; }
-.contact {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: white;
-  padding: 13px;
-  border-radius: 14px;
-  margin-bottom: 12px;
-}
-.avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: #dce9ff;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-}
-.details { flex: 1; }
-.details p { margin: 5px 0 0; color: #77839a; font-size: 13px; }
-button {
-  border: 0;
-  border-radius: 9px;
-  padding: 10px;
-  color: white;
-  background: #1769e0;
-  margin-left: 3px;
-}
-footer {
-  display: flex;
-  justify-content: space-around;
-  padding: 17px;
-  background: white;
-  position: sticky;
-  bottom: 0;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#101426;color:white;font-family:Arial,sans-serif}
+header{background:#202b50;padding:22px;text-align:center}
+header h1{margin:0;color:#55d9ff;font-size:30px}
+header p{margin:7px 0 0;color:#ddd}
+nav{display:flex;justify-content:space-around;background:#19213b;padding:15px 4px}
+nav a{color:white;text-decoration:none;font-size:14px}
+main{padding:18px}
+h2{color:#55d9ff}
+.card{background:#202b50;padding:18px;border-radius:15px;margin:14px 0}
+button{background:#08a9e8;color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:bold;margin:5px;cursor:pointer}
+.green{background:#16a56b}
+.purple{background:#8255d9}
+.room{display:flex;justify-content:space-between;align-items:center}
+small{color:#b9c6e5}
+footer{text-align:center;padding:25px;color:#aaa}
 </style>
 </head>
 <body>
 <header>
-  <h2>💬 Ain Chat</h2>
-  <p>Connect with friends everywhere</p>
-  <input class="search" placeholder="Search friends...">
+<h1>💬 AIN CHAT</h1>
+<p>Together, Always ❤️</p>
 </header>
 
-<div class="tabs">
-  <span>Chats</span>
-  <span>Contacts</span>
-  <span>Calls</span>
+<nav>
+<a href="#home">Home</a>
+<a href="#rooms">Rooms</a>
+<a href="#friends">Friends</a>
+<a href="#profile">Profile</a>
+</nav>
+
+<main id="home">
+<h2>Welcome to AIN CHAT 👋</h2>
+<div class="card">
+<h3>🎙️ Voice & Video Calls</h3>
+<p>Connect with friends around the world.</p>
+<button onclick="alert('Calling will be connected in a later step.')">Start a Call</button>
 </div>
 
-<main>
-  <h3>My Contacts</h3>
+<section id="rooms">
+<h2>🌍 Group Voice Rooms</h2>
+<div class="card room">
+<div><b>Friendship Room ❤️</b><br><small>Meet new friends</small></div>
+<button class="green" onclick="alert('Room calling will be added in a later step.')">Join</button>
+</div>
+<div class="card room">
+<div><b>Music Lounge 🎵</b><br><small>Enjoy music together</small></div>
+<button class="green" onclick="alert('Room calling will be added in a later step.')">Join</button>
+</div>
+<div class="card room">
+<div><b>Love & Friendship 💕</b><br><small>Chat and make friends</small></div>
+<button class="green" onclick="alert('Room calling will be added in a later step.')">Join</button>
+</div>
+</section>
 
-  <div class="contact">
-    <div class="avatar">👨</div>
-    <div class="details">
-      <strong>John</strong>
-      <p>Available</p>
-    </div>
-    <button onclick="alert('Voice calling will be added next!')">📞</button>
-    <button onclick="alert('Video calling will be added next!')">📹</button>
-  </div>
+<section id="friends">
+<h2>🎁 Virtual Gifts</h2>
+<div class="card">
+<p>🌹 Rose &nbsp; ❤️ Heart &nbsp; 🧸 Teddy</p>
+<p>💎 Diamonds &nbsp; 👑 Crown</p>
+<small>Gift sending will be connected in a later step.</small>
+</div>
+</section>
 
-  <div class="contact">
-    <div class="avatar">👩</div>
-    <div class="details">
-      <strong>Sarah</strong>
-      <p>Available</p>
-    </div>
-    <button onclick="alert('Voice calling will be added next!')">📞</button>
-    <button onclick="alert('Video calling will be added next!')">📹</button>
-  </div>
+<section id="profile">
+<h2>👤 Your Profile</h2>
+<div class="card">
+<p>Welcome to your AIN CHAT profile.</p>
+<small>Your account and friends features will be added later.</small>
+</div>
+</section>
 
-  <div class="contact">
-    <div class="avatar">👨‍🦱</div>
-    <div class="details">
-      <strong>David</strong>
-      <p>Last seen recently</p>
-    </div>
-    <button onclick="alert('Voice calling will be added next!')">📞</button>
-    <button onclick="alert('Video calling will be added next!')">📹</button>
-  </div>
+<div class="card">
+<h3>🎵 Room Music</h3>
+<p>Admin music and YouTube controls will be added later.</p>
+<button class="purple" onclick="alert('Admin music controls coming soon.')">Music Controls</button>
+</div>
 </main>
 
-<footer>
-  <span>🏠 Home</span>
-  <span>💬 Chats</span>
-  <span>👥 Friends</span>
-  <span>👤 Profile</span>
-</footer>
+<footer>AIN CHAT © 2026 · Together, Always ❤️</footer>
 </body>
 </html>
