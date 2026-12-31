@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ain Chat</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fc;
+  color: #17243b;
+}
+header {
+  background: #1769e0;
+  color: white;
+  padding: 22px 18px;
+  border-radius: 0 0 22px 22px;
+}
+header h2 { margin: 0 0 8px; }
+header p { margin: 0; opacity: .9; }
+.search {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+.tabs {
+  display: flex;
+  justify-content: space-around;
+  padding: 18px 5px;
+  background: white;
+}
+.tabs span { font-weight: bold; }
+main { padding: 18px; }
+h3 { margin-top: 10px; }
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  padding: 13px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #dce9ff;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+.details { flex: 1; }
+.details p { margin: 5px 0 0; color: #77839a; font-size: 13px; }
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px;
+  color: white;
+  background: #1769e0;
+  margin-left: 3px;
+}
+footer {
+  display: flex;
+  justify-content: space-around;
+  padding: 17px;
+  background: white;
+  position: sticky;
+  bottom: 0;
+}
+</style>
+</head>
+<body>
+<header>
+  <h2>💬 Ain Chat</h2>
+  <p>Connect with friends everywhere</p>
+  <input class="search" placeholder="Search friends...">
+</header>
+
+<div class="tabs">
+  <span>Chats</span>
+  <span>Contacts</span>
+  <span>Calls</span>
+</div>
+
+<main>
+  <h3>My Contacts</h3>
+
+  <div class="contact">
+    <div class="avatar">👨</div>
+    <div class="details">
+      <strong>John</strong>
+      <p>Available</p>
+    </div>
+    <button onclick="alert('Voice calling will be added next!')">📞</button>
+    <button onclick="alert('Video calling will be added next!')">📹</button>
+  </div>
+
+  <div class="contact">
+    <div class="avatar">👩</div>
+    <div class="details">
+      <strong>Sarah</strong>
+      <p>Available</p>
+    </div>
+    <button onclick="alert('Voice calling will be added next!')">📞</button>
+    <button onclick="alert('Video calling will be added next!')">📹</button>
+  </div>
+
+  <div class="contact">
+    <div class="avatar">👨‍🦱</div>
+    <div class="details">
+      <strong>David</strong>
+      <p>Last seen recently</p>
+    </div>
+    <button onclick="alert('Voice calling will be added next!')">📞</button>
+    <button onclick="alert('Video calling will be added next!')">📹</button>
+  </div>
+</main>
+
+<footer>
+  <span>🏠 Home</span>
+  <span>💬 Chats</span>
+  <span>👥 Friends</span>
+  <span>👤 Profile</span>
+</footer>
+</body>
+</html>
