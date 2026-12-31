@@ -4,110 +4,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIN CHAT</title>
+<title>AIN CHAT ❤️</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101426;color:white;font-family:Arial,sans-serif}
-header{background:#202b50;padding:22px;text-align:center}
-header h1{margin:0;color:#55d9ff;font-size:30px}
-header p{margin:7px 0 0;color:#ddd}
-nav{display:flex;justify-content:space-around;background:#19213b;padding:15px 4px}
-nav a{color:white;text-decoration:none;font-size:14px}
-main{padding:18px}
-h2{color:#55d9ff}
-.card{background:#202b50;padding:18px;border-radius:15px;margin:14px 0}
-button{background:#08a9e8;color:white;border:0;border-radius:10px;padding:12px 17px;font-weight:bold;margin:5px;cursor:pointer}
-.green{background:#16a56b}
-.purple{background:#8255d9}
-.room{display:flex;justify-content:space-between;align-items:center}
-small{color:#b9c6e5}
-footer{text-align:center;padding:25px;color:#aaa}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #10152e;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 10px;
+  width: 100%;
+  color: white;
+  background: linear-gradient(120deg,#8055ff,#e83eaa);
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+#loginScreen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background:
+    linear-gradient(rgba(8,12,40,.65),rgba(8,12,40,.85)),
+    url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85")
+    center/cover no-repeat;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  text-align: center;
+  border-radius: 25px;
+  background: rgba(17,20,52,.92);
+  border: 1px solid #ffffff55;
+  box-shadow: 0 10px 45px #0009;
+}
+
+.logo {
+  width: 125px;
+  height: 125px;
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#ff4fa8,#754cff);
+  box-shadow: 0 0 30px #e64ebc;
+}
+
+.logo svg {
+  width: 90px;
+  height: 90px;
+}
+
+.brand {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  margin: 18px 0 5px;
+  background: linear-gradient(90deg,#fff,#ff8bd2,#a99aff);
+  color: transparent;
+  background-clip: text;
+}
+
+.tagline {
+  color: #dedcfb;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.google {
+  background: white;
+  color: #222;
+}
+
+#accountStatus {
+  font-size: 13px;
+  color: #ffd2ef;
+  overflow-wrap: anywhere;
+}
+
+#appScreen[hidden],
+#loginScreen[hidden] {
+  display: none;
+}
+
+header {
+  text-align: center;
+  padding: 25px;
+  background: linear-gradient(120deg,#37206f,#a52b83);
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 15px;
+  background: #171c3a;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+main {
+  max-width: 850px;
+  padding: 18px;
+  margin: auto;
+}
+
+.panel {
+  background: #20294e;
+  padding: 20px;
+  margin-bottom: 18px;
+  border-radius: 16px;
+}
+
+.room {
+  background: #303c68;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 12px;
+}
+
 </style>
 </head>
+
 <body>
+
+<section id="loginScreen">
+  <div class="login-card">
+
+    <div class="logo">
+      <svg viewBox="0 0 100 100" fill="none">
+        <path d="M50 87 C40 77 12 59 12 36 C12 12 40 8 50 28 C60 8 88 12 88 36 C88 59 60 77 50 87Z"
+          fill="white" opacity=".95"/>
+        <path d="M25 36 Q25 25 37 25 H49 Q61 25 61 36 V43 Q61 54 49 54 H40 L31 62 V54 Q25 51 25 43Z"
+          fill="#8c45d9"/>
+        <path d="M43 49 Q43 42 52 42 H64 Q76 42 76 53 V59 Q76 69 64 69 H57 L49 76 V68 Q43 65 43 59Z"
+          fill="#ed48a8"/>
+        <circle cx="36" cy="39" r="3" fill="white"/>
+        <circle cx="45" cy="39" r="3" fill="white"/>
+        <circle cx="54" cy="39" r="3" fill="white"/>
+        <circle cx="55" cy="55" r="2.5" fill="white"/>
+        <circle cx="64" cy="55" r="2.5" fill="white"/>
+      </svg>
+    </div>
+
+    <div class="brand">AIN CHAT</div>
+    <p class="tagline">
+      ❤️ Connect with the world<br>
+      Make friends • Share moments • Enjoy
+    </p>
+
+    <h3>Welcome! Let's connect.</h3>
+
+    <input id="email" type="email" placeholder="Your email">
+    <input id="password" type="password" placeholder="Your password">
+
+    <button id="register">Create Account</button>
+    <button id="login">Log In</button>
+    <button id="google" class="google">Continue with Google</button>
+
+    <p id="accountStatus">Join the AIN CHAT family today! ❤️</p>
+  </div>
+</section>
+
+<section id="appScreen" hidden>
+
 <header>
-<h1>💬 AIN CHAT</h1>
-<p>Together, Always ❤️</p>
+  <h1>❤️ AIN CHAT</h1>
+  <p>Connect • Chat • Share • Enjoy</p>
 </header>
 
 <nav>
-<a href="#home">Home</a>
-<a href="#rooms">Rooms</a>
-<a href="#friends">Friends</a>
-<a href="#profile">Profile</a>
+  <a href="#home">Home</a>
+  <a href="#rooms">Rooms</a>
+  <a href="#friends">Friends</a>
+  <a href="#profile">Profile</a>
 </nav>
 
-<main id="home">
-<h2>Welcome to AIN CHAT 👋</h2>
-<div class="card">
-<h3>🎙️ Voice & Video Calls</h3>
-<p>Connect with friends around the world.</p>
-<button onclick="alert('Calling will be connected in a later step.')">Start a Call</button>
-</div>
+<main>
 
-<section id="rooms">
-<h2>🌍 Group Voice Rooms</h2>
-<div class="card room">
-<div><b>Friendship Room ❤️</b><br><small>Meet new friends</small></div>
-<button class="green" onclick="alert('Room calling will be added in a later step.')">Join</button>
-</div>
-<div class="card room">
-<div><b>Music Lounge 🎵</b><br><small>Enjoy music together</small></div>
-<button class="green" onclick="alert('Room calling will be added in a later step.')">Join</button>
-</div>
-<div class="card room">
-<div><b>Love & Friendship 💕</b><br><small>Chat and make friends</small></div>
-<button class="green" onclick="alert('Room calling will be added in a later step.')">Join</button>
-</div>
+<section class="panel" id="home">
+  <h2>Welcome to AIN CHAT! 🎉</h2>
+  <p>Your world of friendship and conversations.</p>
 </section>
 
-<section id="friends">
-<h2>🎁 Virtual Gifts</h2>
-<div class="card">
-<p>🌹 Rose &nbsp; ❤️ Heart &nbsp; 🧸 Teddy</p>
-<p>💎 Diamonds &nbsp; 👑 Crown</p>
-<small>Gift sending will be connected in a later step.</small>
-</div>
+<section class="panel" id="rooms">
+  <h2>🎙️ Group Voice Rooms</h2>
+  <div class="room">
+    <h3>🌍 Friends Around the World</h3>
+    <p>Meet new people and make friends.</p>
+    <button onclick="alert('Real voice rooms are coming in a later development step!')">Join Room</button>
+  </div>
+  <div class="room">
+    <h3>🎵 Music & Fun</h3>
+    <p>Enjoy music with your friends.</p>
+    <button onclick="alert('Music rooms are coming soon!')">Join Room</button>
+  </div>
 </section>
 
-<section id="profile">
-<h2>👤 Your Profile</h2>
-<div class="card">
-<p>Welcome to your AIN CHAT profile.</p>
-<small>Your account and friends features will be added later.</small>
-</div>
+<section class="panel" id="friends">
+  <h2>👫 Friends</h2>
+  <p>Your friends and messages will appear here.</p>
 </section>
 
-<div class="card">
-<h3>🎵 Room Music</h3>
-<p>Admin music and YouTube controls will be added later.</p>
-<button class="purple" onclick="alert('Admin music controls coming soon.')">Music Controls</button>
-</div>
+<section class="panel">
+  <h2>🎁 Virtual Gifts</h2>
+  <p>Roses, hearts, teddy bears and diamonds.</p>
+  <p>Gift features are coming soon!</p>
+</section>
+
+<section class="panel" id="profile">
+  <h2>👤 Your Profile</h2>
+  <p id="userEmail"></p>
+  <button id="logout">Log Out</button>
+</section>
+
 </main>
-
-<footer>AIN CHAT © 2026 · Together, Always ❤️</footer>
-</body>
-<!-- AIN CHAT ACCOUNT SYSTEM -->
-<section id="account" style="background:#202b50;color:white;padding:20px;margin:20px;border-radius:15px;font-family:Arial;text-align:center;">
-  <h2>❤️ AIN CHAT ACCOUNT</h2>
-  <p>Create an account or log in to continue.</p>
-
-  <input id="email" type="email" placeholder="Your email"
-    style="padding:12px;width:90%;margin:8px;border-radius:8px;">
-
-  <input id="password" type="password" placeholder="Password"
-    style="padding:12px;width:90%;margin:8px;border-radius:8px;">
-
-  <button id="register">Create Account</button>
-  <button id="login">Log In</button>
-  <button id="google">Continue with Google</button>
-  <button id="logout" style="display:none;">Log Out</button>
-
-  <p id="accountStatus">Please log in to AIN CHAT.</p>
 </section>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
   getAuth,
@@ -136,12 +280,13 @@ const provider = new GoogleAuthProvider();
 const email = document.getElementById("email");
 const password = document.getElementById("password");
 const status = document.getElementById("accountStatus");
-const logout = document.getElementById("logout");
 
 document.getElementById("register").onclick = async () => {
   try {
-    await createUserWithEmailAndPassword(auth, email.value, password.value);
-    status.textContent = "Account created successfully!";
+    status.textContent = "Creating your account...";
+    await createUserWithEmailAndPassword(
+      auth, email.value, password.value
+    );
   } catch (error) {
     status.textContent = error.message;
   }
@@ -149,8 +294,10 @@ document.getElementById("register").onclick = async () => {
 
 document.getElementById("login").onclick = async () => {
   try {
-    await signInWithEmailAndPassword(auth, email.value, password.value);
-    status.textContent = "Welcome back!";
+    status.textContent = "Logging in...";
+    await signInWithEmailAndPassword(
+      auth, email.value, password.value
+    );
   } catch (error) {
     status.textContent = error.message;
   }
@@ -158,25 +305,28 @@ document.getElementById("login").onclick = async () => {
 
 document.getElementById("google").onclick = async () => {
   try {
+    status.textContent = "Opening Google...";
     await signInWithPopup(auth, provider);
-    status.textContent = "Google login successful!";
   } catch (error) {
     status.textContent = error.message;
   }
 };
 
-logout.onclick = () => signOut(auth);
+document.getElementById("logout").onclick = () => signOut(auth);
 
 onAuthStateChanged(auth, user => {
   if (user) {
-    status.textContent = "Logged in as " + user.email;
-    logout.style.display = "inline-block";
+    document.getElementById("loginScreen").hidden = true;
+    document.getElementById("appScreen").hidden = false;
+    document.getElementById("userEmail").textContent =
+      "Logged in as: " + (user.email || "Google user");
   } else {
-    status.textContent = "Please log in to AIN CHAT.";
-    logout.style.display = "none";
+    document.getElementById("loginScreen").hidden = false;
+    document.getElementById("appScreen").hidden = true;
   }
 });
-</script>
-</body>
 
+</script>
+
+</body>
 </html>
