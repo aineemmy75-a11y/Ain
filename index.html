@@ -87,4 +87,96 @@ footer{text-align:center;padding:25px;color:#aaa}
 
 <footer>AIN CHAT © 2026 · Together, Always ❤️</footer>
 </body>
+<!-- AIN CHAT ACCOUNT SYSTEM -->
+<section id="account" style="background:#202b50;color:white;padding:20px;margin:20px;border-radius:15px;font-family:Arial;text-align:center;">
+  <h2>❤️ AIN CHAT ACCOUNT</h2>
+  <p>Create an account or log in to continue.</p>
+
+  <input id="email" type="email" placeholder="Your email"
+    style="padding:12px;width:90%;margin:8px;border-radius:8px;">
+
+  <input id="password" type="password" placeholder="Password"
+    style="padding:12px;width:90%;margin:8px;border-radius:8px;">
+
+  <button id="register">Create Account</button>
+  <button id="login">Log In</button>
+  <button id="google">Continue with Google</button>
+  <button id="logout" style="display:none;">Log Out</button>
+
+  <p id="accountStatus">Please log in to AIN CHAT.</p>
+</section>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB4wW7cVfnMx0JnvBjviy8Y1snv4R3ByPM",
+  authDomain: "aine-e6aad.firebaseapp.com",
+  projectId: "aine-e6aad",
+  storageBucket: "aine-e6aad.firebasestorage.app",
+  messagingSenderId: "373259468392",
+  appId: "1:373259468392:web:a36154a958359dc0eb85dd",
+  measurementId: "G-WWBX8KXBSR"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const status = document.getElementById("accountStatus");
+const logout = document.getElementById("logout");
+
+document.getElementById("register").onclick = async () => {
+  try {
+    await createUserWithEmailAndPassword(auth, email.value, password.value);
+    status.textContent = "Account created successfully!";
+  } catch (error) {
+    status.textContent = error.message;
+  }
+};
+
+document.getElementById("login").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(auth, email.value, password.value);
+    status.textContent = "Welcome back!";
+  } catch (error) {
+    status.textContent = error.message;
+  }
+};
+
+document.getElementById("google").onclick = async () => {
+  try {
+    await signInWithPopup(auth, provider);
+    status.textContent = "Google login successful!";
+  } catch (error) {
+    status.textContent = error.message;
+  }
+};
+
+logout.onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, user => {
+  if (user) {
+    status.textContent = "Logged in as " + user.email;
+    logout.style.display = "inline-block";
+  } else {
+    status.textContent = "Please log in to AIN CHAT.";
+    logout.style.display = "none";
+  }
+});
+</script>
+</body>
+
 </html>
