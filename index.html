@@ -397,6 +397,8 @@ function cleanupCall(message,hideArea=true){
  localAudioMuted=false;updateMuteButton();
  activeCallId=null;callRole=null;pendingRemoteCandidates=[];localCandidateQueue=[];
  candidateWriteReady=false;remoteDescriptionReady=false;answerHandled=false;
+ // Always unlock both call buttons after a call ends, is rejected, or fails.
+ $("voiceCall").disabled=false;$("videoCall").disabled=false;
  if(hideArea)$("callArea").hidden=true;
  if(message)chatStatus(message);
 }
