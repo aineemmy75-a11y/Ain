@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,998 +5,516 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17112f">
 <title>AIN CHAT ❤️</title>
-
 <style>
 *{box-sizing:border-box}
 :root{--pink:#ed4ca8;--purple:#8655ff}
-
-body{
-  margin:0;font-family:Arial,sans-serif;color:white;
-  background:
-    radial-gradient(circle at 10% 10%,#512c78 0,transparent 35%),
-    radial-gradient(circle at 90% 80%,#65234f 0,transparent 35%),
-    linear-gradient(135deg,#100e25,#21143d,#15152f);
-  min-height:100vh;
-}
-button{
-  border:0;border-radius:13px;padding:13px 16px;color:white;
-  font-size:14px;font-weight:bold;
-  background:linear-gradient(120deg,var(--purple),var(--pink));
-  cursor:pointer;margin-top:8px;
-}
+body{margin:0;font-family:Arial,sans-serif;color:white;background:radial-gradient(circle at 10% 10%,#512c78 0,transparent 35%),radial-gradient(circle at 90% 80%,#65234f 0,transparent 35%),linear-gradient(135deg,#100e25,#21143d,#15152f);min-height:100vh}
+button{border:0;border-radius:13px;padding:13px 16px;color:white;font-size:14px;font-weight:bold;background:linear-gradient(120deg,var(--purple),var(--pink));cursor:pointer;margin-top:8px}
 button:disabled{opacity:.55;cursor:not-allowed}
-input{
-  width:100%;padding:14px;margin-top:10px;
-  border:1px solid #ffffff25;border-radius:12px;
-  font-size:15px;background:#ffffff12;color:white;outline:none;
-}
+input{width:100%;padding:14px;margin-top:10px;border:1px solid #ffffff25;border-radius:12px;font-size:15px;background:#ffffff12;color:white;outline:none}
 input::placeholder{color:#c9c2df}
-#loginScreen{
-  min-height:100vh;display:flex;align-items:center;
-  justify-content:center;padding:20px;
-  background:linear-gradient(#100e25bb,#100e25dd),
-  url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85") center/cover;
-}
-.login-card{
-  width:100%;max-width:420px;padding:28px;text-align:center;
-  border-radius:25px;background:#191632ed;
-  border:1px solid #ffffff25;box-shadow:0 20px 60px #0008;
-}
-.logo{
-  width:105px;height:105px;margin:auto;border-radius:50%;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--pink),var(--purple));
-  box-shadow:0 0 35px #d64bbd88;font-size:53px;
-}
-.brand{
-  font-size:34px;font-weight:900;letter-spacing:4px;margin:18px 0 5px;
-  background:linear-gradient(90deg,#fff,#ff8bd2,#b7a4ff);
-  color:transparent;background-clip:text;
-}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(#100e25bb,#100e25dd),url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85") center/cover}
+.login-card{width:100%;max-width:420px;padding:28px;text-align:center;border-radius:25px;background:#191632ed;border:1px solid #ffffff25;box-shadow:0 20px 60px #0008}
+.logo{width:105px;height:105px;margin:auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:0 0 35px #d64bbd88;font-size:53px}
+.brand{font-size:34px;font-weight:900;letter-spacing:4px;margin:18px 0 5px;background:linear-gradient(90deg,#fff,#ff8bd2,#b7a4ff);color:transparent;background-clip:text}
 .tagline{color:#ded8f7;line-height:1.6;font-size:14px}
 .google{background:white;color:#222}
 .google img{width:20px;vertical-align:middle;margin-right:9px}
-#accountStatus{font-size:13px;color:#ffd2ef;overflow-wrap:anywhere}
-
+#accountStatus{font-size:13px;color:#ffd2ef;overflow-wrap:anywhere;min-height:18px}
 [hidden]{display:none!important}
-
-header{
-  text-align:center;padding:25px 15px;
-  background:linear-gradient(120deg,#37206fdd,#a52b83dd);
-  border-bottom:1px solid #ffffff20;
-}
+header{text-align:center;padding:25px 15px;background:linear-gradient(120deg,#37206fdd,#a52b83dd);border-bottom:1px solid #ffffff20}
 header h1{margin:0;font-size:30px;letter-spacing:2px}
 header p{margin:8px 0 0;color:#f4dff5}
-nav{
-  display:flex;justify-content:center;gap:9px;flex-wrap:wrap;
-  padding:12px;background:#17132fef;position:sticky;top:0;
-  z-index:5;border-bottom:1px solid #ffffff18;
-}
-nav a{
-  color:white;text-decoration:none;padding:9px 12px;
-  border-radius:20px;background:#ffffff12;font-size:13px;
-}
+nav{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:12px;background:#17132fef;position:sticky;top:0;z-index:5;border-bottom:1px solid #ffffff18}
+nav a{color:white;text-decoration:none;padding:9px 12px;border-radius:20px;background:#ffffff12;font-size:13px}
 nav a:hover{background:#8b4fe8}
 main{max-width:900px;margin:auto;padding:17px}
-.panel{
-  background:linear-gradient(145deg,#29234bef,#201b3def);
-  border:1px solid #ffffff18;border-radius:19px;
-  padding:20px;margin-bottom:17px;box-shadow:0 12px 30px #0002;
-}
+.panel{background:linear-gradient(145deg,#29234bef,#201b3def);border:1px solid #ffffff18;border-radius:19px;padding:20px;margin-bottom:17px;box-shadow:0 12px 30px #0002}
 .panel h2{margin-top:0}
-.hero{
-  padding:28px 20px;background:linear-gradient(130deg,#7b3bd1,#d83e9c);
-  border-radius:17px;text-align:center;
-}
+.hero{padding:28px 20px;background:linear-gradient(130deg,#7b3bd1,#d83e9c);border-radius:17px;text-align:center}
 .hero h2{font-size:25px;margin:0 0 10px}
 .hero p{line-height:1.6}
-.feature-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;margin-top:15px;
-}
-.feature{
-  padding:17px 12px;text-align:center;border-radius:15px;
-  background:#ffffff10;border:1px solid #ffffff16;
-}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
+.feature{padding:17px 12px;text-align:center;border-radius:15px;background:#ffffff10;border:1px solid #ffffff16}
 .feature span{font-size:27px;display:block;margin-bottom:8px}
-.room,.friend-card{
-  background:#ffffff0d;border:1px solid #ffffff18;
-  border-radius:14px;padding:14px;margin-top:12px;overflow-wrap:anywhere;
-}
-.friend-card img,.avatar{
-  width:46px;height:46px;border-radius:50%;object-fit:cover;
-  vertical-align:middle;margin-right:10px;background:#7146a8;
-  display:inline-grid;place-items:center;
-}
+.room,.friend-card{background:#ffffff0d;border:1px solid #ffffff18;border-radius:14px;padding:14px;margin-top:12px;overflow-wrap:anywhere}
+.friend-card img,.avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:10px;background:#7146a8;display:inline-grid;place-items:center}
 .friend-card button{width:100%}
 .small-button{width:auto;margin:7px 5px 0 0}
 .secondary{background:#51496e}
 .danger{background:#a92d50}
 .message{color:#ffd2ef;font-size:14px;overflow-wrap:anywhere}
-#profilePhoto{
-  width:90px;height:90px;border-radius:50%;object-fit:cover;
-  display:none;margin:12px auto;border:3px solid var(--pink);
-}
+#profilePhoto{width:90px;height:90px;border-radius:50%;object-fit:cover;display:none;margin:12px auto;border:3px solid var(--pink)}
 #profile{text-align:center}
 #messages{background:linear-gradient(145deg,#2d1b52,#52234f)}
-#chatFriends,#chatWindow{
-  background:#ffffff0c;border:1px solid #ffffff20;
-  border-radius:16px;padding:14px;margin-top:12px;
-}
-#chatMessages{
-  height:340px;overflow-y:auto;padding:12px;border-radius:14px;
-  background:#17132f;display:flex;flex-direction:column;gap:10px;
-}
-.bubble{
-  max-width:82%;padding:11px 13px;border-radius:15px;
-  overflow-wrap:anywhere;line-height:1.4;background:#393253;
-  align-self:flex-start;
-}
-.bubble.mine{
-  background:linear-gradient(120deg,#7848dc,#c43d9b);
-  align-self:flex-end;
-}
+#chatFriends,#chatWindow{background:#ffffff0c;border:1px solid #ffffff20;border-radius:16px;padding:14px;margin-top:12px}
+#chatMessages{height:340px;overflow-y:auto;padding:12px;border-radius:14px;background:#17132f;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:82%;padding:11px 13px;border-radius:15px;overflow-wrap:anywhere;line-height:1.4;background:#393253;align-self:flex-start}
+.bubble.mine{background:linear-gradient(120deg,#7848dc,#c43d9b);align-self:flex-end}
 .bubble small{display:block;font-size:10px;opacity:.75;margin-top:5px}
 .chat-compose{display:flex;gap:8px;align-items:center;margin-top:10px}
 .chat-compose input{margin:0;min-width:0;flex:1}
 .chat-compose button{margin:0;white-space:nowrap}
-
 .call-buttons{display:flex;gap:12px;margin:18px 0}
-.call-buttons button{
-  flex:1;padding:16px 10px;border-radius:17px;font-size:14px;
-  font-weight:700;border:1px solid #ffffff30;box-shadow:0 7px 20px #0005;
-  transition:transform .2s,box-shadow .2s;
-}
+.call-buttons button{flex:1;padding:16px 10px;border-radius:17px;font-size:14px;font-weight:700;border:1px solid #ffffff30;box-shadow:0 7px 20px #0005;transition:transform .2s,box-shadow .2s}
 #voiceCall{background:linear-gradient(135deg,#7655ff,#a34cff)}
 #videoCall{background:linear-gradient(135deg,#ed43a5,#ff6b91)}
 .call-buttons button:hover{transform:translateY(-3px);box-shadow:0 10px 25px #0007}
-
-#callArea,#incomingCall{
-  padding:16px;margin-top:15px;border-radius:20px;
-  background:linear-gradient(145deg,#21183d,#40204f);
-  border:1px solid #ffffff25;text-align:center;
-}
+#callArea,#incomingCall{padding:16px;margin-top:15px;border-radius:20px;background:linear-gradient(145deg,#21183d,#40204f);border:1px solid #ffffff25;text-align:center}
 #incomingCall{border-color:#ed4ca8}
-#callArea video{
-  background:#100d20;border-radius:15px;object-fit:cover;
-}
+#callArea video{background:#100d20;border-radius:15px;object-fit:cover}
 #remoteVideo{width:100%;min-height:180px}
-#localVideo{
-  width:110px;height:145px;border:2px solid #ed4ca8;margin-top:10px;
-}
-#endCall{
-  background:linear-gradient(135deg,#ff304f,#b91643);
-  border-radius:15px;width:100%;
-}
+#localVideo{width:110px;height:145px;border:2px solid #ed4ca8;margin-top:10px}
+#endCall{background:linear-gradient(135deg,#ff304f,#b91643);border-radius:15px;width:100%}
 .empty{color:#c9c2e8;font-size:14px;padding:10px 0}
 footer{text-align:center;padding:25px;color:#bcb4d8;font-size:12px}
-
-@media(max-width:480px){
-  main{padding:12px}
-  .panel{padding:15px}
-  .feature-grid{grid-template-columns:1fr 1fr}
-  nav{gap:6px}
-  nav a{padding:8px 10px;font-size:12px}
-  #chatMessages{height:300px}
-  .call-buttons button{font-size:12px;padding:14px 6px}
-}
+#globalCallNotice{max-width:900px;margin:14px auto;padding:0 17px}
+@media(max-width:480px){main{padding:12px}.panel{padding:15px}.feature-grid{grid-template-columns:1fr 1fr}nav{gap:6px}nav a{padding:8px 10px;font-size:12px}#chatMessages{height:300px}.call-buttons button{font-size:12px;padding:14px 6px}}
 </style>
 </head>
-
 <body>
-
 <section id="loginScreen">
-<div class="login-card">
-  <div class="logo">💬</div>
-  <div class="brand">AIN CHAT</div>
+ <div class="login-card">
+  <div class="logo">💬</div><div class="brand">AIN CHAT</div>
   <p class="tagline">❤️ Connect with the world<br>Make friends • Share moments • Enjoy</p>
   <h3>Welcome! Let's connect.</h3>
-  <input id="email" type="email" placeholder="Your email">
-  <input id="password" type="password" placeholder="Your password">
-  <button id="register">Create Account</button>
-  <button id="login">Log In</button>
+  <input id="email" type="email" placeholder="Your email" autocomplete="email">
+  <input id="password" type="password" placeholder="Your password" autocomplete="current-password">
+  <button id="register">Create Account</button><button id="login">Log In</button>
   <button id="forgotPassword">🔐 Forgot Password?</button>
-  <button id="google" class="google">
-    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
-    Continue with Google
-  </button>
-  <p id="accountStatus">Join the AIN CHAT family today! ❤️</p>
-</div>
+  <button id="google" class="google"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">Continue with Google</button>
+  <p id="accountStatus" aria-live="polite">Join the AIN CHAT family today! ❤️</p>
+ </div>
 </section>
 
 <section id="appScreen" hidden>
-<header>
-  <h1>❤️ AIN CHAT</h1>
-  <p>Your people. Your conversations. Your world.</p>
-</header>
-<nav>
-  <a href="#home">Home</a>
-  <a href="#rooms">Rooms</a>
-  <a href="#friends">Friends</a>
-  <a href="#messages">Messages</a>
-  <a href="#profile">Profile</a>
-</nav>
-<main>
-
-<section class="panel" id="home">
-  <div class="hero">
-    <h2>Welcome to AIN CHAT! 🎉</h2>
-    <p>Meet new people, stay close to friends and make every conversation count.</p>
-  </div>
-  <div class="feature-grid">
-    <div class="feature"><span>🎙️</span>Voice Rooms</div>
-    <div class="feature"><span>💬</span>Private Chat</div>
-    <div class="feature"><span>👫</span>New Friends</div>
-    <div class="feature"><span>🎁</span>Virtual Gifts</div>
-  </div>
-</section>
-
-<section class="panel" id="rooms">
-  <h2>🎙️ Group Voice Rooms</h2>
-  <div class="room">
-    <h3>🌍 Friends Around the World</h3>
-    <p>Meet people and make new friends.</p>
-    <button class="roomInfo">Explore Room</button>
-  </div>
-  <div class="room">
-    <h3>🎵 Music & Fun</h3>
-    <p>Enjoy conversations and good company.</p>
-    <button class="roomInfo">Explore Room</button>
-  </div>
-  <p class="message">Live group calling is not connected yet.</p>
-</section>
-
-<section class="panel" id="friends">
-  <h2>👫 AIN CHAT Friends</h2>
-  <h3>Find New Friends</h3>
-  <input id="friendSearch" type="text" placeholder="Search by username">
-  <button id="searchFriends">🔍 Search Friends</button>
-  <div id="friendResults" aria-live="polite"></div>
-  <h3>📩 Friend Requests</h3>
-  <div id="friendRequests" aria-live="polite"></div>
-  <h3>❤️ My Friends</h3>
-  <div id="myFriends" aria-live="polite"></div>
-</section>
-
-<section class="panel" id="messages">
-  <h2>💬 Private Messages</h2>
-  <p class="message">Chat privately with your friends.</p>
-  <div id="chatFriends">
-    <p class="empty">Your accepted friends will appear here.</p>
-  </div>
-
-  <div id="chatWindow" hidden>
-    <button id="closeChat" class="small-button secondary">← Back to friends</button>
-    <h3 id="chatTitle">Conversation</h3>
-
-    <div class="call-buttons">
-      <button id="voiceCall">📞 Voice Call</button>
-      <button id="videoCall">📹 Video Call</button>
-    </div>
-
-    <div id="incomingCall" hidden>
-      <h3>📞 Incoming Call ❤️</h3>
-      <p id="incomingCaller">Someone is calling you...</p>
-      <button id="acceptCall">Accept ❤️</button>
-      <button id="rejectCall" class="danger">Reject</button>
-    </div>
-
-    <div id="callArea" hidden>
-      <p id="callStatus">Connecting...</p>
-      <video id="remoteVideo" autoplay playsinline></video>
-      <video id="localVideo" autoplay muted playsinline></video>
-      <button id="endCall">🔴 End Call</button>
-    </div>
-
+ <header><h1>❤️ AIN CHAT</h1><p>Your people. Your conversations. Your world.</p></header>
+ <nav><a href="#home">Home</a><a href="#rooms">Rooms</a><a href="#friends">Friends</a><a href="#messages">Messages</a><a href="#profile">Profile</a></nav>
+ <main>
+  <section class="panel" id="home"><div class="hero"><h2>Welcome to AIN CHAT! 🎉</h2><p>Meet new people, stay close to friends and make every conversation count.</p></div>
+   <div class="feature-grid"><div class="feature"><span>🎙️</span>Voice Rooms</div><div class="feature"><span>💬</span>Private Chat</div><div class="feature"><span>👫</span>New Friends</div><div class="feature"><span>🎁</span>Virtual Gifts</div></div>
+  </section>
+  <section class="panel" id="rooms"><h2>🎙️ Group Voice Rooms</h2>
+   <div class="room"><h3>🌍 Friends Around the World</h3><p>Meet people and make new friends.</p><button class="roomInfo">Explore Room</button></div>
+   <div class="room"><h3>🎵 Music & Fun</h3><p>Enjoy conversations and good company.</p><button class="roomInfo">Explore Room</button></div>
+   <p class="message">Live group calling is not connected yet.</p>
+  </section>
+  <section class="panel" id="friends"><h2>👫 AIN CHAT Friends</h2><h3>Find New Friends</h3>
+   <input id="friendSearch" type="text" placeholder="Search by username"><button id="searchFriends">🔍 Search Friends</button>
+   <div id="friendResults" aria-live="polite"></div><h3>📩 Friend Requests</h3><div id="friendRequests" aria-live="polite"></div>
+   <h3>❤️ My Friends</h3><div id="myFriends" aria-live="polite"></div>
+  </section>
+  <section class="panel" id="messages"><h2>💬 Private Messages</h2><p class="message">Chat privately with your friends.</p>
+   <div id="chatFriends"><p class="empty">Your accepted friends will appear here.</p></div>
+   <div id="chatWindow" hidden>
+    <button id="closeChat" class="small-button secondary">← Back to friends</button><h3 id="chatTitle">Conversation</h3>
+    <div class="call-buttons"><button id="voiceCall">📞 Voice Call</button><button id="videoCall">📹 Video Call</button></div>
     <div id="chatMessages" aria-live="polite"></div>
-    <div class="chat-compose">
-      <input id="messageInput" type="text" maxlength="2000" placeholder="Write a message...">
-      <button id="sendMessage">Send</button>
-    </div>
+    <div class="chat-compose"><input id="messageInput" type="text" maxlength="2000" placeholder="Write a message..."><button id="sendMessage">Send</button></div>
     <p id="chatStatus" class="message" aria-live="polite"></p>
-  </div>
+   </div>
+  </section>
+  <section class="panel" id="gifts"><h2>🎁 Virtual Gifts</h2><p>Send roses, hearts, teddy bears and diamonds.</p><p class="message">Virtual gifts and payments are coming soon.</p></section>
+  <section class="panel" id="profile"><h2>👤 Your Profile</h2><img id="profilePhoto" alt="Profile photo"><p id="profileName"></p><p id="userEmail"></p><button id="logout">Log Out</button></section>
+ </main>
+ <footer>AIN CHAT ❤️ Connect • Chat • Share • Enjoy</footer>
 </section>
 
-<section class="panel" id="gifts">
-  <h2>🎁 Virtual Gifts</h2>
-  <p>Send roses, hearts, teddy bears and diamonds.</p>
-  <p class="message">Virtual gifts and payments are coming soon.</p>
-</section>
-
-<section class="panel" id="profile">
-  <h2>👤 Your Profile</h2>
-  <img id="profilePhoto" alt="Profile photo">
-  <p id="profileName"></p>
-  <p id="userEmail"></p>
-  <button id="logout">Log Out</button>
-</section>
-
-</main>
-<footer>AIN CHAT ❤️ Connect • Chat • Share • Enjoy</footer>
-</section>
+<!-- Call alerts are outside the chat window so the recipient can see them from any page. -->
+<div id="globalCallNotice">
+ <div id="incomingCall" hidden>
+  <h3>📞 Incoming Call ❤️</h3><p id="incomingCaller">Someone is calling you...</p>
+  <button id="acceptCall">Accept ❤️</button><button id="rejectCall" class="danger">Reject</button>
+ </div>
+ <div id="callArea" hidden>
+  <p id="callStatus">Connecting...</p><video id="remoteVideo" autoplay playsinline></video>
+  <video id="localVideo" autoplay muted playsinline></video><button id="endCall">🔴 End Call</button>
+ </div>
+</div>
 
 <script type="module">
-
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
 import {
-  getAuth,createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,sendPasswordResetEmail,
-  GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged
+ getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,
+ GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
 import {
-  getFirestore,doc,getDoc,setDoc,serverTimestamp,
-  collection,query,where,getDocs,addDoc,updateDoc,limit,
-  onSnapshot,orderBy
+ getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,query,where,getDocs,
+ addDoc,updateDoc,limit,onSnapshot,orderBy
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const firebaseConfig={
-  apiKey:"AIzaSyB4wW7cVfnMx0JnvBjviy8Y1snv4R3ByPM",
-  authDomain:"aine-e6aad.firebaseapp.com",
-  projectId:"aine-e6aad",
-  storageBucket:"aine-e6aad.firebasestorage.app",
-  messagingSenderId:"373259468392",
-  appId:"1:373259468392:web:a36154a958359dc0eb85dd",
-  measurementId:"G-WWBX8KXBSR"
+ apiKey:"AIzaSyB4wW7cVfnMx0JnvBjviy8Y1snv4R3ByPM",
+ authDomain:"aine-e6aad.firebaseapp.com",
+ projectId:"aine-e6aad",
+ storageBucket:"aine-e6aad.firebasestorage.app",
+ messagingSenderId:"373259468392",
+ appId:"1:373259468392:web:a36154a958359dc0eb85dd",
+ measurementId:"G-WWBX8KXBSR"
 };
-
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 const provider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id);
 
-let currentUser=null;
-let activeConversation=null;
-let activeFriend=null;
-let stopMessages=null;
-let stopIncomingCalls=null;
+let currentUser=null,activeConversation=null,activeFriend=null,stopMessages=null,stopIncomingCalls=null;
+let peerConnection=null,localStream=null,remoteStream=null,activeCallId=null,callRole=null;
+let callDocUnsub=null,remoteCandidatesUnsub=null,incomingCallData=null;
+let pendingRemoteCandidates=[],localCandidateQueue=[],candidateWriteReady=false,remoteDescriptionReady=false,answerHandled=false;
+let authRun=0;
 
-let peerConnection=null;
-let localStream=null;
-let remoteStream=null;
-let activeCallId=null;
-let callRole=null;
-let callDocUnsub=null;
-let remoteCandidatesUnsub=null;
-let incomingCallData=null;
-let pendingRemoteCandidates=[];
-let localCandidateQueue=[];
-let candidateWriteReady=false;
-let remoteDescriptionReady=false;
-let answerHandled=false;
-
-const rtcConfig={
-  iceServers:[
-    {urls:"stun:stun.l.google.com:19302"},
-    {urls:"stun:stun1.l.google.com:19302"}
-  ]
-};
+const rtcConfig={iceServers:[
+ {urls:"stun:stun.l.google.com:19302"},
+ {urls:"stun:stun1.l.google.com:19302"}
+]};
 
 function status(message){$("accountStatus").textContent=message;}
 function chatStatus(message){$("chatStatus").textContent=message;}
-
-async function saveUserProfile(user){
-  const name=user.displayName||(user.email?user.email.split("@")[0]:"AIN CHAT User");
-  const privateRef=doc(db,"users",user.uid);
-  const old=await getDoc(privateRef);
-  const profile={
-    uid:user.uid,email:user.email||"",
-    displayName:name,photoURL:user.photoURL||""
-  };
-  if(!old.exists())profile.createdAt=serverTimestamp();
-  await setDoc(privateRef,profile,{merge:true});
-  await setDoc(doc(db,"publicProfiles",user.uid),{
-    uid:user.uid,displayName:name,
-    displayNameLower:name.toLowerCase(),
-    photoURL:user.photoURL||""
-  },{merge:true});
+function explainError(error){
+ const code=error?.code||"";
+ const messages={
+  "auth/invalid-email":"Please enter a valid email address.",
+  "auth/user-not-found":"No account was found with that email.",
+  "auth/wrong-password":"The password is incorrect.",
+  "auth/invalid-credential":"The email or password is incorrect.",
+  "auth/email-already-in-use":"This email already has an account. Please log in.",
+  "auth/weak-password":"Choose a password with at least 6 characters.",
+  "auth/network-request-failed":"Network problem. Check your internet connection.",
+  "auth/too-many-requests":"Too many attempts. Please wait and try again.",
+  "auth/popup-closed-by-user":"Google sign-in was closed before finishing.",
+  "auth/unauthorized-domain":"This website address is not authorised in Firebase Authentication."
+ };
+ return messages[code]||error?.message||"Something went wrong. Please try again.";
+}
+function setAuthButtons(disabled){
+ ["register","login","google","forgotPassword"].forEach(id=>$(id).disabled=disabled);
+}
+async function runAuthAction(label,action){
+ setAuthButtons(true);status(label);
+ try{await action();}
+ catch(e){console.error("Authentication error:",e);status(explainError(e));}
+ finally{setAuthButtons(false);}
 }
 
-$("register").onclick=async()=>{
-  try{
-    status("Creating your account...");
-    await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-  }catch(e){console.error(e);status(e.message);}
-};
+async function saveUserProfile(user){
+ const name=user.displayName||(user.email?user.email.split("@")[0]:"AIN CHAT User");
+ const profile={uid:user.uid,email:user.email||"",displayName:name,photoURL:user.photoURL||""};
+ const privateRef=doc(db,"users",user.uid);
+ const old=await getDoc(privateRef);
+ if(!old.exists())profile.createdAt=serverTimestamp();
+ await setDoc(privateRef,profile,{merge:true});
+ await setDoc(doc(db,"publicProfiles",user.uid),{
+  uid:user.uid,displayName:name,displayNameLower:name.toLowerCase(),photoURL:user.photoURL||""
+ },{merge:true});
+}
 
-$("login").onclick=async()=>{
-  try{
-    status("Logging in...");
-    await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-  }catch(e){console.error(e);status(e.message);}
-};
-
+$("register").onclick=()=>runAuthAction("Creating your account...",()=>createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value));
+$("login").onclick=()=>runAuthAction("Logging in...",()=>signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value));
 $("forgotPassword").onclick=async()=>{
-  const address=$("email").value.trim();
-  if(!address){status("Enter your email address first.");$("email").focus();return;}
-  try{
-    status("Sending password reset email...");
-    await sendPasswordResetEmail(auth,address);
-    status("❤️ Password reset link sent. Check your email.");
-  }catch(e){console.error(e);status("Unable to send reset email. Check your email.");}
+ const address=$("email").value.trim();
+ if(!address){status("Enter your email address first.");$("email").focus();return;}
+ await runAuthAction("Sending password reset email...",async()=>{
+  await sendPasswordResetEmail(auth,address);status("❤️ Password reset link sent. Check your email.");
+ });
 };
-
-$("google").onclick=async()=>{
-  try{status("Opening Google sign-in...");await signInWithPopup(auth,provider);}
-  catch(e){console.error(e);status(e.message);}
-};
-
+$("google").onclick=()=>runAuthAction("Opening Google sign-in...",()=>signInWithPopup(auth,provider));
 $("logout").onclick=async()=>{
-  if(activeCallId)await endCurrentCall();
-  await signOut(auth);
+ try{if(activeCallId)await endCurrentCall();await signOut(auth);}
+ catch(e){console.error(e);alert("Could not log out: "+explainError(e));}
 };
 
 function addText(parent,text,tag="p"){
-  const el=document.createElement(tag);
-  el.textContent=text;
-  parent.appendChild(el);
-  return el;
+ const el=document.createElement(tag);el.textContent=text;parent.appendChild(el);return el;
 }
-
 function makeFriendCard(profile){
-  const card=document.createElement("div");
-  card.className="friend-card";
-  if(profile.photoURL){
-    const img=document.createElement("img");
-    img.src=profile.photoURL;img.alt="";
-    card.appendChild(img);
-  }else{
-    const avatar=document.createElement("span");
-    avatar.className="avatar";avatar.textContent="👤";
-    card.appendChild(avatar);
-  }
-  addText(card,profile.displayName||"AIN CHAT User","strong");
-  return card;
+ const card=document.createElement("div");card.className="friend-card";
+ if(profile.photoURL){const img=document.createElement("img");img.src=profile.photoURL;img.alt="";card.appendChild(img);}
+ else{const avatar=document.createElement("span");avatar.className="avatar";avatar.textContent="👤";card.appendChild(avatar);}
+ addText(card,profile.displayName||"AIN CHAT User","strong");return card;
 }
 
-// SEARCH USERS
 $("searchFriends").onclick=async()=>{
-  const results=$("friendResults");
-  results.replaceChildren();
-  if(!currentUser)return;
-  const term=$("friendSearch").value.trim().toLowerCase();
-  if(term.length<2){addText(results,"Enter at least 2 letters.");return;}
-  addText(results,"Searching...");
-  try{
-    const q=query(collection(db,"publicProfiles"),
-      where("displayNameLower",">=",term),
-      where("displayNameLower","<=",term+"\uf8ff"),limit(10));
-    const snapshot=await getDocs(q);
-    results.replaceChildren();
-    if(snapshot.empty){addText(results,"No users found. Try another name.");return;}
-
-    for(const userDoc of snapshot.docs){
-      const profile=userDoc.data();
-      if(profile.uid===currentUser.uid)continue;
-      const card=makeFriendCard(profile);
-      const button=document.createElement("button");
-      button.textContent="❤️ Send Friend Request";
-      button.onclick=async()=>{
-        button.disabled=true;
-        try{
-          const existing=await getDocs(query(
-            collection(db,"friendRequests"),
-            where("fromUid","==",currentUser.uid),
-            where("toUid","==",profile.uid),
-            where("status","==","pending"),limit(1)
-          ));
-          if(!existing.empty){button.textContent="Request Already Sent";return;}
-          await addDoc(collection(db,"friendRequests"),{
-            fromUid:currentUser.uid,toUid:profile.uid,
-            status:"pending",createdAt:serverTimestamp()
-          });
-          button.textContent="Request Sent ❤️";
-        }catch(e){console.error(e);button.disabled=false;alert("Could not send request: "+e.message);}
-      };
-      card.appendChild(button);results.appendChild(card);
-    }
-    if(!results.children.length)addText(results,"No other users found.");
-  }catch(e){console.error(e);results.replaceChildren();addText(results,"Search failed: "+e.message);}
+ const results=$("friendResults");results.replaceChildren();
+ if(!currentUser)return;
+ const term=$("friendSearch").value.trim().toLowerCase();
+ if(term.length<2){addText(results,"Enter at least 2 letters.");return;}
+ addText(results,"Searching...");
+ try{
+  const q=query(collection(db,"publicProfiles"),where("displayNameLower",">=",term),where("displayNameLower","<=",term+"\uf8ff"),limit(10));
+  const snapshot=await getDocs(q);results.replaceChildren();
+  if(snapshot.empty){addText(results,"No users found. Try another name.");return;}
+  for(const userDoc of snapshot.docs){
+   const profile=userDoc.data();if(profile.uid===currentUser.uid)continue;
+   const card=makeFriendCard(profile),button=document.createElement("button");
+   button.textContent="❤️ Send Friend Request";
+   button.onclick=async()=>{
+    button.disabled=true;
+    try{
+     const existing=await getDocs(query(collection(db,"friendRequests"),where("fromUid","==",currentUser.uid),where("toUid","==",profile.uid),where("status","==","pending"),limit(1)));
+     if(!existing.empty){button.textContent="Request Already Sent";return;}
+     await addDoc(collection(db,"friendRequests"),{fromUid:currentUser.uid,toUid:profile.uid,status:"pending",createdAt:serverTimestamp()});
+     button.textContent="Request Sent ❤️";
+    }catch(e){console.error(e);button.disabled=false;alert("Could not send request: "+explainError(e));}
+   };
+   card.appendChild(button);results.appendChild(card);
+  }
+  if(!results.children.length)addText(results,"No other users found.");
+ }catch(e){console.error(e);results.replaceChildren();addText(results,"Search failed: "+explainError(e));}
 };
 
-// FRIEND REQUESTS
 async function loadFriendRequests(){
-  const container=$("friendRequests");
-  container.replaceChildren();
-  if(!currentUser)return;
-  try{
-    const requests=await getDocs(query(collection(db,"friendRequests"),
-      where("toUid","==",currentUser.uid),where("status","==","pending")));
-    if(requests.empty){addText(container,"No new friend requests.").className="empty";return;}
-
-    for(const requestDoc of requests.docs){
-      const request=requestDoc.data();
-      const sender=await getDoc(doc(db,"publicProfiles",request.fromUid));
-      const profile=sender.exists()?sender.data():{displayName:"AIN CHAT User"};
-      const card=makeFriendCard(profile);
-
-      const accept=document.createElement("button");
-      accept.textContent="Accept ❤️";
-      accept.onclick=async()=>{
-        accept.disabled=true;
-        try{await updateDoc(doc(db,"friendRequests",requestDoc.id),{status:"accepted"});await refreshFriends();}
-        catch(e){accept.disabled=false;alert("Could not accept request: "+e.message);}
-      };
-
-      const reject=document.createElement("button");
-      reject.textContent="Reject";reject.className="danger";
-      reject.onclick=async()=>{
-        reject.disabled=true;
-        try{await updateDoc(doc(db,"friendRequests",requestDoc.id),{status:"rejected"});await loadFriendRequests();}
-        catch(e){reject.disabled=false;alert("Could not reject request: "+e.message);}
-      };
-      card.append(accept,reject);container.appendChild(card);
-    }
-  }catch(e){console.error(e);addText(container,"Could not load requests: "+e.message);}
+ const container=$("friendRequests");container.replaceChildren();if(!currentUser)return;
+ try{
+  const requests=await getDocs(query(collection(db,"friendRequests"),where("toUid","==",currentUser.uid),where("status","==","pending")));
+  if(requests.empty){addText(container,"No new friend requests.").className="empty";return;}
+  for(const requestDoc of requests.docs){
+   const request=requestDoc.data(),sender=await getDoc(doc(db,"publicProfiles",request.fromUid));
+   const profile=sender.exists()?sender.data():{displayName:"AIN CHAT User"};
+   const card=makeFriendCard(profile),accept=document.createElement("button"),reject=document.createElement("button");
+   accept.textContent="Accept ❤️";
+   accept.onclick=async()=>{accept.disabled=true;try{await updateDoc(doc(db,"friendRequests",requestDoc.id),{status:"accepted"});await refreshFriends();}catch(e){accept.disabled=false;alert("Could not accept request: "+explainError(e));}};
+   reject.textContent="Reject";reject.className="danger";
+   reject.onclick=async()=>{reject.disabled=true;try{await updateDoc(doc(db,"friendRequests",requestDoc.id),{status:"rejected"});await loadFriendRequests();}catch(e){reject.disabled=false;alert("Could not reject request: "+explainError(e));}};
+   card.append(accept,reject);container.appendChild(card);
+  }
+ }catch(e){console.error(e);addText(container,"Could not load requests: "+explainError(e));}
 }
-
-// ACCEPTED FRIENDS
 async function getAcceptedFriends(){
-  const [sent,received]=await Promise.all([
-    getDocs(query(collection(db,"friendRequests"),
-      where("fromUid","==",currentUser.uid),where("status","==","accepted"))),
-    getDocs(query(collection(db,"friendRequests"),
-      where("toUid","==",currentUser.uid),where("status","==","accepted")))
-  ]);
-  const ids=new Set();
-  sent.forEach(item=>ids.add(item.data().toUid));
-  received.forEach(item=>ids.add(item.data().fromUid));
-  return [...ids];
+ const [sent,received]=await Promise.all([
+  getDocs(query(collection(db,"friendRequests"),where("fromUid","==",currentUser.uid),where("status","==","accepted"))),
+  getDocs(query(collection(db,"friendRequests"),where("toUid","==",currentUser.uid),where("status","==","accepted")))
+ ]);
+ const ids=new Set();sent.forEach(item=>ids.add(item.data().toUid));received.forEach(item=>ids.add(item.data().fromUid));return [...ids];
 }
-
 async function loadFriends(){
-  const container=$("myFriends");
-  container.replaceChildren();
-  if(!currentUser)return;
-  try{
-    const ids=await getAcceptedFriends();
-    if(!ids.length){addText(container,"Your friends will appear here.").className="empty";return;}
-    for(const id of ids){
-      const snap=await getDoc(doc(db,"publicProfiles",id));
-      if(snap.exists())container.appendChild(makeFriendCard(snap.data()));
-    }
-  }catch(e){console.error(e);addText(container,"Could not load friends: "+e.message);}
+ const container=$("myFriends");container.replaceChildren();if(!currentUser)return;
+ try{
+  const ids=await getAcceptedFriends();
+  if(!ids.length){addText(container,"Your friends will appear here.").className="empty";return;}
+  for(const id of ids){const snap=await getDoc(doc(db,"publicProfiles",id));if(snap.exists())container.appendChild(makeFriendCard(snap.data()));}
+ }catch(e){console.error(e);addText(container,"Could not load friends: "+explainError(e));}
 }
-
 async function loadChatFriends(){
-  const container=$("chatFriends");
-  container.replaceChildren();
-  if(!currentUser)return;
-  try{
-    const ids=await getAcceptedFriends();
-    if(!ids.length){addText(container,"Add friends and accept requests to start chatting.").className="empty";return;}
-    for(const id of ids){
-      const snap=await getDoc(doc(db,"publicProfiles",id));
-      if(!snap.exists())continue;
-      const profile=snap.data();
-      const card=makeFriendCard(profile);
-      const button=document.createElement("button");
-      button.textContent="💬 Open Chat";
-      button.onclick=()=>openChat(profile);
-      card.appendChild(button);container.appendChild(card);
-    }
-  }catch(e){console.error(e);addText(container,"Could not load chat friends: "+e.message);}
+ const container=$("chatFriends");container.replaceChildren();if(!currentUser)return;
+ try{
+  const ids=await getAcceptedFriends();
+  if(!ids.length){addText(container,"Add friends and accept requests to start chatting.").className="empty";return;}
+  for(const id of ids){
+   const snap=await getDoc(doc(db,"publicProfiles",id));if(!snap.exists())continue;
+   const profile=snap.data(),card=makeFriendCard(profile),button=document.createElement("button");
+   button.textContent="💬 Open Chat";button.onclick=()=>openChat(profile);card.appendChild(button);container.appendChild(card);
+  }
+ }catch(e){console.error(e);addText(container,"Could not load chat friends: "+explainError(e));}
 }
+async function refreshFriends(){await Promise.all([loadFriendRequests(),loadFriends(),loadChatFriends()]);}
 
-async function refreshFriends(){
-  await Promise.all([loadFriendRequests(),loadFriends(),loadChatFriends()]);
-}
-
-// PRIVATE CHAT
 async function openChat(friend){
-  if(!currentUser)return;
-  if(stopMessages){stopMessages();stopMessages=null;}
-  const ids=[currentUser.uid,friend.uid].sort();
-  const conversationId=ids.join("_");
-  activeConversation=conversationId;
-  activeFriend=friend;
-  $("chatWindow").hidden=false;
-  $("chatTitle").textContent="💬 "+(friend.displayName||"Friend");
-  $("chatMessages").replaceChildren();
-  $("callArea").hidden=true;
-  chatStatus("Opening conversation...");
-
-  try{
-    const conversationRef=doc(db,"conversations",conversationId);
-    await setDoc(conversationRef,{participantIds:ids,updatedAt:serverTimestamp()},{merge:true});
-    const messagesQuery=query(
-      collection(db,"conversations",conversationId,"messages"),
-      orderBy("createdAt","asc"),limit(100)
-    );
-    stopMessages=onSnapshot(messagesQuery,snapshot=>{
-      const area=$("chatMessages");area.replaceChildren();
-      snapshot.forEach(messageDoc=>{
-        const message=messageDoc.data();
-        const bubble=document.createElement("div");
-        bubble.className="bubble"+(message.senderUid===currentUser.uid?" mine":"");
-        addText(bubble,message.text||"");
-        const time=document.createElement("small");
-        time.textContent=message.createdAt?.toDate
-          ?message.createdAt.toDate().toLocaleString():"Sending...";
-        bubble.appendChild(time);area.appendChild(bubble);
-      });
-      area.scrollTop=area.scrollHeight;
-      chatStatus(snapshot.empty?"Say hello! ❤️":"");
-    },error=>{console.error(error);chatStatus("Unable to load messages. Check Firestore rules.");});
-  }catch(e){console.error(e);chatStatus("Could not open chat: "+e.message);}
+ if(!currentUser)return;
+ if(stopMessages){stopMessages();stopMessages=null;}
+ const ids=[currentUser.uid,friend.uid].sort(),conversationId=ids.join("_");
+ activeConversation=conversationId;activeFriend=friend;$("chatWindow").hidden=false;
+ $("chatTitle").textContent="💬 "+(friend.displayName||"Friend");$("chatMessages").replaceChildren();chatStatus("Opening conversation...");
+ try{
+  await setDoc(doc(db,"conversations",conversationId),{participantIds:ids,updatedAt:serverTimestamp()},{merge:true});
+  const messagesQuery=query(collection(db,"conversations",conversationId,"messages"),orderBy("createdAt","asc"),limit(100));
+  stopMessages=onSnapshot(messagesQuery,snapshot=>{
+   const area=$("chatMessages");area.replaceChildren();
+   snapshot.forEach(messageDoc=>{
+    const message=messageDoc.data(),bubble=document.createElement("div");
+    bubble.className="bubble"+(message.senderUid===currentUser.uid?" mine":"");addText(bubble,message.text||"");
+    const time=document.createElement("small");time.textContent=message.createdAt?.toDate?message.createdAt.toDate().toLocaleString():"Sending...";
+    bubble.appendChild(time);area.appendChild(bubble);
+   });
+   area.scrollTop=area.scrollHeight;chatStatus(snapshot.empty?"Say hello! ❤️":"");
+  },error=>{console.error(error);chatStatus("Unable to load messages: "+explainError(error));});
+ }catch(e){console.error(e);chatStatus("Could not open chat: "+explainError(e));}
 }
-
 async function sendCurrentMessage(){
-  const text=$("messageInput").value.trim();
-  if(!text||!activeConversation||!currentUser)return;
-  const button=$("sendMessage");button.disabled=true;
-  try{
-    await addDoc(collection(db,"conversations",activeConversation,"messages"),{
-      text,senderUid:currentUser.uid,createdAt:serverTimestamp()
-    });
-    await setDoc(doc(db,"conversations",activeConversation),{updatedAt:serverTimestamp()},{merge:true});
-    $("messageInput").value="";chatStatus("");
-  }catch(e){console.error(e);chatStatus("Message could not be sent: "+e.message);}
-  finally{button.disabled=false;}
+ const messageText=$("messageInput").value.trim();if(!messageText||!activeConversation||!currentUser)return;
+ const button=$("sendMessage");button.disabled=true;
+ try{
+  await addDoc(collection(db,"conversations",activeConversation,"messages"),{text:messageText,senderUid:currentUser.uid,createdAt:serverTimestamp()});
+  await setDoc(doc(db,"conversations",activeConversation),{updatedAt:serverTimestamp()},{merge:true});
+  $("messageInput").value="";chatStatus("");
+ }catch(e){console.error(e);chatStatus("Message could not be sent: "+explainError(e));}
+ finally{button.disabled=false;}
 }
 $("sendMessage").onclick=sendCurrentMessage;
-$("messageInput").addEventListener("keydown",event=>{
-  if(event.key==="Enter")sendCurrentMessage();
-});
+$("messageInput").addEventListener("keydown",event=>{if(event.key==="Enter")sendCurrentMessage();});
 
-// CALLING HELPERS
 function showCallStatus(message){$("callStatus").textContent=message;}
-
-function stopCallListeners(){
-  if(callDocUnsub){callDocUnsub();callDocUnsub=null;}
-  if(remoteCandidatesUnsub){remoteCandidatesUnsub();remoteCandidatesUnsub=null;}
-}
-
+function stopCallListeners(){if(callDocUnsub){callDocUnsub();callDocUnsub=null;}if(remoteCandidatesUnsub){remoteCandidatesUnsub();remoteCandidatesUnsub=null;}}
 function cleanupCall(message,hideArea=true){
-  stopCallListeners();
-  if(peerConnection){peerConnection.ontrack=null;peerConnection.onicecandidate=null;peerConnection.close();peerConnection=null;}
-  if(localStream){localStream.getTracks().forEach(track=>track.stop());localStream=null;}
-  if(remoteStream){remoteStream.getTracks().forEach(track=>track.stop());remoteStream=null;}
-  $("localVideo").srcObject=null;
-  $("remoteVideo").srcObject=null;
-  activeCallId=null;callRole=null;
-  pendingRemoteCandidates=[];localCandidateQueue=[];
-  candidateWriteReady=false;remoteDescriptionReady=false;answerHandled=false;
-  if(hideArea)$("callArea").hidden=true;
-  if(message)chatStatus(message);
+ stopCallListeners();
+ if(peerConnection){peerConnection.ontrack=null;peerConnection.onicecandidate=null;peerConnection.close();peerConnection=null;}
+ if(localStream){localStream.getTracks().forEach(track=>track.stop());localStream=null;}
+ if(remoteStream){remoteStream.getTracks().forEach(track=>track.stop());remoteStream=null;}
+ $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;
+ activeCallId=null;callRole=null;pendingRemoteCandidates=[];localCandidateQueue=[];
+ candidateWriteReady=false;remoteDescriptionReady=false;answerHandled=false;
+ if(hideArea)$("callArea").hidden=true;
+ if(message)chatStatus(message);
 }
-
 async function writeIceCandidate(candidate){
-  if(!activeCallId||!callRole)return;
-  const folder=callRole==="caller"?"callerCandidates":"calleeCandidates";
-  const candidateData={
-    candidate:candidate.candidate,
-    sdpMid:candidate.sdpMid,
-    sdpMLineIndex:candidate.sdpMLineIndex
-  };
-  await addDoc(collection(db,"calls",activeCallId,folder),candidateData);
+ if(!activeCallId||!callRole)return;
+ const folder=callRole==="caller"?"callerCandidates":"calleeCandidates";
+ await addDoc(collection(db,"calls",activeCallId,folder),{candidate:candidate.candidate,sdpMid:candidate.sdpMid,sdpMLineIndex:candidate.sdpMLineIndex});
 }
-
 async function flushLocalCandidates(){
-  const queued=[...localCandidateQueue];
-  localCandidateQueue=[];
-  for(const candidate of queued){
-    try{await writeIceCandidate(candidate);}
-    catch(e){console.error("Could not send connection candidate:",e);}
-  }
+ const queued=[...localCandidateQueue];localCandidateQueue=[];
+ for(const candidate of queued){try{await writeIceCandidate(candidate);}catch(e){console.error("Could not send ICE candidate:",e);}}
 }
-
 async function flushRemoteCandidates(){
-  if(!remoteDescriptionReady||!peerConnection)return;
-  const queued=[...pendingRemoteCandidates];
-  pendingRemoteCandidates=[];
-  for(const candidate of queued){
-    try{await peerConnection.addIceCandidate(candidate);}
-    catch(e){console.error("Could not add connection candidate:",e);}
-  }
+ if(!remoteDescriptionReady||!peerConnection)return;
+ const queued=[...pendingRemoteCandidates];pendingRemoteCandidates=[];
+ for(const candidate of queued){try{await peerConnection.addIceCandidate(candidate);}catch(e){console.error("Could not add ICE candidate:",e);}}
 }
-
 function createPeerConnection(){
-  peerConnection=new RTCPeerConnection(rtcConfig);
-  remoteStream=new MediaStream();
+ peerConnection=new RTCPeerConnection(rtcConfig);remoteStream=new MediaStream();$("remoteVideo").srcObject=remoteStream;
+ if(localStream)localStream.getTracks().forEach(track=>peerConnection.addTrack(track,localStream));
+ peerConnection.ontrack=event=>{
+  const streams=event.streams||[];
+  if(streams[0])streams[0].getTracks().forEach(track=>{if(!remoteStream.getTracks().some(t=>t.id===track.id))remoteStream.addTrack(track);});
+  else if(event.track&&!remoteStream.getTracks().some(t=>t.id===event.track.id))remoteStream.addTrack(event.track);
   $("remoteVideo").srcObject=remoteStream;
-
-  if(localStream){
-    localStream.getTracks().forEach(track=>peerConnection.addTrack(track,localStream));
-  }
-
-  peerConnection.ontrack=event=>{
-    event.streams[0].getTracks().forEach(track=>{
-      if(!remoteStream.getTracks().some(t=>t.id===track.id)){
-        remoteStream.addTrack(track);
-      }
-    });
-    $("remoteVideo").srcObject=remoteStream;
-  };
-
-  peerConnection.onicecandidate=event=>{
-    if(!event.candidate)return;
-    if(candidateWriteReady){
-      writeIceCandidate(event.candidate).catch(e=>console.error("ICE send error:",e));
-    }else{
-      localCandidateQueue.push(event.candidate);
-    }
-  };
-
-  peerConnection.onconnectionstatechange=()=>{
-    if(!peerConnection)return;
-    const state=peerConnection.connectionState;
-    if(state==="connected")showCallStatus("❤️ Connected. Enjoy your call!");
-    if(state==="connecting")showCallStatus("Connecting your call...");
-    if(state==="disconnected")showCallStatus("Connection interrupted. Trying to reconnect...");
-    if(state==="failed")showCallStatus("Connection failed. Your network may need a TURN server.");
-  };
+ };
+ peerConnection.onicecandidate=event=>{
+  if(!event.candidate)return;
+  if(candidateWriteReady)writeIceCandidate(event.candidate).catch(e=>console.error("ICE send error:",e));
+  else localCandidateQueue.push(event.candidate);
+ };
+ peerConnection.onconnectionstatechange=()=>{
+  if(!peerConnection)return;
+  const state=peerConnection.connectionState;
+  if(state==="connected")showCallStatus("❤️ Connected. Enjoy your call!");
+  if(state==="connecting")showCallStatus("Connecting your call...");
+  if(state==="disconnected")showCallStatus("Connection interrupted. Trying to reconnect...");
+  if(state==="failed")showCallStatus("Connection failed. Mobile networks may require a TURN server.");
+ };
 }
-
 function listenForRemoteCandidates(folder){
-  const ref=collection(db,"calls",activeCallId,folder);
-  remoteCandidatesUnsub=onSnapshot(ref,snapshot=>{
-    snapshot.docChanges().forEach(change=>{
-      if(change.type!=="added")return;
-      const data=change.doc.data();
-      const candidate=new RTCIceCandidate(data);
-      if(remoteDescriptionReady&&peerConnection){
-        peerConnection.addIceCandidate(candidate).catch(e=>console.error(e));
-      }else{
-        pendingRemoteCandidates.push(candidate);
-      }
-    });
-  },error=>console.error("Candidate listener error:",error));
+ const ref=collection(db,"calls",activeCallId,folder);
+ remoteCandidatesUnsub=onSnapshot(ref,snapshot=>{
+  snapshot.docChanges().forEach(change=>{
+   if(change.type!=="added")return;
+   const candidate=new RTCIceCandidate(change.doc.data());
+   if(remoteDescriptionReady&&peerConnection)peerConnection.addIceCandidate(candidate).catch(e=>console.error("ICE receive error:",e));
+   else pendingRemoteCandidates.push(candidate);
+  });
+ },error=>{console.error("Candidate listener error:",error);chatStatus("Call connection signal error: "+explainError(error));});
 }
-
 function listenToCallDocument(){
-  const ref=doc(db,"calls",activeCallId);
-  callDocUnsub=onSnapshot(ref,async snapshot=>{
-    if(!snapshot.exists())return;
-    const data=snapshot.data();
-
-    if(data.status==="rejected"){
-      cleanupCall("Your call was declined.");
-      return;
-    }
-    if(data.status==="ended"){
-      cleanupCall("The call has ended.");
-      return;
-    }
-
-    if(callRole==="caller"&&data.answer&&!answerHandled){
-      answerHandled=true;
-      try{
-        await peerConnection.setRemoteDescription(new RTCSessionDescription(data.answer));
-        remoteDescriptionReady=true;
-        await flushRemoteCandidates();
-        showCallStatus("The other person accepted. Connecting...");
-      }catch(e){
-        console.error(e);
-        cleanupCall("Could not connect the call. Please try again.");
-      }
-    }
-  },error=>console.error("Call listener error:",error));
+ const ref=doc(db,"calls",activeCallId);
+ callDocUnsub=onSnapshot(ref,async snapshot=>{
+  if(!snapshot.exists())return;const data=snapshot.data();
+  if(data.status==="rejected"){cleanupCall("Your call was declined.");return;}
+  if(data.status==="ended"){cleanupCall("The call has ended.");return;}
+  if(callRole==="caller"&&data.answer&&!answerHandled){
+   answerHandled=true;
+   try{
+    await peerConnection.setRemoteDescription(new RTCSessionDescription(data.answer));
+    remoteDescriptionReady=true;await flushRemoteCandidates();showCallStatus("The other person accepted. Connecting...");
+   }catch(e){console.error(e);cleanupCall("Could not connect the call: "+explainError(e));}
+  }
+ },error=>{console.error("Call listener error:",error);chatStatus("Call status error: "+explainError(error));});
 }
-
-async function getCallMedia(isVideo){
-  return navigator.mediaDevices.getUserMedia({
-    audio:true,
-    video:isVideo?{facingMode:"user"}:false
-  });
+function getCallMedia(isVideo){
+ if(!navigator.mediaDevices?.getUserMedia)throw new Error("This browser cannot access the microphone or camera. Open AIN CHAT using its HTTPS website.");
+ return navigator.mediaDevices.getUserMedia({audio:true,video:isVideo?{facingMode:"user"}:false});
 }
-
-// START OUTGOING CALL
 async function startCall(isVideo){
-  if(!currentUser||!activeFriend||!activeConversation){
-    alert("Open a friend's chat first.");return;
-  }
-  if(activeCallId){alert("You already have an active call.");return;}
-  if(!navigator.mediaDevices?.getUserMedia){
-    alert("Your browser does not support microphone or camera access.");return;
-  }
-
-  $("callArea").hidden=false;
-  $("incomingCall").hidden=true;
-  $("remoteVideo").hidden=!isVideo;
-  $("localVideo").hidden=!isVideo;
-  showCallStatus("Requesting microphone and camera permission...");
-
-  try{
-    localStream=await getCallMedia(isVideo);
-    $("localVideo").srcObject=localStream;
-
-    const callRef=doc(collection(db,"calls"));
-    activeCallId=callRef.id;
-    callRole="caller";
-    createPeerConnection();
-
-    const offer=await peerConnection.createOffer();
-    await peerConnection.setLocalDescription(offer);
-
-    await setDoc(callRef,{
-      callerUid:currentUser.uid,
-      calleeUid:activeFriend.uid,
-      status:"ringing",
-      offer:{type:offer.type,sdp:offer.sdp},
-      createdAt:serverTimestamp()
-    });
-
-    candidateWriteReady=true;
-    await flushLocalCandidates();
-
-    listenForRemoteCandidates("calleeCandidates");
-    listenToCallDocument();
-
-    showCallStatus(isVideo?"📹 Video call ringing...":"📞 Voice call ringing...");
-  }catch(e){
-    console.error("Call start error:",e);
-    cleanupCall("Could not start the call: "+e.message);
-  }
+ if(!currentUser||!activeFriend||!activeConversation){alert("Open a friend's chat first.");return;}
+ if(activeCallId){alert("You already have an active call.");return;}
+ $("callArea").hidden=false;$("incomingCall").hidden=true;$("remoteVideo").hidden=!isVideo;$("localVideo").hidden=!isVideo;
+ showCallStatus("Requesting microphone and camera permission...");
+ try{
+  localStream=await getCallMedia(isVideo);$("localVideo").srcObject=localStream;
+  const callRef=doc(collection(db,"calls"));activeCallId=callRef.id;callRole="caller";createPeerConnection();
+  const offer=await peerConnection.createOffer();await peerConnection.setLocalDescription(offer);
+  await setDoc(callRef,{callerUid:currentUser.uid,calleeUid:activeFriend.uid,status:"ringing",offer:{type:offer.type,sdp:offer.sdp},createdAt:serverTimestamp()});
+  candidateWriteReady=true;await flushLocalCandidates();
+  listenForRemoteCandidates("calleeCandidates");listenToCallDocument();
+  showCallStatus(isVideo?"📹 Video call ringing...":"📞 Voice call ringing...");
+ }catch(e){console.error("Call start error:",e);const id=activeCallId;cleanupCall("Could not start the call: "+explainError(e));if(id){try{await updateDoc(doc(db,"calls",id),{status:"ended"});}catch(updateError){console.error(updateError);}}}
 }
-
-// INCOMING CALLS
 function startIncomingCallListener(){
-  if(stopIncomingCalls){stopIncomingCalls();stopIncomingCalls=null;}
-  if(!currentUser)return;
-
-  const callsQuery=query(collection(db,"calls"),
-    where("calleeUid","==",currentUser.uid));
-
-  stopIncomingCalls=onSnapshot(callsQuery,async snapshot=>{
-    const ringing=snapshot.docs.find(d=>d.data().status==="ringing");
-    if(!ringing||activeCallId){
-      if(!ringing)$("incomingCall").hidden=true;
-      return;
-    }
-
-    if(incomingCallData?.id===ringing.id)return;
-    incomingCallData={id:ringing.id,...ringing.data()};
-
-    let callerName="AIN CHAT friend";
-    try{
-      const profile=await getDoc(doc(db,"publicProfiles",incomingCallData.callerUid));
-      if(profile.exists())callerName=profile.data().displayName||callerName;
-    }catch(e){console.error(e);}
-
-    if(!incomingCallData)return;
-    $("incomingCaller").textContent=callerName+" is calling you ❤️";
-    $("incomingCall").hidden=false;
-  },error=>{
-    console.error("Incoming call listener error:",error);
-    chatStatus("Could not check incoming calls: "+error.message);
-  });
+ if(stopIncomingCalls){stopIncomingCalls();stopIncomingCalls=null;}if(!currentUser)return;
+ const callsQuery=query(collection(db,"calls"),where("calleeUid","==",currentUser.uid));
+ stopIncomingCalls=onSnapshot(callsQuery,async snapshot=>{
+  const ringing=snapshot.docs.find(d=>d.data().status==="ringing");
+  if(!ringing){$("incomingCall").hidden=true;incomingCallData=null;return;}
+  if(activeCallId)return;
+  if(incomingCallData?.id===ringing.id)return;
+  incomingCallData={id:ringing.id,...ringing.data()};
+  let callerName="AIN CHAT friend";
+  try{const profile=await getDoc(doc(db,"publicProfiles",incomingCallData.callerUid));if(profile.exists())callerName=profile.data().displayName||callerName;}
+  catch(e){console.error("Could not load caller profile:",e);}
+  if(!incomingCallData||incomingCallData.id!==ringing.id)return;
+  $("incomingCaller").textContent=callerName+" is calling you ❤️";$("incomingCall").hidden=false;
+ },error=>{console.error("Incoming call listener error:",error);chatStatus("Incoming-call listener error: "+explainError(error));});
 }
-
 async function acceptIncomingCall(){
-  if(!incomingCallData||activeCallId)return;
-  const call={...incomingCallData};
-  $("acceptCall").disabled=true;
-  $("rejectCall").disabled=true;
-
-  try{
-    const isVideo=call.offer?.sdp?.includes("m=video")||false;
-    activeCallId=call.id;
-    callRole="callee";
-    $("incomingCall").hidden=true;
-    $("callArea").hidden=false;
-    $("remoteVideo").hidden=!isVideo;
-    $("localVideo").hidden=!isVideo;
-    showCallStatus("Answering call...");
-
-    localStream=await getCallMedia(isVideo);
-    $("localVideo").srcObject=localStream;
-    createPeerConnection();
-
-    await peerConnection.setRemoteDescription(new RTCSessionDescription(call.offer));
-    remoteDescriptionReady=true;
-    await flushRemoteCandidates();
-
-    candidateWriteReady=true;
-    listenForRemoteCandidates("callerCandidates");
-
-    const answer=await peerConnection.createAnswer();
-    await peerConnection.setLocalDescription(answer);
-
-    await updateDoc(doc(db,"calls",call.id),{
-      status:"accepted",
-      answer:{type:answer.type,sdp:answer.sdp}
-    });
-
-    incomingCallData=null;
-    listenToCallDocument();
-    showCallStatus("❤️ Call accepted. Connecting...");
-  }catch(e){
-    console.error("Accept call error:",e);
-    cleanupCall("Could not answer the call: "+e.message);
-    if(call.id){
-      try{await updateDoc(doc(db,"calls",call.id),{status:"rejected"});}
-      catch(updateError){console.error(updateError);}
-    }
-  }finally{
-    $("acceptCall").disabled=false;
-    $("rejectCall").disabled=false;
-  }
+ if(!incomingCallData||activeCallId)return;
+ const call={...incomingCallData};$("acceptCall").disabled=true;$("rejectCall").disabled=true;
+ try{
+  const isVideo=call.offer?.sdp?.includes("m=video")||false;
+  activeCallId=call.id;callRole="callee";$("incomingCall").hidden=true;$("callArea").hidden=false;
+  $("remoteVideo").hidden=!isVideo;$("localVideo").hidden=!isVideo;showCallStatus("Answering call...");
+  localStream=await getCallMedia(isVideo);$("localVideo").srcObject=localStream;createPeerConnection();
+  await peerConnection.setRemoteDescription(new RTCSessionDescription(call.offer));
+  remoteDescriptionReady=true;await flushRemoteCandidates();
+  candidateWriteReady=true;listenForRemoteCandidates("callerCandidates");
+  const answer=await peerConnection.createAnswer();await peerConnection.setLocalDescription(answer);
+  await updateDoc(doc(db,"calls",call.id),{status:"accepted",answer:{type:answer.type,sdp:answer.sdp}});
+  incomingCallData=null;listenToCallDocument();showCallStatus("❤️ Call accepted. Connecting...");
+ }catch(e){
+  console.error("Accept call error:",e);cleanupCall("Could not answer the call: "+explainError(e));
+  try{await updateDoc(doc(db,"calls",call.id),{status:"rejected"});}catch(updateError){console.error(updateError);}
+ }finally{$("acceptCall").disabled=false;$("rejectCall").disabled=false;}
 }
-
 async function rejectIncomingCall(){
-  if(!incomingCallData)return;
-  const call=incomingCallData;
-  incomingCallData=null;
-  $("incomingCall").hidden=true;
-  try{
-    await updateDoc(doc(db,"calls",call.id),{status:"rejected"});
-    chatStatus("Call declined.");
-  }catch(e){
-    console.error(e);
-    chatStatus("Could not reject call: "+e.message);
-  }
+ if(!incomingCallData)return;const call=incomingCallData;incomingCallData=null;$("incomingCall").hidden=true;
+ try{await updateDoc(doc(db,"calls",call.id),{status:"rejected"});chatStatus("Call declined.");}
+ catch(e){console.error(e);chatStatus("Could not reject call: "+explainError(e));}
 }
-
 async function endCurrentCall(){
-  const id=activeCallId;
-  if(!id){cleanupCall("Call ended.");return;}
-  try{
-    await updateDoc(doc(db,"calls",id),{
-      status:"ended",endedAt:serverTimestamp()
-    });
-  }catch(e){console.error("Could not update call status:",e);}
-  cleanupCall("Call ended.");
+ const id=activeCallId;if(!id){cleanupCall("Call ended.");return;}
+ try{await updateDoc(doc(db,"calls",id),{status:"ended",endedAt:serverTimestamp()});}
+ catch(e){console.error("Could not update call status:",e);}
+ cleanupCall("Call ended.");
 }
-
-$("voiceCall").onclick=()=>startCall(false);
-$("videoCall").onclick=()=>startCall(true);
-$("acceptCall").onclick=acceptIncomingCall;
-$("rejectCall").onclick=rejectIncomingCall;
-$("endCall").onclick=endCurrentCall;
-
+$("voiceCall").onclick=()=>startCall(false);$("videoCall").onclick=()=>startCall(true);
+$("acceptCall").onclick=acceptIncomingCall;$("rejectCall").onclick=rejectIncomingCall;$("endCall").onclick=endCurrentCall;
 $("closeChat").onclick=async()=>{
-  if(activeCallId)await endCurrentCall();
-  if(stopMessages){stopMessages();stopMessages=null;}
-  activeConversation=null;
-  activeFriend=null;
-  $("chatWindow").hidden=true;
-  $("callArea").hidden=true;
-  $("incomingCall").hidden=true;
-  chatStatus("");
+ if(activeCallId)await endCurrentCall();if(stopMessages){stopMessages();stopMessages=null;}
+ activeConversation=null;activeFriend=null;$("chatWindow").hidden=true;chatStatus("");
 };
+document.querySelectorAll(".roomInfo").forEach(button=>button.onclick=()=>alert("AIN CHAT live group rooms will be connected in a future development stage."));
 
-document.querySelectorAll(".roomInfo").forEach(button=>{
-  button.onclick=()=>{
-    alert("AIN CHAT live group rooms will be connected in a future development stage.");
-  };
-});
-
-// AUTHENTICATION
+// Authentication is independent on each phone/browser. We never sign out just because another device is online.
 onAuthStateChanged(auth,async user=>{
-  currentUser=user;
-
-  if(user){
-    $("loginScreen").hidden=true;
-    $("appScreen").hidden=false;
-    $("userEmail").textContent="Email: "+(user.email||"Google user");
-    $("profileName").textContent="Name: "+
-      (user.displayName||(user.email?user.email.split("@")[0]:"AIN CHAT User"));
-
-    const photo=$("profilePhoto");
-    if(user.photoURL){photo.src=user.photoURL;photo.style.display="block";}
-    else{photo.removeAttribute("src");photo.style.display="none";}
-
-    try{
-      await saveUserProfile(user);
-      await refreshFriends();
-      startIncomingCallListener();
-    }catch(e){
-      console.error(e);
-      alert("Some account or friends information could not load. Check Firestore rules.");
-    }
-  }else{
-    if(activeCallId)cleanupCall("You signed out.");
-    if(stopMessages){stopMessages();stopMessages=null;}
-    if(stopIncomingCalls){stopIncomingCalls();stopIncomingCalls=null;}
-    activeConversation=null;activeFriend=null;
-    $("loginScreen").hidden=false;
-    $("appScreen").hidden=true;
-  }
+ const thisRun=++authRun;currentUser=user;
+ if(user){
+  $("loginScreen").hidden=true;$("appScreen").hidden=false;
+  $("userEmail").textContent="Email: "+(user.email||"Google user");
+  $("profileName").textContent="Name: "+(user.displayName||(user.email?user.email.split("@")[0]:"AIN CHAT User"));
+  const photo=$("profilePhoto");
+  if(user.photoURL){photo.src=user.photoURL;photo.style.display="block";}else{photo.removeAttribute("src");photo.style.display="none";}
+  // Start the incoming-call listener immediately; profile/friend loading must not delay call alerts.
+  startIncomingCallListener();
+  try{await saveUserProfile(user);}catch(e){console.error("Profile save error:",e);status("Signed in, but profile saving failed: "+explainError(e));}
+  if(thisRun!==authRun||!auth.currentUser||auth.currentUser.uid!==user.uid)return;
+  try{await refreshFriends();}catch(e){console.error("Friend loading error:",e);}
+ }else{
+  if(activeCallId)cleanupCall("You signed out.");
+  if(stopMessages){stopMessages();stopMessages=null;}
+  if(stopIncomingCalls){stopIncomingCalls();stopIncomingCalls=null;}
+  incomingCallData=null;activeConversation=null;activeFriend=null;
+  $("incomingCall").hidden=true;$("callArea").hidden=true;
+  $("loginScreen").hidden=false;$("appScreen").hidden=true;
+ }
 });
-
 </script>
 </body>
 </html>
