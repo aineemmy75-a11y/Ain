@@ -4,160 +4,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17112f">
 <title>AIN CHAT ❤️</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: white;
-  background: #10152e;
+*{box-sizing:border-box}
+:root{
+  --pink:#ed4ca8;
+  --purple:#8655ff;
+  --dark:#17132f;
+  --panel:#252044;
+  --muted:#c9c2e8;
 }
-
-button {
-  border: none;
-  border-radius: 12px;
-  padding: 13px;
-  margin-top: 10px;
-  width: 100%;
-  color: white;
-  background: linear-gradient(120deg,#8055ff,#e83eaa);
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:disabled { opacity: .5; cursor: not-allowed; }
-
-input {
-  width: 100%;
-  padding: 14px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 10px;
-  font-size: 16px;
-}
-
-#loginScreen {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  color:white;
   background:
-    linear-gradient(rgba(8,12,40,.65),rgba(8,12,40,.85)),
-    url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85")
-    center/cover no-repeat;
+    radial-gradient(circle at 10% 10%,#512c78 0,transparent 35%),
+    radial-gradient(circle at 90% 80%,#65234f 0,transparent 35%),
+    linear-gradient(135deg,#100e25,#21143d,#15152f);
+  min-height:100vh;
 }
-
-.login-card {
-  width: 100%;
-  max-width: 420px;
-  padding: 28px;
-  text-align: center;
-  border-radius: 25px;
-  background: rgba(17,20,52,.92);
-  border: 1px solid #ffffff55;
-  box-shadow: 0 10px 45px #0009;
+button{
+  border:0;border-radius:12px;padding:12px 16px;
+  color:white;font-weight:bold;font-size:14px;
+  background:linear-gradient(120deg,var(--purple),var(--pink));
+  cursor:pointer;margin-top:8px;
 }
-
-.logo {
-  width: 125px;
-  height: 125px;
-  margin: auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 50%;
-  background: linear-gradient(135deg,#ff4fa8,#754cff);
-  box-shadow: 0 0 30px #e64ebc;
+button:disabled{opacity:.55;cursor:not-allowed}
+input{
+  width:100%;padding:14px;margin-top:10px;
+  border:1px solid #ffffff25;border-radius:12px;
+  font-size:15px;background:#ffffff12;color:white;
+  outline:none;
 }
-
-.logo svg { width: 90px; height: 90px; }
-
-.brand {
-  font-size: 34px;
-  font-weight: 900;
-  letter-spacing: 4px;
-  margin: 18px 0 5px;
-  background: linear-gradient(90deg,#fff,#ff8bd2,#a99aff);
-  color: transparent;
-  background-clip: text;
+input::placeholder{color:#c9c2df}
+#loginScreen{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;padding:20px;
+  background:linear-gradient(#100e25bb,#100e25dd),
+  url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1400&q=85") center/cover;
 }
-
-.tagline { color: #dedcfb; line-height: 1.5; font-size: 14px; }
-.google { background: white; color: #222; }
-.forgot-btn { background: linear-gradient(120deg,#6545ff,#e83eaa); }
-
-#accountStatus {
-  font-size: 13px;
-  color: #ffd2ef;
-  overflow-wrap: anywhere;
+.login-card{
+  width:100%;max-width:420px;padding:28px;
+  text-align:center;border-radius:25px;
+  background:#191632ed;border:1px solid #ffffff25;
+  box-shadow:0 20px 60px #0008;
 }
-
-#appScreen[hidden], #loginScreen[hidden] { display: none; }
-
-header {
-  text-align: center;
-  padding: 25px;
-  background: linear-gradient(120deg,#37206f,#a52b83);
+.logo{
+  width:105px;height:105px;margin:auto;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  box-shadow:0 0 35px #d64bbd88;font-size:53px;
 }
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 18px;
-  padding: 15px;
-  background: #171c3a;
+.brand{
+  font-size:34px;font-weight:900;letter-spacing:4px;
+  margin:18px 0 5px;
+  background:linear-gradient(90deg,#fff,#ff8bd2,#b7a4ff);
+  color:transparent;background-clip:text;
 }
-
-nav a { color: white; text-decoration: none; }
-
-main { max-width: 850px; padding: 18px; margin: auto; }
-
-.panel {
-  background: #20294e;
-  padding: 20px;
-  margin-bottom: 18px;
-  border-radius: 16px;
+.tagline{color:#ded8f7;line-height:1.6;font-size:14px}
+.google{background:#fff;color:#222}
+.google img{width:20px;vertical-align:middle;margin-right:9px}
+#accountStatus{font-size:13px;color:#ffd2ef;overflow-wrap:anywhere}
+#appScreen[hidden],#loginScreen[hidden]{display:none}
+header{
+  text-align:center;padding:25px 15px;
+  background:linear-gradient(120deg,#37206fdd,#a52b83dd);
+  border-bottom:1px solid #ffffff20;
 }
-
-.room, .friend-card {
-  background: #303c68;
-  border-radius: 12px;
-  padding: 15px;
-  margin-top: 12px;
-  overflow-wrap: anywhere;
+header h1{margin:0;font-size:30px;letter-spacing:2px}
+header p{margin:8px 0 0;color:#f4dff5}
+nav{
+  display:flex;justify-content:center;gap:9px;
+  flex-wrap:wrap;padding:12px;
+  background:#17132feF;position:sticky;top:0;z-index:5;
+  border-bottom:1px solid #ffffff18;
 }
-
-.friend-card img {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  object-fit: cover;
-  vertical-align: middle;
-  margin-right: 10px;
+nav a{
+  color:white;text-decoration:none;padding:9px 12px;
+  border-radius:20px;background:#ffffff12;font-size:13px;
 }
-
-.friend-card button { margin-top: 8px; }
-
-#profilePhoto {
-  width: 85px;
-  height: 85px;
-  border-radius: 50%;
-  object-fit: cover;
-  display: none;
-  margin: 12px auto;
-  border: 3px solid #e83eaa;
+nav a:hover{background:#8b4fe8}
+main{max-width:900px;margin:auto;padding:17px}
+.panel{
+  background:linear-gradient(145deg,#29234beF,#201b3deF);
+  border:1px solid #ffffff18;border-radius:19px;
+  padding:20px;margin-bottom:17px;
+  box-shadow:0 12px 30px #0002;
 }
-
-.message {
-  color: #ffd2ef;
-  font-size: 14px;
-  overflow-wrap: anywhere;
+.panel h2{margin-top:0}
+.hero{
+  padding:28px 20px;
+  background:linear-gradient(130deg,#7b3bd1,#d83e9c);
+  border-radius:17px;text-align:center;
+}
+.hero h2{font-size:25px;margin:0 0 10px}
+.hero p{line-height:1.6}
+.feature-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;margin-top:15px;
+}
+.feature{
+  padding:17px 12px;text-align:center;border-radius:15px;
+  background:#ffffff10;border:1px solid #ffffff16;
+}
+.feature span{font-size:27px;display:block;margin-bottom:8px}
+.room,.friend-card{
+  background:#ffffff0d;border:1px solid #ffffff18;
+  border-radius:14px;padding:14px;margin-top:12px;
+  overflow-wrap:anywhere;
+}
+.friend-card img,.avatar{
+  width:46px;height:46px;border-radius:50%;
+  object-fit:cover;vertical-align:middle;margin-right:10px;
+  background:#7146a8;display:inline-grid;place-items:center;
+}
+.friend-card button{width:100%}
+.small-button{width:auto;margin:7px 5px 0 0}
+.secondary{background:#51496e}
+.danger{background:#9d365f}
+.message{color:#ffd2ef;font-size:14px;overflow-wrap:anywhere}
+#profilePhoto{
+  width:90px;height:90px;border-radius:50%;
+  object-fit:cover;display:none;margin:12px auto;
+  border:3px solid var(--pink);
+}
+#profile{text-align:center}
+#messages{
+  background:linear-gradient(145deg,#2d1b52,#52234f);
+}
+#chatFriends,#chatWindow{
+  background:#ffffff0c;border:1px solid #ffffff20;
+  border-radius:16px;padding:14px;margin-top:12px;
+}
+#chatWindow[hidden]{display:none}
+#chatMessages{
+  height:340px;overflow-y:auto;padding:12px;
+  border-radius:14px;background:#17132f;
+  display:flex;flex-direction:column;gap:10px;
+}
+.bubble{
+  max-width:82%;padding:11px 13px;border-radius:15px;
+  overflow-wrap:anywhere;line-height:1.4;
+  background:#393253;align-self:flex-start;
+}
+.bubble.mine{
+  background:linear-gradient(120deg,#7848dc,#c43d9b);
+  align-self:flex-end;
+}
+.bubble small{display:block;font-size:10px;opacity:.75;margin-top:5px}
+.chat-compose{display:flex;gap:8px;align-items:center;margin-top:10px}
+.chat-compose input{margin:0;min-width:0;flex:1}
+.chat-compose button{margin:0;white-space:nowrap}
+#closeChat{background:#51496e}
+.empty{color:#c9c2e8;font-size:14px;padding:10px 0}
+footer{text-align:center;padding:25px;color:#bcb4d8;font-size:12px}
+@media(max-width:480px){
+  main{padding:12px}
+  .panel{padding:15px}
+  .feature-grid{grid-template-columns:1fr 1fr}
+  nav{gap:6px}
+  nav a{padding:8px 10px;font-size:12px}
+  #chatMessages{height:300px}
 }
 </style>
 </head>
@@ -165,144 +175,131 @@ main { max-width: 850px; padding: 18px; margin: auto; }
 <body>
 
 <section id="loginScreen">
-<div class="login-card">
-
-<div class="logo">
-<svg viewBox="0 0 100 100" fill="none">
-<path d="M50 87 C40 77 12 59 12 36 C12 12 40 8 50 28 C60 8 88 12 88 36 C88 59 60 77 50 87Z" fill="white"/>
-<path d="M25 36 Q25 25 37 25 H49 Q61 25 61 36 V43 Q61 54 49 54 H40 L31 62 V54 Q25 51 25 43Z" fill="#8c45d9"/>
-<path d="M43 49 Q43 42 52 42 H64 Q76 42 76 53 V59 Q76 69 64 69 H57 L49 76 V68 Q43 65 43 59Z" fill="#ed48a8"/>
-<circle cx="36" cy="39" r="3" fill="white"/>
-<circle cx="45" cy="39" r="3" fill="white"/>
-<circle cx="54" cy="39" r="3" fill="white"/>
-<circle cx="55" cy="55" r="2.5" fill="white"/>
-<circle cx="64" cy="55" r="2.5" fill="white"/>
-</svg>
-</div>
-
-<div class="brand">AIN CHAT</div>
-
-<p class="tagline">
-❤️ Connect with the world<br>
-Make friends • Share moments • Enjoy
-</p>
-
-<h3>Welcome! Let's connect.</h3>
-
-<input id="email" type="email" placeholder="Your email" autocomplete="email">
-<input id="password" type="password" placeholder="Your password" autocomplete="current-password">
-
-<button id="register">Create Account</button>
-<button id="login">Log In</button>
-<button id="forgotPassword" class="forgot-btn">🔐 Forgot Password?</button>
-
-<button id="google" class="google">
-<img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" style="width:22px;height:22px;vertical-align:middle;margin-right:10px;">
-Continue with Google
-</button>
-
-<p id="accountStatus">Join the AIN CHAT family today! ❤️</p>
-</div>
+  <div class="login-card">
+    <div class="logo">💬</div>
+    <div class="brand">AIN CHAT</div>
+    <p class="tagline">❤️ Connect with the world<br>Make friends • Share moments • Enjoy</p>
+    <h3>Welcome! Let's connect.</h3>
+    <input id="email" type="email" placeholder="Your email" autocomplete="email">
+    <input id="password" type="password" placeholder="Your password" autocomplete="current-password">
+    <button id="register">Create Account</button>
+    <button id="login">Log In</button>
+    <button id="forgotPassword">🔐 Forgot Password?</button>
+    <button id="google" class="google">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="">
+      Continue with Google
+    </button>
+    <p id="accountStatus" aria-live="polite">Join the AIN CHAT family today! ❤️</p>
+  </div>
 </section>
 
 <section id="appScreen" hidden>
+  <header>
+    <h1>❤️ AIN CHAT</h1>
+    <p>Your people. Your conversations. Your world.</p>
+  </header>
 
-<header>
-<h1>❤️ AIN CHAT</h1>
-<p>Connect • Chat • Share • Enjoy</p>
-</header>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#friends">Friends</a>
+    <a href="#messages">Messages</a>
+    <a href="#profile">Profile</a>
+  </nav>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#rooms">Rooms</a>
-<a href="#friends">Friends</a>
-<a href="#profile">Profile</a>
-</nav>
+  <main>
+    <section class="panel" id="home">
+      <div class="hero">
+        <h2>Welcome to AIN CHAT! 🎉</h2>
+        <p>Meet new people, stay close to friends and make every conversation count.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature"><span>🎙️</span>Voice Rooms</div>
+        <div class="feature"><span>💬</span>Private Chat</div>
+        <div class="feature"><span>👫</span>New Friends</div>
+        <div class="feature"><span>🎁</span>Virtual Gifts</div>
+      </div>
+    </section>
 
-<main>
+    <section class="panel" id="rooms">
+      <h2>🎙️ Group Voice Rooms</h2>
+      <div class="room">
+        <h3>🌍 Friends Around the World</h3>
+        <p>Meet people and make new friends.</p>
+        <button class="roomInfo">Explore Room</button>
+      </div>
+      <div class="room">
+        <h3>🎵 Music & Fun</h3>
+        <p>Enjoy conversations and good company.</p>
+        <button class="roomInfo">Explore Room</button>
+      </div>
+      <p class="message">Live voice and video calling will require a calling service to be connected.</p>
+    </section>
 
-<section class="panel" id="home">
-<h2>Welcome to AIN CHAT! 🎉</h2>
-<p>Your world of friendship and conversations.</p>
-</section>
+    <section class="panel" id="friends">
+      <h2>👫 AIN CHAT Friends</h2>
+      <h3>Find New Friends</h3>
+      <input id="friendSearch" type="text" placeholder="Search by username">
+      <button id="searchFriends">🔍 Search Friends</button>
+      <div id="friendResults" aria-live="polite"></div>
 
-<section class="panel" id="rooms">
-<h2>🎙️ Group Voice Rooms</h2>
-<div class="room">
-<h3>🌍 Friends Around the World</h3>
-<p>Meet new people and make friends.</p>
-<button onclick="alert('Real voice rooms are coming in a later development step!')">Join Room</button>
-</div>
-<div class="room">
-<h3>🎵 Music & Fun</h3>
-<p>Enjoy music with your friends.</p>
-<button onclick="alert('Music rooms are coming soon!')">Join Room</button>
-</div>
-</section>
+      <h3>📩 Friend Requests</h3>
+      <div id="friendRequests" aria-live="polite"></div>
 
-<section class="panel" id="friends">
-<h2>👫 AIN CHAT Friends</h2>
+      <h3>❤️ My Friends</h3>
+      <div id="myFriends" aria-live="polite"></div>
+    </section>
 
-<h3>Find New Friends</h3>
-<input id="friendSearch" type="text" placeholder="Search by username">
-<button id="searchFriends">🔍 Search Friends</button>
-<div id="friendResults" aria-live="polite"></div>
+    <section class="panel" id="messages">
+      <h2>💬 Private Messages</h2>
+      <p class="message">Chat privately with people who have accepted your friend request.</p>
+      <div id="chatFriends">
+        <p class="empty">Your accepted friends will appear here.</p>
+      </div>
+      <div id="chatWindow" hidden>
+        <button id="closeChat" class="small-button">← Back to friends</button>
+        <h3 id="chatTitle">Conversation</h3>
+        <div id="chatMessages" aria-live="polite"></div>
+        <div class="chat-compose">
+          <input id="messageInput" type="text" maxlength="2000" placeholder="Write a message...">
+          <button id="sendMessage">Send</button>
+        </div>
+        <p id="chatStatus" class="message" aria-live="polite"></p>
+      </div>
+    </section>
 
-<h3>📩 Friend Requests</h3>
-<div id="friendRequests" aria-live="polite"></div>
+    <section class="panel" id="gifts">
+      <h2>🎁 Virtual Gifts</h2>
+      <p>Send roses, hearts, teddy bears and more to your friends.</p>
+      <p class="message">Virtual gifts and payments are not active yet.</p>
+    </section>
 
-<h3>❤️ My Friends</h3>
-<div id="myFriends" aria-live="polite"></div>
-</section>
-
-<section class="panel">
-<h2>🎁 Virtual Gifts</h2>
-<p>Roses, hearts, teddy bears and diamonds.</p>
-<p>Gift features are coming soon!</p>
-</section>
-
-<section class="panel" id="profile">
-<h2>👤 Your Profile</h2>
-<img id="profilePhoto" alt="Profile photo">
-<p id="profileName"></p>
-<p id="userEmail"></p>
-<button id="logout">Log Out</button>
-</section>
-
-</main>
+    <section class="panel" id="profile">
+      <h2>👤 Your Profile</h2>
+      <img id="profilePhoto" alt="Profile photo">
+      <p id="profileName"></p>
+      <p id="userEmail"></p>
+      <button id="logout">Log Out</button>
+    </section>
+  </main>
+  <footer>AIN CHAT ❤️ Connect • Chat • Share • Enjoy</footer>
 </section>
 
 <script type="module">
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signOut,
-  onAuthStateChanged
+  getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,
+  sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup,
+  signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc,
-  serverTimestamp,
-  collection,
-  query,
-  where,
-  getDocs,
-  addDoc,
-  updateDoc,
-  limit
+  getFirestore,doc,getDoc,setDoc,serverTimestamp,
+  collection,query,where,getDocs,addDoc,updateDoc,limit,
+  onSnapshot,orderBy
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-// YOUR FIREBASE PROJECT
 const firebaseConfig = {
   apiKey: "AIzaSyB4wW7cVfnMx0JnvBjviy8Y1snv4R3ByPM",
   authDomain: "aine-e6aad.firebaseapp.com",
@@ -318,408 +315,340 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
 
-const email = document.getElementById("email");
-const password = document.getElementById("password");
-const status = document.getElementById("accountStatus");
-
+const $ = id => document.getElementById(id);
 let currentUser = null;
+let activeConversation = null;
+let stopMessages = null;
 
-function showStatus(message) {
-  status.textContent = message;
-}
+function status(message){$("accountStatus").textContent=message;}
+function chatStatus(message){$("chatStatus").textContent=message;}
 
-// SAVE PRIVATE AND PUBLIC USER PROFILES
-async function saveUserProfile(user) {
-  const name =
-    user.displayName ||
-    (user.email ? user.email.split("@")[0] : "AIN CHAT User");
-
-  const privateRef = doc(db, "users", user.uid);
-  const privateSnapshot = await getDoc(privateRef);
-
-  const profile = {
-    uid: user.uid,
-    email: user.email || "",
-    displayName: name,
-    photoURL: user.photoURL || ""
+async function saveUserProfile(user){
+  const name=user.displayName||(user.email?user.email.split("@")[0]:"AIN CHAT User");
+  const privateRef=doc(db,"users",user.uid);
+  const old=await getDoc(privateRef);
+  const profile={
+    uid:user.uid,email:user.email||"",displayName:name,
+    photoURL:user.photoURL||""
   };
-
-  if (!privateSnapshot.exists()) {
-    profile.createdAt = serverTimestamp();
-  }
-
-  await setDoc(privateRef, profile, { merge: true });
-
-  await setDoc(doc(db, "publicProfiles", user.uid), {
-    uid: user.uid,
-    displayName: name,
-    displayNameLower: name.toLowerCase(),
-    photoURL: user.photoURL || ""
-  }, { merge: true });
+  if(!old.exists()) profile.createdAt=serverTimestamp();
+  await setDoc(privateRef,profile,{merge:true});
+  await setDoc(doc(db,"publicProfiles",user.uid),{
+    uid:user.uid,displayName:name,
+    displayNameLower:name.toLowerCase(),
+    photoURL:user.photoURL||""
+  },{merge:true});
 }
 
-// EMAIL REGISTRATION
-document.getElementById("register").onclick = async () => {
-  try {
-    showStatus("Creating your account...");
-
-    const result = await createUserWithEmailAndPassword(
-      auth,
-      email.value.trim(),
-      password.value
-    );
-
+$("register").onclick=async()=>{
+  try{
+    status("Creating your account...");
+    const result=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
     await saveUserProfile(result.user);
-    showStatus("Welcome to AIN CHAT! ❤️");
-
-  } catch (error) {
-    console.error(error);
-    showStatus(error.message);
-  }
+    status("Welcome to AIN CHAT! ❤️");
+  }catch(e){console.error(e);status(e.message);}
 };
 
-// EMAIL LOGIN
-document.getElementById("login").onclick = async () => {
-  try {
-    showStatus("Logging in...");
-
-    const result = await signInWithEmailAndPassword(
-      auth,
-      email.value.trim(),
-      password.value
-    );
-
-    await saveUserProfile(result.user);
-
-  } catch (error) {
-    console.error(error);
-    showStatus(error.message);
-  }
+$("login").onclick=async()=>{
+  try{
+    status("Logging in...");
+    await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
+  }catch(e){console.error(e);status(e.message);}
 };
 
-// FORGOT PASSWORD
-document.getElementById("forgotPassword").onclick = async () => {
-  const userEmail = email.value.trim();
-
-  if (!userEmail) {
-    showStatus("Please enter your email address first.");
-    email.focus();
-    return;
-  }
-
-  try {
-    showStatus("Sending password reset email...");
-    await sendPasswordResetEmail(auth, userEmail);
-    showStatus("❤️ Password reset link sent. Check your email.");
-  } catch (error) {
-    console.error(error);
-    showStatus("Unable to send reset email. Please check your email.");
-  }
+$("forgotPassword").onclick=async()=>{
+  const address=$("email").value.trim();
+  if(!address){status("Enter your email address first.");$("email").focus();return;}
+  try{
+    status("Sending password reset email...");
+    await sendPasswordResetEmail(auth,address);
+    status("❤️ Password reset link sent. Check your email.");
+  }catch(e){console.error(e);status("Unable to send reset email. Check the email address.");}
 };
 
-// GOOGLE LOGIN
-document.getElementById("google").onclick = async () => {
-  try {
-    showStatus("Opening Google...");
-    const result = await signInWithPopup(auth, provider);
-    await saveUserProfile(result.user);
-  } catch (error) {
-    console.error(error);
-    showStatus(error.message);
-  }
+$("google").onclick=async()=>{
+  try{status("Opening Google sign-in...");await signInWithPopup(auth,provider);}
+  catch(e){console.error(e);status(e.message);}
 };
 
-// LOGOUT
-document.getElementById("logout").onclick = async () => {
-  try {
-    await signOut(auth);
-  } catch (error) {
-    console.error(error);
-    alert("Unable to log out. Please try again.");
-  }
+$("logout").onclick=async()=>{
+  try{await signOut(auth);}
+  catch(e){alert("Unable to log out: "+e.message);}
 };
 
-// CREATE SAFE TEXT ELEMENT
-function addText(parent, text, tag = "p") {
-  const element = document.createElement(tag);
-  element.textContent = text;
-  parent.appendChild(element);
-  return element;
+function addText(parent,text,tag="p"){
+  const el=document.createElement(tag);
+  el.textContent=text;
+  parent.appendChild(el);
+  return el;
 }
 
-// FRIEND CARD
-function makeFriendCard(profile) {
-  const card = document.createElement("div");
-  card.className = "friend-card";
-
-  if (profile.photoURL) {
-    const image = document.createElement("img");
-    image.src = profile.photoURL;
-    image.alt = "";
-    card.appendChild(image);
+function makeFriendCard(profile){
+  const card=document.createElement("div");
+  card.className="friend-card";
+  if(profile.photoURL){
+    const img=document.createElement("img");
+    img.src=profile.photoURL;img.alt="";card.appendChild(img);
+  }else{
+    const avatar=document.createElement("span");
+    avatar.className="avatar";avatar.textContent="👤";card.appendChild(avatar);
   }
-
-  addText(card, profile.displayName || "AIN CHAT User", "strong");
+  addText(card,profile.displayName||"AIN CHAT User","strong");
   return card;
 }
 
-// SEARCH REGISTERED USERS
-document.getElementById("searchFriends").onclick = async () => {
-  const results = document.getElementById("friendResults");
+// Search for registered users
+$("searchFriends").onclick=async()=>{
+  const results=$("friendResults");
   results.replaceChildren();
-
-  if (!currentUser) return;
-
-  const term = document.getElementById("friendSearch")
-    .value.trim().toLowerCase();
-
-  if (term.length < 2) {
-    addText(results, "Please enter at least 2 letters.");
-    return;
-  }
-
-  try {
-    addText(results, "Searching...");
-
-    const searchQuery = query(
-      collection(db, "publicProfiles"),
-      where("displayNameLower", ">=", term),
-      where("displayNameLower", "<=", term + "\uf8ff"),
-      limit(10)
-    );
-
-    const snapshot = await getDocs(searchQuery);
+  if(!currentUser)return;
+  const term=$("friendSearch").value.trim().toLowerCase();
+  if(term.length<2){addText(results,"Enter at least 2 letters.");return;}
+  addText(results,"Searching...");
+  try{
+    const q=query(collection(db,"publicProfiles"),
+      where("displayNameLower",">=",term),
+      where("displayNameLower","<=",term+"\uf8ff"),limit(10));
+    const snapshot=await getDocs(q);
     results.replaceChildren();
-
-    if (snapshot.empty) {
-      addText(results, "No users found. Try another name.");
-      return;
-    }
-
-    for (const userDoc of snapshot.docs) {
-      const profile = userDoc.data();
-
-      if (profile.uid === currentUser.uid) continue;
-
-      const card = makeFriendCard(profile);
-
-      const requestButton = document.createElement("button");
-      requestButton.textContent = "❤️ Send Friend Request";
-
-      requestButton.onclick = async () => {
-        requestButton.disabled = true;
-
-        try {
-          const existing = await getDocs(query(
-            collection(db, "friendRequests"),
-            where("fromUid", "==", currentUser.uid),
-            where("toUid", "==", profile.uid),
-            where("status", "==", "pending"),
-            limit(1)
-          ));
-
-          if (!existing.empty) {
-            requestButton.textContent = "Request Already Sent";
-            return;
-          }
-
-          await addDoc(collection(db, "friendRequests"), {
-            fromUid: currentUser.uid,
-            toUid: profile.uid,
-            status: "pending",
-            createdAt: serverTimestamp()
+    if(snapshot.empty){addText(results,"No users found. Try another name.");return;}
+    for(const userDoc of snapshot.docs){
+      const profile=userDoc.data();
+      if(profile.uid===currentUser.uid)continue;
+      const card=makeFriendCard(profile);
+      const button=document.createElement("button");
+      button.textContent="❤️ Send Friend Request";
+      button.onclick=async()=>{
+        button.disabled=true;
+        try{
+          const existing=await getDocs(query(collection(db,"friendRequests"),
+            where("fromUid","==",currentUser.uid),
+            where("toUid","==",profile.uid),
+            where("status","==","pending"),limit(1)));
+          if(!existing.empty){button.textContent="Request Already Sent";return;}
+          await addDoc(collection(db,"friendRequests"),{
+            fromUid:currentUser.uid,toUid:profile.uid,
+            status:"pending",createdAt:serverTimestamp()
           });
-
-          requestButton.textContent = "Request Sent ❤️";
-
-        } catch (error) {
-          console.error(error);
-          requestButton.disabled = false;
-          alert("Could not send request: " + error.message);
-        }
+          button.textContent="Request Sent ❤️";
+        }catch(e){console.error(e);button.disabled=false;alert("Could not send request: "+e.message);}
       };
-
-      card.appendChild(requestButton);
+      card.appendChild(button);
       results.appendChild(card);
     }
-
-  } catch (error) {
-    console.error(error);
-    results.replaceChildren();
-    addText(results, "Search failed: " + error.message);
-  }
+    if(!results.children.length)addText(results,"No other users found.");
+  }catch(e){console.error(e);results.replaceChildren();addText(results,"Search failed: "+e.message);}
 };
 
-// LOAD INCOMING FRIEND REQUESTS
-async function loadFriendRequests() {
-  const container = document.getElementById("friendRequests");
+// Incoming requests
+async function loadFriendRequests(){
+  const container=$("friendRequests");
   container.replaceChildren();
+  if(!currentUser)return;
+  try{
+    const requests=await getDocs(query(collection(db,"friendRequests"),
+      where("toUid","==",currentUser.uid),where("status","==","pending")));
+    if(requests.empty){addText(container,"No new friend requests.","p").className="empty";return;}
+    for(const requestDoc of requests.docs){
+      const request=requestDoc.data();
+      const sender=await getDoc(doc(db,"publicProfiles",request.fromUid));
+      const profile=sender.exists()?sender.data():{displayName:"AIN CHAT User"};
+      const card=makeFriendCard(profile);
 
-  if (!currentUser) return;
-
-  try {
-    const requests = await getDocs(query(
-      collection(db, "friendRequests"),
-      where("toUid", "==", currentUser.uid),
-      where("status", "==", "pending")
-    ));
-
-    if (requests.empty) {
-      addText(container, "No new friend requests.");
-      return;
-    }
-
-    for (const requestDoc of requests.docs) {
-      const request = requestDoc.data();
-      const senderSnapshot = await getDoc(
-        doc(db, "publicProfiles", request.fromUid)
-      );
-
-      const profile = senderSnapshot.exists()
-        ? senderSnapshot.data()
-        : { displayName: "AIN CHAT User" };
-
-      const card = makeFriendCard(profile);
-
-      const accept = document.createElement("button");
-      accept.textContent = "Accept ❤️";
-
-      accept.onclick = async () => {
-        try {
-          await updateDoc(
-            doc(db, "friendRequests", requestDoc.id),
-            { status: "accepted" }
-          );
-          await loadFriendRequests();
-          await loadFriends();
-        } catch (error) {
-          alert("Could not accept request: " + error.message);
-        }
+      const accept=document.createElement("button");
+      accept.textContent="Accept ❤️";
+      accept.onclick=async()=>{
+        accept.disabled=true;
+        try{
+          await updateDoc(doc(db,"friendRequests",requestDoc.id),{status:"accepted"});
+          await refreshFriends();
+        }catch(e){accept.disabled=false;alert("Could not accept request: "+e.message);}
       };
 
-      const reject = document.createElement("button");
-      reject.textContent = "Reject";
-      reject.style.background = "#555";
-
-      reject.onclick = async () => {
-        try {
-          await updateDoc(
-            doc(db, "friendRequests", requestDoc.id),
-            { status: "rejected" }
-          );
+      const reject=document.createElement("button");
+      reject.textContent="Reject";reject.className="danger";
+      reject.onclick=async()=>{
+        reject.disabled=true;
+        try{
+          await updateDoc(doc(db,"friendRequests",requestDoc.id),{status:"rejected"});
           await loadFriendRequests();
-        } catch (error) {
-          alert("Could not reject request: " + error.message);
-        }
+        }catch(e){reject.disabled=false;alert("Could not reject request: "+e.message);}
       };
-
-      card.appendChild(accept);
-      card.appendChild(reject);
+      card.append(accept,reject);
       container.appendChild(card);
     }
-
-  } catch (error) {
-    console.error(error);
-    addText(container, "Could not load requests: " + error.message);
-  }
+  }catch(e){console.error(e);addText(container,"Could not load requests: "+e.message);}
 }
 
-// LOAD ACCEPTED FRIENDS
-async function loadFriends() {
-  const container = document.getElementById("myFriends");
-  container.replaceChildren();
-
-  if (!currentUser) return;
-
-  try {
-    const sent = await getDocs(query(
-      collection(db, "friendRequests"),
-      where("fromUid", "==", currentUser.uid),
-      where("status", "==", "accepted")
-    ));
-
-    const received = await getDocs(query(
-      collection(db, "friendRequests"),
-      where("toUid", "==", currentUser.uid),
-      where("status", "==", "accepted")
-    ));
-
-    const friendIds = new Set();
-
-    sent.forEach(item => friendIds.add(item.data().toUid));
-    received.forEach(item => friendIds.add(item.data().fromUid));
-
-    if (friendIds.size === 0) {
-      addText(container, "Your friends will appear here.");
-      return;
-    }
-
-    for (const friendId of friendIds) {
-      const profileSnapshot = await getDoc(
-        doc(db, "publicProfiles", friendId)
-      );
-
-      if (profileSnapshot.exists()) {
-        container.appendChild(makeFriendCard(profileSnapshot.data()));
-      }
-    }
-
-  } catch (error) {
-    console.error(error);
-    addText(container, "Could not load friends: " + error.message);
-  }
-}
-
-// REFRESH FRIENDS AREA
-async function refreshFriends() {
-  await Promise.all([
-    loadFriendRequests(),
-    loadFriends()
+// Find accepted friend IDs
+async function getAcceptedFriends(){
+  const [sent,received]=await Promise.all([
+    getDocs(query(collection(db,"friendRequests"),
+      where("fromUid","==",currentUser.uid),where("status","==","accepted"))),
+    getDocs(query(collection(db,"friendRequests"),
+      where("toUid","==",currentUser.uid),where("status","==","accepted")))
   ]);
+  const ids=new Set();
+  sent.forEach(item=>ids.add(item.data().toUid));
+  received.forEach(item=>ids.add(item.data().fromUid));
+  return [...ids];
 }
 
-// CHECK LOGIN AND LOAD PROFILE
-onAuthStateChanged(auth, async user => {
-  currentUser = user;
-
-  if (user) {
-    document.getElementById("loginScreen").hidden = true;
-    document.getElementById("appScreen").hidden = false;
-
-    document.getElementById("userEmail").textContent =
-      "Email: " + (user.email || "Google user");
-
-    document.getElementById("profileName").textContent =
-      "Name: " + (
-        user.displayName ||
-        (user.email ? user.email.split("@")[0] : "AIN CHAT User")
-      );
-
-    const photo = document.getElementById("profilePhoto");
-
-    if (user.photoURL) {
-      photo.src = user.photoURL;
-      photo.style.display = "block";
-    } else {
-      photo.removeAttribute("src");
-      photo.style.display = "none";
+async function loadFriends(){
+  const container=$("myFriends");
+  container.replaceChildren();
+  if(!currentUser)return;
+  try{
+    const ids=await getAcceptedFriends();
+    if(!ids.length){addText(container,"Your friends will appear here.","p").className="empty";return;}
+    for(const id of ids){
+      const snap=await getDoc(doc(db,"publicProfiles",id));
+      if(snap.exists())container.appendChild(makeFriendCard(snap.data()));
     }
+  }catch(e){console.error(e);addText(container,"Could not load friends: "+e.message);}
+}
 
-    try {
-      await saveUserProfile(user);
-      await refreshFriends();
-    } catch (error) {
-      console.error("Profile or Friends error:", error);
-      alert("Some profile or Friends data could not load. Check your Firestore rules.");
+async function loadChatFriends(){
+  const container=$("chatFriends");
+  container.replaceChildren();
+  if(!currentUser)return;
+  try{
+    const ids=await getAcceptedFriends();
+    if(!ids.length){addText(container,"Add friends and accept requests to start chatting.","p").className="empty";return;}
+    for(const id of ids){
+      const snap=await getDoc(doc(db,"publicProfiles",id));
+      if(!snap.exists())continue;
+      const profile=snap.data();
+      const card=makeFriendCard(profile);
+      const button=document.createElement("button");
+      button.textContent="💬 Open Chat";
+      button.onclick=()=>openChat(profile);
+      card.appendChild(button);
+      container.appendChild(card);
     }
+  }catch(e){console.error(e);addText(container,"Could not load chat friends: "+e.message);}
+}
 
-  } else {
-    document.getElementById("loginScreen").hidden = false;
-    document.getElementById("appScreen").hidden = true;
+async function refreshFriends(){
+  await Promise.all([loadFriendRequests(),loadFriends(),loadChatFriends()]);
+}
+
+// Open or create a private conversation
+async function openChat(friend){
+  if(!currentUser)return;
+  if(stopMessages){stopMessages();stopMessages=null;}
+  const ids=[currentUser.uid,friend.uid].sort();
+  const conversationId=ids.join("_");
+  activeConversation=conversationId;
+  $("chatWindow").hidden=false;
+  $("chatTitle").textContent="💬 "+(friend.displayName||"Friend");
+  $("chatMessages").replaceChildren();
+  chatStatus("Opening conversation...");
+  $("messageInput").value="";
+
+  try{
+    const conversationRef=doc(db,"conversations",conversationId);
+    await setDoc(conversationRef,{
+      participantIds:ids,
+      updatedAt:serverTimestamp()
+    },{merge:true});
+
+    const messagesQuery=query(
+      collection(db,"conversations",conversationId,"messages"),
+      orderBy("createdAt","asc"),limit(100)
+    );
+
+    stopMessages=onSnapshot(messagesQuery,snapshot=>{
+      const area=$("chatMessages");
+      area.replaceChildren();
+      snapshot.forEach(messageDoc=>{
+        const message=messageDoc.data();
+        const bubble=document.createElement("div");
+        bubble.className="bubble"+(message.senderUid===currentUser.uid?" mine":"");
+        addText(bubble,message.text||"");
+        const time=document.createElement("small");
+        time.textContent=message.createdAt?.toDate
+          ? message.createdAt.toDate().toLocaleString()
+          : "Sending...";
+        bubble.appendChild(time);
+        area.appendChild(bubble);
+      });
+      area.scrollTop=area.scrollHeight;
+      chatStatus(snapshot.empty?"Say hello! ❤️":"");
+    },error=>{
+      console.error(error);
+      chatStatus("Unable to load messages. Check your Firestore rules.");
+    });
+  }catch(e){
+    console.error(e);
+    chatStatus("Could not open chat: "+e.message);
   }
+}
+
+async function sendCurrentMessage(){
+  const text=$("messageInput").value.trim();
+  if(!text||!activeConversation||!currentUser)return;
+  const button=$("sendMessage");
+  button.disabled=true;
+  try{
+    await addDoc(collection(db,"conversations",activeConversation,"messages"),{
+      text,
+      senderUid:currentUser.uid,
+      createdAt:serverTimestamp()
+    });
+    await setDoc(doc(db,"conversations",activeConversation),{
+      updatedAt:serverTimestamp()
+    },{merge:true});
+    $("messageInput").value="";
+    chatStatus("");
+  }catch(e){
+    console.error(e);
+    chatStatus("Message could not be sent: "+e.message);
+  }finally{button.disabled=false;}
+}
+
+$("sendMessage").onclick=sendCurrentMessage;
+$("messageInput").addEventListener("keydown",event=>{
+  if(event.key==="Enter")sendCurrentMessage();
+});
+$("closeChat").onclick=()=>{
+  if(stopMessages){stopMessages();stopMessages=null;}
+  activeConversation=null;
+  $("chatWindow").hidden=true;
+  chatStatus("");
+};
+
+document.querySelectorAll(".roomInfo").forEach(button=>{
+  button.onclick=()=>alert("AIN CHAT live rooms are not connected yet. This section is ready for the next development stage.");
 });
 
+// Authentication state
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+  if(user){
+    $("loginScreen").hidden=true;
+    $("appScreen").hidden=false;
+    $("userEmail").textContent="Email: "+(user.email||"Google user");
+    $("profileName").textContent="Name: "+(
+      user.displayName||(user.email?user.email.split("@")[0]:"AIN CHAT User")
+    );
+    const photo=$("profilePhoto");
+    if(user.photoURL){photo.src=user.photoURL;photo.style.display="block";}
+    else{photo.removeAttribute("src");photo.style.display="none";}
+    try{
+      await saveUserProfile(user);
+      await refreshFriends();
+    }catch(e){
+      console.error("Profile loading error:",e);
+      alert("Some account or friends information could not load. Please check your Firestore rules.");
+    }
+  }else{
+    if(stopMessages){stopMessages();stopMessages=null;}
+    activeConversation=null;
+    $("loginScreen").hidden=false;
+    $("appScreen").hidden=true;
+  }
+});
 </script>
-
 </body>
 </html>
