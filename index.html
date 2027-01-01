@@ -7,7 +7,9 @@
 <title>AIN CHAT ❤️</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -99,6 +101,22 @@ input {
   color: #222;
 }
 
+.forgot-btn {
+  background: linear-gradient(120deg,#6545ff,#e83eaa);
+  color: white;
+  border: 1px solid #ffffff55;
+  border-radius: 25px;
+  padding: 13px;
+  font-size: 14px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px #a34bff66;
+  transition: 0.3s;
+}
+
+.forgot-btn:active {
+  transform: scale(.97);
+}
+
 #accountStatus {
   font-size: 13px;
   color: #ffd2ef;
@@ -149,7 +167,6 @@ main {
   padding: 15px;
   margin-top: 12px;
 }
-
 </style>
 </head>
 
@@ -175,6 +192,7 @@ main {
     </div>
 
     <div class="brand">AIN CHAT</div>
+
     <p class="tagline">
       ❤️ Connect with the world<br>
       Make friends • Share moments • Enjoy
@@ -182,19 +200,32 @@ main {
 
     <h3>Welcome! Let's connect.</h3>
 
-    <input id="email" type="email" placeholder="Your email">
-    <input id="password" type="password" placeholder="Your password">
+    <input id="email" type="email"
+      placeholder="Your email" autocomplete="email">
+
+    <input id="password" type="password"
+      placeholder="Your password" autocomplete="current-password">
 
     <button id="register">Create Account</button>
+
     <button id="login">Log In</button>
+
+    <button id="forgotPassword" class="forgot-btn">
+      🔐 Forgot Password?
+    </button>
+
     <button id="google" class="google">
-  <img
-    src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-    alt="Google"
-    style="width:22px;height:22px;vertical-align:middle;margin-right:10px;">
-  Continue with Google
-</button>
-    <p id="accountStatus">Join the AIN CHAT family today! ❤️</p>
+      <img
+        src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+        alt="Google"
+        style="width:22px;height:22px;vertical-align:middle;margin-right:10px;">
+      Continue with Google
+    </button>
+
+    <p id="accountStatus">
+      Join the AIN CHAT family today! ❤️
+    </p>
+
   </div>
 </section>
 
@@ -221,15 +252,21 @@ main {
 
 <section class="panel" id="rooms">
   <h2>🎙️ Group Voice Rooms</h2>
+
   <div class="room">
     <h3>🌍 Friends Around the World</h3>
     <p>Meet new people and make friends.</p>
-    <button onclick="alert('Real voice rooms are coming in a later development step!')">Join Room</button>
+    <button onclick="alert('Real voice rooms are coming in a later development step!')">
+      Join Room
+    </button>
   </div>
+
   <div class="room">
     <h3>🎵 Music & Fun</h3>
     <p>Enjoy music with your friends.</p>
-    <button onclick="alert('Music rooms are coming soon!')">Join Room</button>
+    <button onclick="alert('Music rooms are coming soon!')">
+      Join Room
+    </button>
   </div>
 </section>
 
@@ -262,6 +299,7 @@ import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  sendPasswordResetEmail,
   GoogleAuthProvider,
   signInWithPopup,
   signOut,
@@ -289,9 +327,11 @@ const status = document.getElementById("accountStatus");
 document.getElementById("register").onclick = async () => {
   try {
     status.textContent = "Creating your account...";
+
     await createUserWithEmailAndPassword(
-      auth, email.value, password.value
+      auth, email.value.trim(), password.value
     );
+
   } catch (error) {
     status.textContent = error.message;
   }
@@ -300,35 +340,81 @@ document.getElementById("register").onclick = async () => {
 document.getElementById("login").onclick = async () => {
   try {
     status.textContent = "Logging in...";
+
     await signInWithEmailAndPassword(
-      auth, email.value, password.value
+      auth, email.value.trim(), password.value
     );
+
   } catch (error) {
     status.textContent = error.message;
   }
 };
 
+// FORGOT PASSWORD FEATURE
+document.getElementById("forgotPassword").onclick = async () => {
+  const userEmail = email.value.trim();
+
+  if (!userEmail) {
+    status.textContent =
+      "Please enter your email address first.";
+    email.focus();
+    return;
+  }
+
+  try {
+    status.textContent = "Sending password reset email...";
+
+    await sendPasswordResetEmail(auth, userEmail);
+
+    status.textContent =
+      "❤️ Password reset link sent! Check your email inbox.";
+
+  } catch (error) {
+
+    if (error.code === "auth/invalid-email") {
+      status.textContent = "Please enter a valid email address.";
+    } else if (error.code === "auth/user-not-found") {
+      status.textContent = "No account found with this email.";
+    } else {
+      status.textContent =
+        "Unable to send reset email. Please try again.";
+      console.error(error);
+    }
+  }
+};
+
+// GOOGLE LOGIN
 document.getElementById("google").onclick = async () => {
   try {
     status.textContent = "Opening Google...";
+
     await signInWithPopup(auth, provider);
+
   } catch (error) {
     status.textContent = error.message;
   }
 };
 
-document.getElementById("logout").onclick = () => signOut(auth);
+// LOGOUT
+document.getElementById("logout").onclick = () => {
+  signOut(auth);
+};
 
+// CHECK LOGIN STATUS
 onAuthStateChanged(auth, user => {
+
   if (user) {
     document.getElementById("loginScreen").hidden = true;
     document.getElementById("appScreen").hidden = false;
+
     document.getElementById("userEmail").textContent =
       "Logged in as: " + (user.email || "Google user");
+
   } else {
     document.getElementById("loginScreen").hidden = false;
     document.getElementById("appScreen").hidden = true;
   }
+
 });
 
 </script>
