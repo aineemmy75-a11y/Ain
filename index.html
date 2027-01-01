@@ -60,12 +60,21 @@ main{max-width:900px;margin:auto;padding:17px}
 #voiceCall{background:linear-gradient(135deg,#7655ff,#a34cff)}
 #videoCall{background:linear-gradient(135deg,#ed43a5,#ff6b91)}
 .call-buttons button:hover{transform:translateY(-3px);box-shadow:0 10px 25px #0007}
-#callArea,#incomingCall{padding:16px;margin-top:15px;border-radius:20px;background:linear-gradient(145deg,#21183d,#40204f);border:1px solid #ffffff25;text-align:center}
-#incomingCall{border-color:#ed4ca8}
-#callArea video{background:#100d20;border-radius:15px;object-fit:cover}
-#remoteVideo{width:100%;min-height:180px}
-#localVideo{width:110px;height:145px;border:2px solid #ed4ca8;margin-top:10px}
-#endCall{background:linear-gradient(135deg,#ff304f,#b91643);border-radius:15px;width:100%}
+#incomingCall{padding:16px;margin-top:15px;border-radius:20px;background:linear-gradient(145deg,#21183d,#40204f);border:1px solid #ed4ca8;text-align:center}
+#callArea{position:fixed;inset:0;z-index:10000;width:100vw;height:100vh;height:100dvh;margin:0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));border:0;border-radius:0;background:radial-gradient(circle at 15% 10%,#45205f 0,transparent 40%),linear-gradient(145deg,#100d20,#21132f 60%,#30143a);display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;text-align:center}
+#callArea[hidden]{display:none!important}
+#callArea #callStatus{width:100%;margin:8px 0 14px;color:#fff;font-size:16px;line-height:1.45}
+#callArea .call-stage{position:relative;display:flex;align-items:center;justify-content:center;width:100%;flex:1;min-height:0;overflow:hidden;border-radius:22px;background:radial-gradient(circle,#38234f,#120f20 75%);border:1px solid #ffffff20}
+#callArea video{background:#100d20;object-fit:cover}
+#remoteVideo{width:100%;height:100%;min-height:0;max-height:100%;border-radius:18px}
+#localVideo{position:absolute;right:12px;bottom:12px;width:clamp(90px,25vw,145px);height:clamp(125px,30vh,190px);border:2px solid #ed4ca8;border-radius:15px;box-shadow:0 6px 22px #0009;z-index:2}
+#callArea.audio-only .call-stage:before{content:"❤️";display:grid;place-items:center;width:125px;height:125px;border-radius:50%;font-size:58px;background:linear-gradient(135deg,#7655ff,#ed43a5);box-shadow:0 0 55px #ed43a577}
+#callControls{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding-top:16px;flex-wrap:wrap}
+#callControls button{min-width:125px;margin:0;border-radius:16px;padding:15px 18px}
+#toggleMute{background:linear-gradient(135deg,#62577f,#8870ad)}
+#toggleMute.is-muted{background:linear-gradient(135deg,#d33c61,#a51e49)}
+#endCall{background:linear-gradient(135deg,#ff304f,#b91643);border-radius:16px;min-width:145px}
+@media(max-width:480px){#callArea{padding:14px 12px calc(14px + env(safe-area-inset-bottom))}#callControls{gap:8px}#callControls button{flex:1;min-width:0;padding:14px 10px;font-size:13px}}
 .empty{color:#c9c2e8;font-size:14px;padding:10px 0}
 footer{text-align:center;padding:25px;color:#bcb4d8;font-size:12px}
 #globalCallNotice{max-width:900px;margin:14px auto;padding:0 17px}
@@ -108,7 +117,8 @@ footer{text-align:center;padding:25px;color:#bcb4d8;font-size:12px}
    <div id="chatFriends"><p class="empty">Your accepted friends will appear here.</p></div>
    <div id="chatWindow" hidden>
     <button id="closeChat" class="small-button secondary">← Back to friends</button><h3 id="chatTitle">Conversation</h3>
-    <div class="call-buttons"><button id="voiceCall">📞 Voice Call</button><button id="videoCall">📹 Video Call</button></div>
+    <p class="message">Open an accepted friend's conversation before starting a private call. Keep this page open while calling.</p>
+    <div class="call-buttons"><button id="voiceCall" type="button">📞 Voice Call</button><button id="videoCall" type="button">📹 Video Call</button></div>
     <div id="chatMessages" aria-live="polite"></div>
     <div class="chat-compose"><input id="messageInput" type="text" maxlength="2000" placeholder="Write a message..."><button id="sendMessage">Send</button></div>
     <p id="chatStatus" class="message" aria-live="polite"></p>
@@ -126,13 +136,22 @@ footer{text-align:center;padding:25px;color:#bcb4d8;font-size:12px}
   <h3>📞 Incoming Call ❤️</h3><p id="incomingCaller">Someone is calling you...</p>
   <button id="acceptCall">Accept ❤️</button><button id="rejectCall" class="danger">Reject</button>
  </div>
- <div id="callArea" hidden>
-  <p id="callStatus">Connecting...</p><video id="remoteVideo" autoplay playsinline></video>
-  <video id="localVideo" autoplay muted playsinline></video><button id="endCall">🔴 End Call</button>
+ <div id="callArea" class="audio-only" hidden>
+  <p id="callStatus" aria-live="polite">Connecting...</p>
+  <div class="call-stage">
+   <video id="remoteVideo" autoplay playsinline></video>
+   <video id="localVideo" autoplay muted playsinline hidden></video>
+  </div>
+  <div id="callControls">
+   <button id="toggleMute" type="button" aria-pressed="false">🎙️ Mute</button>
+   <button id="endCall" type="button">🔴 End Call</button>
+  </div>
  </div>
 </div>
 
 <script type="module">
+window.addEventListener("error",event=>{console.error("AIN CHAT page error:",event.error||event.message);const s=document.getElementById("chatStatus");if(s)s.textContent="App error: "+(event.message||"Please reload AIN CHAT.");});
+window.addEventListener("unhandledrejection",event=>{console.error("AIN CHAT async error:",event.reason);const s=document.getElementById("chatStatus");if(s)s.textContent="App error: "+(event.reason?.message||"Please reload AIN CHAT.");});
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {
  getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,
@@ -173,6 +192,10 @@ function status(message){$("accountStatus").textContent=message;}
 function chatStatus(message){$("chatStatus").textContent=message;}
 function explainError(error){
  const code=error?.code||"";
+ if(error?.name==="NotAllowedError"||error?.name==="PermissionDeniedError")return "Microphone/camera permission was blocked. In the phone browser, open Site settings and allow Microphone (and Camera for video), then reload AIN CHAT.";
+ if(error?.name==="NotFoundError")return "This phone could not find a microphone or camera. Check that one is available.";
+ if(error?.name==="NotReadableError")return "The microphone or camera is being used by another app. Close that app and try again.";
+ if(error?.name==="SecurityError")return "Microphone/camera needs the secure HTTPS version of AIN CHAT.";
  const messages={
   "auth/invalid-email":"Please enter a valid email address.",
   "auth/user-not-found":"No account was found with that email.",
@@ -343,6 +366,26 @@ async function sendCurrentMessage(){
 $("sendMessage").onclick=sendCurrentMessage;
 $("messageInput").addEventListener("keydown",event=>{if(event.key==="Enter")sendCurrentMessage();});
 
+let localAudioMuted=false;
+function setCallMode(isVideo){
+ $("callArea").classList.toggle("audio-only",!isVideo);
+ $("remoteVideo").hidden=!isVideo;
+ $("localVideo").hidden=!isVideo;
+}
+function updateMuteButton(){
+ const button=$("toggleMute");
+ button.textContent=localAudioMuted?"🔇 Unmute":"🎙️ Mute";
+ button.classList.toggle("is-muted",localAudioMuted);
+ button.setAttribute("aria-pressed",String(localAudioMuted));
+}
+function toggleCallMute(){
+ if(!localStream){showCallStatus("Your microphone is not ready yet.");return;}
+ const audioTracks=localStream.getAudioTracks();
+ if(!audioTracks.length){showCallStatus("No microphone audio track is available.");return;}
+ localAudioMuted=!localAudioMuted;
+ audioTracks.forEach(track=>track.enabled=!localAudioMuted);
+ updateMuteButton();
+}
 function showCallStatus(message){$("callStatus").textContent=message;}
 function stopCallListeners(){if(callDocUnsub){callDocUnsub();callDocUnsub=null;}if(remoteCandidatesUnsub){remoteCandidatesUnsub();remoteCandidatesUnsub=null;}}
 function cleanupCall(message,hideArea=true){
@@ -351,6 +394,7 @@ function cleanupCall(message,hideArea=true){
  if(localStream){localStream.getTracks().forEach(track=>track.stop());localStream=null;}
  if(remoteStream){remoteStream.getTracks().forEach(track=>track.stop());remoteStream=null;}
  $("localVideo").srcObject=null;$("remoteVideo").srcObject=null;
+ localAudioMuted=false;updateMuteButton();
  activeCallId=null;callRole=null;pendingRemoteCandidates=[];localCandidateQueue=[];
  candidateWriteReady=false;remoteDescriptionReady=false;answerHandled=false;
  if(hideArea)$("callArea").hidden=true;
@@ -417,18 +461,24 @@ function listenToCallDocument(){
     remoteDescriptionReady=true;await flushRemoteCandidates();showCallStatus("The other person accepted. Connecting...");
    }catch(e){console.error(e);cleanupCall("Could not connect the call: "+explainError(e));}
   }
- },error=>{console.error("Call listener error:",error);chatStatus("Call status error: "+explainError(error));});
+ },error=>{console.error("Call listener error:",error);showCallStatus("Call status could not be read. Check Firestore calls rules: "+explainError(error));});
 }
 function getCallMedia(isVideo){
  if(!navigator.mediaDevices?.getUserMedia)throw new Error("This browser cannot access the microphone or camera. Open AIN CHAT using its HTTPS website.");
  return navigator.mediaDevices.getUserMedia({audio:true,video:isVideo?{facingMode:"user"}:false});
 }
 async function startCall(isVideo){
- if(!currentUser||!activeFriend||!activeConversation){alert("Open a friend's chat first.");return;}
- if(activeCallId){alert("You already have an active call.");return;}
- $("callArea").hidden=false;$("incomingCall").hidden=true;$("remoteVideo").hidden=!isVideo;$("localVideo").hidden=!isVideo;
- showCallStatus("Requesting microphone and camera permission...");
+ if(!currentUser){alert("Please log in before calling.");return;}
+ if(!activeFriend||!activeConversation){chatStatus("Open a friend's chat first, then tap Call.");alert("Open a friend's chat first, then tap Call.");return;}
+ if(activeCallId){chatStatus("You already have an active call.");return;}
+ const callButton=$(isVideo?"videoCall":"voiceCall");
+ const otherButton=$(isVideo?"voiceCall":"videoCall");
+ callButton.disabled=true;otherButton.disabled=true;
+ $("callArea").hidden=false;$("incomingCall").hidden=true;setCallMode(isVideo);
+ showCallStatus("Checking phone permissions...");
  try{
+  if(!window.isSecureContext){throw new Error("Open the published HTTPS AIN CHAT link, not a preview or local file.");}
+  showCallStatus("Requesting "+(isVideo?"microphone and camera":"microphone")+" permission...");
   localStream=await getCallMedia(isVideo);$("localVideo").srcObject=localStream;
   const callRef=doc(collection(db,"calls"));activeCallId=callRef.id;callRole="caller";createPeerConnection();
   const offer=await peerConnection.createOffer();await peerConnection.setLocalDescription(offer);
@@ -452,7 +502,7 @@ function startIncomingCallListener(){
   catch(e){console.error("Could not load caller profile:",e);}
   if(!incomingCallData||incomingCallData.id!==ringing.id)return;
   $("incomingCaller").textContent=callerName+" is calling you ❤️";$("incomingCall").hidden=false;
- },error=>{console.error("Incoming call listener error:",error);chatStatus("Incoming-call listener error: "+explainError(error));});
+ },error=>{console.error("Incoming call listener error:",error);$("incomingCall").hidden=true;chatStatus("AIN CHAT cannot check incoming calls. Check Firestore rules for the calls collection: "+explainError(error));});
 }
 async function acceptIncomingCall(){
  if(!incomingCallData||activeCallId)return;
@@ -460,7 +510,7 @@ async function acceptIncomingCall(){
  try{
   const isVideo=call.offer?.sdp?.includes("m=video")||false;
   activeCallId=call.id;callRole="callee";$("incomingCall").hidden=true;$("callArea").hidden=false;
-  $("remoteVideo").hidden=!isVideo;$("localVideo").hidden=!isVideo;showCallStatus("Answering call...");
+  setCallMode(isVideo);showCallStatus("Answering call...");
   localStream=await getCallMedia(isVideo);$("localVideo").srcObject=localStream;createPeerConnection();
   await peerConnection.setRemoteDescription(new RTCSessionDescription(call.offer));
   remoteDescriptionReady=true;await flushRemoteCandidates();
@@ -485,6 +535,7 @@ async function endCurrentCall(){
  cleanupCall("Call ended.");
 }
 $("voiceCall").onclick=()=>startCall(false);$("videoCall").onclick=()=>startCall(true);
+$("toggleMute").onclick=toggleCallMute;updateMuteButton();
 $("acceptCall").onclick=acceptIncomingCall;$("rejectCall").onclick=rejectIncomingCall;$("endCall").onclick=endCurrentCall;
 $("closeChat").onclick=async()=>{
  if(activeCallId)await endCurrentCall();if(stopMessages){stopMessages();stopMessages=null;}
