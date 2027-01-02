@@ -1,220 +1,1338 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e9fbf9">
 <title>AIN CHAT ❤️</title>
+
 <style>
-*{box-sizing:border-box} :root{--aqua:#25c9c2;--ink:#294448;--muted:#819596}
+*{box-sizing:border-box}
+:root{--aqua:#25c9c2;--ink:#294448}
 body{margin:0;font-family:Arial,sans-serif;background:#e9fbf9;color:var(--ink)}
 button{border:0;border-radius:13px;padding:12px 16px;background:linear-gradient(120deg,#26c7c0,#6399ed);color:white;font-weight:bold;cursor:pointer;margin-top:8px}
-button:disabled{opacity:.55}input{width:100%;padding:13px;margin:8px 0;border:1px solid #e0eeec;border-radius:12px;background:#f4f9f8;color:#294448;font-size:15px}
+button:disabled{opacity:.5}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #e0eeec;border-radius:12px;background:#f4f9f8;font-size:15px}
 [hidden]{display:none!important}
-/* ORIGINAL AUTH DESIGN — kept separate from the signed-in app */
-#loginScreen{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:28px 14px;background:radial-gradient(ellipse at 12% 18%,#e4edf8 0 18%,transparent 19%),radial-gradient(ellipse at 85% 78%,#dce8f4 0 22%,transparent 23%),linear-gradient(135deg,#d9e4f1,#cbd9e9 52%,#e4edf5);color:#17151a}
-.auth-shell{width:min(64vw,650px);min-width:290px;max-width:650px;position:relative;padding-top:clamp(110px,16vw,250px);filter:drop-shadow(0 18px 22px #65768a35)}
-.auth-top{position:absolute;top:0;left:0;right:0;height:clamp(170px,25vw,270px);border-radius:clamp(34px,6vw,62px) clamp(34px,6vw,62px) 0 0;background:linear-gradient(145deg,#f28b68,#e97858 62%,#e86f52);text-align:center;color:#fff}
-.auth-top h1{margin:clamp(36px,6vw,92px) 0 0;font-size:clamp(25px,4.8vw,54px)}
-.auth-panel{position:relative;background:#fff;border-radius:clamp(34px,6vw,62px);padding:clamp(28px,5vw,88px) clamp(22px,4vw,40px) 40px;text-align:center}
-.auth-panel input{display:block;width:100%;height:clamp(52px,7.4vw,88px);margin:0 0 14px;padding:0 25px;border:0;border-radius:999px;background:#f4f2f4;color:#28252b;font-size:clamp(14px,2.1vw,24px)}
-.auth-panel input::placeholder{color:#88848a}.google-auth{width:100%;height:clamp(52px,7.4vw,88px);margin:0 0 25px;border:2px solid #e8e5e9;border-radius:999px;background:#fff;color:#29262d;font-size:clamp(14px,2.2vw,24px);font-weight:400}
-.auth-or{color:#777;margin:0 0 22px}.password-wrap{position:relative}.password-wrap input{padding-right:65px}
-.eye-toggle{position:absolute;right:0;top:0;width:58px;height:100%;margin:0;border-radius:0 999px 999px 0;background:#f4f2f4;color:#69666c}
-.auth-submit{width:100%;height:clamp(58px,8vw,96px);margin:0 0 20px;border-radius:999px;background:#050507;font-size:clamp(15px,2.2vw,24px)}
-.auth-link{background:transparent;color:#252229;text-decoration:underline;padding:0;margin:0;font-weight:400}
-.reset-line{color:#777;margin:0 0 28px}.new-line{color:#17151a}
-#accountStatus{color:#b32645;font-size:13px;min-height:18px;overflow-wrap:anywhere}
-.auth-overlay{position:fixed;inset:0;z-index:20;background:linear-gradient(135deg,#d9e4f1,#cbd9e9 52%,#e4edf5);display:flex;align-items:center;justify-content:center;padding:20px}
-.auth-dialog{width:min(84vw,650px);position:relative;padding:150px 30px 34px;border-radius:45px;background:#fff;color:#17151a;text-align:center}
-.auth-dialog:before{content:"";position:absolute;left:0;right:0;top:0;height:145px;border-radius:45px 45px 0 0;background:linear-gradient(145deg,#f28b68,#e97858)}
-.auth-dialog h2{position:absolute;top:40px;left:10px;right:10px;color:white}.auth-dialog p{color:#777}.auth-dialog input{background:#f4f2f4;color:#28252b;border:0;border-radius:999px;height:55px;padding:0 20px}.auth-dialog button{width:100%;height:54px;border-radius:999px}.auth-dialog .secondary{background:transparent;color:#252229;text-decoration:underline}
-@media(max-width:600px){.auth-shell{width:min(86vw,430px);min-width:0;padding-top:130px}.auth-top{height:175px}.auth-top h1{margin-top:42px}.auth-panel{padding:35px 22px}.auth-dialog{width:92vw}}
-/* SIGNED-IN AQUA APP */
-#appScreen{min-height:100vh;background:#e9fbf9;color:var(--ink)}
-header{padding:22px 17px 17px;background:linear-gradient(135deg,#baf5ed,#e4fffb)}
-header h1{margin:0;color:#13aaa6;font-size:27px;letter-spacing:1px}header p{margin:7px 0 0;color:#718e8e;font-size:13px}
-nav{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:5;background:#fff;padding:11px 13px;box-shadow:0 4px 16px #315e5a0d}
-nav a{flex-shrink:0;text-decoration:none;color:#607477;background:#f0f6f5;padding:10px 14px;border-radius:25px;font-size:13px;font-weight:bold}
-nav a:first-child{background:#d9f8f3;color:#0baaa4}
+
+/* LOGIN */
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#d9e4f1,#cbd9e9,#e4edf5)}
+.auth-shell{width:min(90vw,430px);padding-top:130px;position:relative;filter:drop-shadow(0 18px 22px #65768a35)}
+.auth-top{position:absolute;top:0;width:100%;height:175px;border-radius:40px 40px 0 0;background:linear-gradient(145deg,#f28b68,#e97858);text-align:center;color:white}
+.auth-top h1{margin-top:42px}
+.auth-panel{position:relative;background:white;border-radius:40px;padding:35px 22px;text-align:center}
+.auth-panel input{height:52px;border:0;border-radius:30px;padding:0 20px;background:#f4f2f4}
+.auth-panel button{width:100%;height:54px;border-radius:30px}
+.auth-panel .auth-link{background:transparent;color:#222;text-decoration:underline;height:auto;padding:5px;width:auto}
+.auth-submit{background:#080808}
+#accountStatus{font-size:13px;color:#b32645;overflow-wrap:anywhere}
+.password-wrap{position:relative}
+.password-wrap button{position:absolute;right:0;top:8px;width:50px;height:52px;background:#eee;color:#333;margin:0;border-radius:0 30px 30px 0}
+.auth-overlay{position:fixed;inset:0;z-index:30;background:#d9e4f1;display:grid;place-items:center;padding:15px}
+.auth-dialog{background:white;border-radius:30px;padding:25px;width:min(95%,430px);text-align:center}
+.auth-dialog input{display:block}
+.auth-dialog button{width:100%}
+
+/* MAIN APP */
+#appScreen{min-height:100vh}
+header{padding:22px 17px;background:linear-gradient(135deg,#baf5ed,#e4fffb)}
+header h1{margin:0;color:#13aaa6;font-size:27px}
+header p{margin:7px 0;color:#718e8e;font-size:13px}
+nav{display:flex;gap:8px;overflow-x:auto;position:sticky;top:0;z-index:5;background:white;padding:11px;box-shadow:0 4px 16px #315e5a0d}
+nav a{flex-shrink:0;text-decoration:none;color:#607477;background:#f0f6f5;padding:11px 14px;border-radius:25px;font-size:13px;font-weight:bold}
 main{max-width:1050px;margin:auto;padding:14px}
-.panel{background:#fff;border-radius:19px;padding:17px;margin:0 0 18px;box-shadow:0 5px 20px #367a7010}
-.panel h2{font-size:20px;margin:0 0 13px;color:#30484a}.panel h3{color:#40595a}
-.hero{background:linear-gradient(120deg,#31c8d0,#648ef1);border-radius:18px;padding:23px 18px;color:#fff}.hero h2{color:#fff;margin:0 0 8px}.hero p{margin:0;line-height:1.5;color:#efffff;font-size:14px}
-.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:13px}.feature{background:#f5fbfa;border:1px solid #e3f3f0;border-radius:15px;padding:14px 6px;text-align:center;color:#597174;font-size:12px}.feature span{display:block;font-size:25px;margin-bottom:7px}
-.room{min-height:165px;border-radius:17px;margin-top:12px;padding:17px;color:white;background:linear-gradient(90deg,#172d3cbb,#172d3c20),url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85") center/cover}
-.room:nth-of-type(3){background:linear-gradient(90deg,#172d3cbb,#172d3c20),url("https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=1000&q=85") center/cover}
-.room h3,.room p{color:white}.room button{background:white;color:#159e9c}
-.friend-card,#chatFriends,#chatWindow{background:#f5fbfa;border:1px solid #e4f0ee;border-radius:14px;padding:13px;margin-top:10px;overflow-wrap:anywhere}
-.friend-card img,.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:9px}
-.small-button{margin-right:5px}.secondary{background:#e8f3f2;color:#547274}.danger{background:#b82e50}
-.message{color:#819596;font-size:13px;overflow-wrap:anywhere}.empty{color:#89999b;font-size:14px}
-#profile{text-align:center}#profilePhoto{width:90px;height:90px;border-radius:50%;object-fit:cover;display:none;margin:12px auto;border:3px solid #25c9c2}
+.panel{background:white;border-radius:19px;padding:17px;margin-bottom:18px;box-shadow:0 5px 20px #367a7010}
+.panel h2{margin-top:0}
+.hero{background:linear-gradient(120deg,#31c8d0,#648ef1);border-radius:18px;padding:23px;color:white}
+.hero h2{margin:0}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:13px}
+.feature{background:#f5fbfa;border:1px solid #e3f3f0;border-radius:15px;padding:14px 6px;text-align:center;font-size:12px}
+.feature span{display:block;font-size:25px;margin-bottom:7px}
+.room{min-height:160px;border-radius:17px;margin-top:12px;padding:17px;color:white;background:linear-gradient(90deg,#172d3cbb,#172d3c20),url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1000") center/cover}
+.room h3,.room p{color:white}
+.friend-card,#chatFriends{background:#f5fbfa;border:1px solid #e4f0ee;border-radius:14px;padding:13px;margin-top:10px;overflow-wrap:anywhere}
+.friend-card img{width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px}
+.empty,.message{color:#819596;font-size:13px}
 #chatMessages{height:300px;overflow:auto;padding:12px;border-radius:13px;background:#edf7f5;display:flex;flex-direction:column;gap:9px}
-.bubble{max-width:82%;padding:10px 13px;border-radius:14px;background:#dceeea;align-self:flex-start;overflow-wrap:anywhere}.bubble.mine{background:linear-gradient(120deg,#26c7c0,#6399ed);color:white;align-self:flex-end}.bubble small{display:block;font-size:10px;margin-top:5px}
-.chat-compose,.call-buttons{display:flex;gap:8px;margin-top:10px}.chat-compose input{flex:1;min-width:0}.chat-compose button{white-space:nowrap}
-.call-buttons button{flex:1}footer{text-align:center;padding:24px;color:#8da3a2;font-size:12px}
-#incomingCall{background:white;border:1px solid #b9e9e4;color:#344c4d;border-radius:20px;padding:15px;margin:12px}
-/* FULL-SCREEN VIDEO CALL — styled to match the supplied reference */
-#callArea{position:fixed;inset:0;z-index:10000;background:#111;color:#fff;display:flex;flex-direction:column;padding:0;overflow:hidden;font-family:Arial,sans-serif}
-#callArea[hidden]{display:none!important}
-.call-stage{position:absolute;inset:0;width:100%;height:100%;background:#171717;overflow:hidden;border-radius:0}
+.bubble{max-width:82%;padding:10px 13px;border-radius:14px;background:#dceeea;align-self:flex-start;overflow-wrap:anywhere}
+.bubble.mine{background:linear-gradient(120deg,#26c7c0,#6399ed);color:white;align-self:flex-end}
+.bubble small{display:block;font-size:10px;margin-top:5px}
+.chat-compose,.call-buttons{display:flex;gap:8px;margin-top:10px}
+.chat-compose input{flex:1;min-width:0}
+.call-buttons button{flex:1}
+.secondary{background:#e8f3f2;color:#547274}
+.danger{background:#b82e50}
+footer{text-align:center;padding:24px;color:#8da3a2;font-size:12px}
+
+/* SEPARATE PROFILE PAGE */
+#profileScreen{position:fixed;inset:0;z-index:9000;overflow-y:auto;background:#e3f7f5;color:#145f59;text-align:center}
+.profile-cover{height:270px;background:url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200") center/cover;border-radius:0 0 45% 45%}
+.profile-heading{position:relative;margin-top:-105px}
+#newProfilePhoto{width:175px;height:175px;border-radius:50%;border:4px solid #20c95b;object-fit:cover;background:#d0e9e5}
+.profile-edit{display:inline-block;margin:15px;background:#087c76;padding:15px 30px;border-radius:25px}
+#profileScreen h2{margin:12px 0 5px;font-size:27px}
+.profile-bio,.profile-location{color:#455e5b;margin:9px}
+.profile-stats{display:flex;justify-content:space-around;padding:22px 5px}
+.profile-stats strong{display:block;font-size:23px;margin-bottom:8px}
+.profile-tabs{display:flex;justify-content:space-around;position:sticky;top:0;background:#e3f7f5;padding:17px 5px;box-shadow:0 3px 7px #0002;z-index:2}
+.profile-tabs button{background:transparent;color:#42615e;border-radius:0;margin:0;padding:10px}
+.profile-tabs button.active{color:#087c76;border-bottom:4px solid #087c76}
+.profile-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px}
+.profile-gallery img{width:100%;aspect-ratio:1/1.25;object-fit:cover;border-radius:15px;box-shadow:0 4px 9px #0002}
+#profileEditForm{margin:15px;padding:20px;background:white;border-radius:18px}
+#profileEditForm input{background:#f0f8f7}
+.back-profile{position:absolute;top:15px;left:12px;background:#ffffffdd;color:#145f59}
+.profile-upload-label{display:block;margin-top:10px}
+#profileEditStatus{font-size:13px}
+#profileMediaEmpty{padding:30px}
+
+/* FULL SCREEN VIDEO CALL */
+#callArea{position:fixed;inset:0;z-index:10000;background:#111;color:white;display:flex;flex-direction:column;overflow:hidden}
+.call-stage{position:absolute;inset:0;background:#171717}
 #remoteVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#171717}
-#localVideo{position:absolute;right:5.5%;bottom:14%;width:43%;height:37%;max-width:250px;max-height:360px;object-fit:cover;background:#292929;border:2px solid #ffffffaa;border-radius:17px;box-shadow:0 5px 20px #0008;z-index:2}
-#callTop{position:absolute;top:max(24px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:4;text-align:center;text-shadow:0 2px 8px #000;width:55%;pointer-events:none}
-#callName{font-size:clamp(19px,5vw,28px);font-weight:800;margin:0 0 5px}#callTimer{font-size:15px;margin:0}
-.call-fab{position:absolute;z-index:5;width:62px;height:62px;border-radius:50%;background:#34363de8;color:white;display:grid;place-items:center;padding:0;margin:0;font-size:24px;box-shadow:0 3px 12px #0005;border:1px solid #ffffff20}
-#callExpand{top:max(24px,env(safe-area-inset-top));left:18px}#callAdd{top:max(24px,env(safe-area-inset-top));right:18px}#callChat{top:calc(max(24px,env(safe-area-inset-top)) + 78px);right:18px}
-#localActions{position:absolute;right:5.5%;bottom:calc(14% + 10px);z-index:4;display:flex;flex-direction:column;gap:9px}
-#localActions button{width:48px;height:48px;border-radius:50%;padding:0;margin:0;background:#34363de8;font-size:20px}
-#callControls{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;width:min(88%,680px);min-height:94px;border:2px solid #080808;border-radius:38px;background:#27282deF;display:flex;align-items:center;justify-content:space-around;gap:7px;padding:12px 13px;box-shadow:0 5px 22px #0008}
-#callControls button{width:clamp(52px,15vw,76px);height:clamp(52px,15vw,76px);border-radius:50%;padding:0;margin:0;display:grid;place-items:center;font-size:clamp(20px,5vw,29px);background:#f8f8fa;color:#101116}
-#callControls #callMore,#callControls #toggleMute{background:#55565d;color:#fff}
-#callControls #endCall{background:#e90046;color:white;font-size:28px}
-#callStatus{position:absolute;top:calc(max(24px,env(safe-area-inset-top)) + 58px);left:50%;transform:translateX(-50%);z-index:4;font-size:12px;color:#fff;text-shadow:0 1px 5px #000;white-space:nowrap;margin:0}
-#callMiniMenu{position:absolute;left:6%;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 105px);z-index:7;background:#292a30f2;border:1px solid #ffffff30;border-radius:16px;padding:12px;display:flex;gap:8px}
-#callMiniMenu button{margin:0;background:#4b4d55}
-#callArea.call-audio #remoteVideo{display:none}#callArea.call-audio .call-stage{background:radial-gradient(circle at center,#38404e,#111)}
-#callArea.call-audio .call-stage:after{content:"AIN CHAT ❤️";position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:bold;color:#fff8}
-@media(max-width:600px){#localVideo{right:5%;bottom:14%;width:43%;height:35%}#callControls{width:88%;min-height:86px;border-radius:34px;padding:10px 9px}#callTop{top:max(28px,env(safe-area-inset-top))}#callAdd,#callExpand{width:56px;height:56px}#localActions{right:5%;bottom:calc(14% + 8px)}}
-@media(max-width:600px){main{padding:11px}.feature-grid{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}.room{min-height:150px}}
+#localVideo{position:absolute;right:5%;bottom:14%;width:43%;height:35%;max-width:250px;object-fit:cover;background:#292929;border:2px solid white;border-radius:17px;z-index:2}
+#callTop{position:absolute;top:30px;left:50%;transform:translateX(-50%);z-index:4;text-align:center;text-shadow:0 2px 8px black}
+#callName{font-size:23px;font-weight:bold;margin:0 0 5px}
+#callTimer{margin:0}
+#callStatus{position:absolute;top:85px;left:50%;transform:translateX(-50%);z-index:4;font-size:12px;white-space:nowrap}
+.call-fab{position:absolute;z-index:5;width:55px;height:55px;border-radius:50%;background:#34363de8;color:white;padding:0;margin:0;font-size:24px}
+#callExpand{top:20px;left:15px}
+#callAdd{top:20px;right:15px}
+#localActions{position:absolute;right:5%;bottom:calc(14% + 8px);z-index:4;display:flex;flex-direction:column;gap:8px}
+#localActions button{width:45px;height:45px;border-radius:50%;padding:0;margin:0;background:#34363de8}
+#callControls{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:6;width:88%;min-height:85px;border-radius:34px;background:#27282d;display:flex;align-items:center;justify-content:space-around;gap:5px;padding:10px;box-shadow:0 5px 22px #0008}
+#callControls button{width:clamp(48px,14vw,68px);height:clamp(48px,14vw,68px);border-radius:50%;padding:0;margin:0;font-size:22px;background:#f8f8fa;color:#101116}
+#callControls #toggleMute,#callControls #callMore{background:#55565d;color:white}
+#callControls #endCall{background:#e90046;color:white}
+#callMiniMenu{position:absolute;left:6%;bottom:115px;z-index:7;background:#292a30;border-radius:16px;padding:12px}
+#callArea.call-audio #remoteVideo{display:none}
+#callArea.call-audio .call-stage{background:radial-gradient(circle,#38404e,#111)}
+#callArea.call-audio .call-stage:after{content:"AIN CHAT ❤️";position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
+@media(max-width:600px){
+ main{padding:11px}
+ .feature-grid{grid-template-columns:repeat(2,1fr)}
+ .panel{padding:14px}
+ .profile-cover{height:230px}
+ #newProfilePhoto{width:145px;height:145px}
+ .profile-heading{margin-top:-85px}
+ .profile-gallery{gap:8px;padding:12px}
+}
 </style>
 </head>
+
 <body>
-<section id="loginScreen" aria-label="AIN CHAT login">
- <div class="auth-shell"><div class="auth-top"><h1>Login Here</h1></div>
-  <div class="auth-panel">
-   <button id="google" class="google-auth" type="button"><b style="color:#4285f4">G</b> Sign in with Google</button>
-   <p class="auth-or">or</p>
-   <input id="email" type="email" placeholder="Email" autocomplete="username" aria-label="Email">
-   <div class="password-wrap"><input id="password" type="password" placeholder="Password" autocomplete="current-password" aria-label="Password"><button id="togglePassword" class="eye-toggle" type="button" aria-label="Show password">●</button></div>
-   <button id="login" class="auth-submit" type="button">Create account</button>
-   <p class="reset-line">Request a <button id="forgotPassword" class="auth-link" type="button">New Password</button></p>
-   <p class="new-line">New here? <button id="register" class="auth-link" type="button">Create an account</button></p>
-   <p id="accountStatus" aria-live="polite"></p>
-  </div>
- </div>
-</section>
-<div id="registerOverlay" class="auth-overlay" hidden><div class="auth-dialog">
- <h2>Create Account</h2><p>Join AIN CHAT</p>
- <input id="newName" placeholder="Your name" autocomplete="name">
- <input id="newEmail" type="email" placeholder="Email" autocomplete="email">
- <input id="newPassword" type="password" placeholder="Password (6+ characters)" autocomplete="new-password">
- <button id="createAccountNow" type="button">Create account</button>
- <button id="closeRegister" type="button" class="secondary">Already registered? Login here</button>
- <p id="registerStatus" aria-live="polite"></p>
-</div></div>
 
+<!-- LOGIN -->
+<section id="loginScreen">
+<div class="auth-shell">
+<div class="auth-top"><h1>Login Here</h1></div>
+<div class="auth-panel">
+<button id="google" style="background:white;color:#29262d;border:2px solid #eee">🌐 Sign in with Google</button>
+<p>or</p>
+<input id="email" type="email" placeholder="Email">
+<div class="password-wrap">
+<input id="password" type="password" placeholder="Password">
+<button id="togglePassword" type="button">●</button>
+</div>
+<button id="login" class="auth-submit">Login</button>
+<p>Request a <button id="forgotPassword" class="auth-link">New Password</button></p>
+<p>New here? <button id="register" class="auth-link">Create an account</button></p>
+<p id="accountStatus"></p>
+</div>
+</div>
+</section>
+
+<!-- REGISTER -->
+<div id="registerOverlay" class="auth-overlay" hidden>
+<div class="auth-dialog">
+<h2>Create Account ❤️</h2>
+<input id="newName" placeholder="Your name">
+<input id="newEmail" type="email" placeholder="Email">
+<input id="newPassword" type="password" placeholder="Password (6+ characters)">
+<button id="createAccountNow">Create account</button>
+<button id="closeRegister" class="secondary">Back to login</button>
+<p id="registerStatus"></p>
+</div>
+</div>
+
+<!-- MAIN APPLICATION -->
 <section id="appScreen" hidden>
-<header><h1>AIN CHAT ❤️</h1><p>Your people. Your conversations. Your world.</p></header>
-<nav><a href="#home">🏠 Home</a><a href="#rooms">🎙️ Live</a><a href="#friends">👫 Friends</a><a href="#messages">💬 Messages</a><a href="#gifts">🎁 Gifts</a><a href="#profile">👤 Profile</a></nav>
+<header>
+<h1>AIN CHAT ❤️</h1>
+<p>Your people. Your conversations. Your world.</p>
+</header>
+
+<nav>
+<a href="#home">🏠 Home</a>
+<a href="#rooms">🎙️ Live</a>
+<a href="#friends">👫 Friends</a>
+<a href="#messages">💬 Messages</a>
+<a href="#gifts">🎁 Gifts</a>
+<a href="#" id="openProfile">👤 Profile</a>
+</nav>
+
 <main>
-<section class="panel" id="home"><div class="hero"><h2>Welcome to AIN CHAT! 💚</h2><p>Meet amazing people, join conversations and enjoy your community.</p></div>
-<div class="feature-grid"><div class="feature"><span>🎙️</span>Voice Rooms</div><div class="feature"><span>💬</span>Private Chat</div><div class="feature"><span>👫</span>New Friends</div><div class="feature"><span>🎁</span>Virtual Gifts</div></div></section>
-<section class="panel" id="rooms"><h2>🔥 Discover Live Rooms</h2>
-<div class="room"><h3>🌍 Friends Around the World</h3><p>Meet new people and make wonderful friendships.</p><button class="roomInfo">Explore Room →</button></div>
-<div class="room"><h3>🎵 Music & Fun</h3><p>Enjoy music, conversations and good company.</p><button class="roomInfo">Explore Room →</button></div>
-<p class="message">Live group calling is not connected yet.</p></section>
-<section class="panel" id="friends"><h2>👫 Find Your People</h2><h3>Find New Friends</h3><input id="friendSearch" placeholder="Search by username"><button id="searchFriends">🔍 Search Friends</button><div id="friendResults" aria-live="polite"></div><h3>📩 Friend Requests</h3><div id="friendRequests" aria-live="polite"></div><h3>❤️ My Friends</h3><div id="myFriends" aria-live="polite"></div></section>
-<section class="panel" id="messages"><h2>💬 Your Conversations</h2><p class="message">Stay close to the people you care about.</p><div id="chatFriends"><p class="empty">Your accepted friends will appear here.</p></div>
-<div id="chatWindow" hidden><button id="closeChat" class="small-button secondary">← Back to friends</button><h3 id="chatTitle">Conversation</h3><p class="message">Open an accepted friend's conversation before starting a private call.</p>
-<div class="call-buttons"><button id="voiceCall">📞 Voice Call</button><button id="videoCall">📹 Video Call</button></div>
-<div id="chatMessages" aria-live="polite"></div><div class="chat-compose"><input id="messageInput" maxlength="2000" placeholder="Write a message..."><button id="sendMessage">Send</button></div><p id="chatStatus" class="message" aria-live="polite"></p></div></section>
-<section class="panel" id="gifts"><h2>🎁 Virtual Gifts</h2><p>Send roses, hearts, teddy bears and diamonds.</p><p class="message">Virtual gifts and payments are coming soon.</p></section>
-<section class="panel" id="profile"><h2>👤 Your Profile</h2><img id="profilePhoto" alt="Profile photo"><p id="profileName"></p><p id="userEmail"></p><label for="profileUpload">Change profile picture</label><input id="profileUpload" type="file" accept="image/*"><p id="profileUploadStatus" class="message"></p><button id="logout">Log Out</button></section>
-</main><footer>AIN CHAT ❤️ Connect • Chat • Share • Enjoy</footer>
+<section class="panel" id="home">
+<div class="hero">
+<h2>Welcome to AIN CHAT! 💚</h2>
+<p>Meet amazing people, join conversations and enjoy your community.</p>
+</div>
+<div class="feature-grid">
+<div class="feature"><span>🎙️</span>Voice Rooms</div>
+<div class="feature"><span>💬</span>Private Chat</div>
+<div class="feature"><span>👫</span>New Friends</div>
+<div class="feature"><span>🎁</span>Virtual Gifts</div>
+</div>
 </section>
 
-<div id="incomingCall" hidden><h3>📞 Incoming Call ❤️</h3><p id="incomingCaller"></p><button id="acceptCall">Accept ❤️</button><button id="rejectCall" class="danger">Reject</button></div>
+<section class="panel" id="rooms">
+<h2>🔥 Discover Live Rooms</h2>
+<div class="room">
+<h3>🌍 Friends Around the World</h3>
+<p>Meet new people and make wonderful friendships.</p>
+<button class="roomInfo">Explore Room →</button>
+</div>
+<div class="room">
+<h3>🎵 Music & Fun</h3>
+<p>Enjoy music and conversations.</p>
+<button class="roomInfo">Explore Room →</button>
+</div>
+<p class="message">Group calling is not connected yet.</p>
+</section>
+
+<section class="panel" id="friends">
+<h2>👫 Find Your People</h2>
+<input id="friendSearch" placeholder="Search by username">
+<button id="searchFriends">🔍 Search Friends</button>
+<div id="friendResults"></div>
+<h3>📩 Friend Requests</h3>
+<div id="friendRequests"></div>
+<h3>❤️ My Friends</h3>
+<div id="myFriends"></div>
+</section>
+
+<section class="panel" id="messages">
+<h2>💬 Your Conversations</h2>
+<div id="chatFriends"></div>
+<div id="chatWindow" hidden>
+<button id="closeChat" class="secondary">← Back</button>
+<h3 id="chatTitle"></h3>
+<div class="call-buttons">
+<button id="voiceCall">📞 Voice Call</button>
+<button id="videoCall">📹 Video Call</button>
+</div>
+<div id="chatMessages"></div>
+<div class="chat-compose">
+<input id="messageInput" placeholder="Write a message...">
+<button id="sendMessage">Send</button>
+</div>
+<p id="chatStatus" class="message"></p>
+</div>
+</section>
+
+<section class="panel" id="gifts">
+<h2>🎁 Virtual Gifts</h2>
+<p>Send roses, hearts, teddy bears and diamonds.</p>
+<p class="message">Virtual gifts and payments are coming soon.</p>
+</section>
+</main>
+
+<footer>AIN CHAT ❤️ Connect • Chat • Share • Enjoy</footer>
+</section>
+
+<!-- COMPLETELY SEPARATE PROFILE -->
+<section id="profileScreen" hidden>
+<button class="back-profile" id="closeProfile">← Back</button>
+<div class="profile-cover"></div>
+
+<div class="profile-heading">
+<img id="newProfilePhoto"
+src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400"
+alt="Profile picture">
+
+<br>
+<button class="profile-edit" id="editProfileButton">Edit profile</button>
+
+<h2 id="newProfileName">AIN CHAT User</h2>
+<p class="profile-bio" id="newProfileBio">Welcome to my profile ❤️</p>
+<p class="profile-location" id="newProfileLocation">📍 Uganda</p>
+</div>
+
+<div class="profile-stats">
+<div><strong id="followersCount">0</strong>followers</div>
+<div><strong id="followingCount">0</strong>following</div>
+<div><strong id="likesCount">0</strong>likes</div>
+</div>
+
+<div id="profileEditForm" hidden>
+<h3>Edit Your Profile</h3>
+<input id="editName" placeholder="Your name">
+<input id="editBio" placeholder="Your bio">
+<input id="editLocation" placeholder="Your location">
+<label class="profile-upload-label">Profile picture</label>
+<input id="editPhoto" type="file" accept="image/*">
+<button id="saveProfileChanges">Save Changes ❤️</button>
+<button id="cancelProfileChanges" class="secondary">Cancel</button>
+<p id="editProfileStatus"></p>
+</div>
+
+<div class="profile-tabs">
+<button class="active" data-tab="topics">Topics</button>
+<button data-tab="media">Media</button>
+<button data-tab="likes">Likes</button>
+</div>
+
+<div id="profileTopics">
+<h3>My Topics ❤️</h3>
+<p>Friendship • Music • Lifestyle • Travel</p>
+</div>
+
+<div id="profileMedia" class="profile-gallery" hidden>
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400" alt="Beach">
+<img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400" alt="Ocean">
+<img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400" alt="Night sky">
+<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400" alt="Portrait">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400" alt="Landscape">
+<img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=400" alt="Nature">
+</div>
+
+<div id="profileLikes" hidden>
+<h3>❤️ My Likes</h3>
+<p>Your liked posts will appear here.</p>
+</div>
+</section>
+
+<!-- INCOMING CALL -->
+<div id="incomingCall" hidden class="panel" style="position:fixed;top:20px;left:10px;right:10px;z-index:11000">
+<h3>📞 Incoming Call ❤️</h3>
+<p id="incomingCaller"></p>
+<button id="acceptCall">Accept ❤️</button>
+<button id="rejectCall" class="danger">Reject</button>
+</div>
+
+<!-- VIDEO CALL -->
 <div id="callArea" hidden>
- <div class="call-stage"><video id="remoteVideo" autoplay playsinline></video></div>
- <video id="localVideo" autoplay muted playsinline hidden></video>
- <div id="callTop"><p id="callName">AIN CHAT friend</p><p id="callTimer">00:00</p></div>
- <p id="callStatus">Connecting...</p>
- <button id="callExpand" class="call-fab" type="button" aria-label="Toggle fullscreen">⛶</button>
- <button id="callAdd" class="call-fab" type="button" aria-label="Add friend">♙+</button>
- <button id="callChat" class="call-fab" type="button" aria-label="Open chat">●</button>
- <div id="localActions"><button id="switchCamera" type="button" aria-label="Switch camera">↻</button><button id="toggleVideo" type="button" aria-label="Turn camera off">☼</button></div>
- <div id="callMiniMenu" hidden><button id="callCopyLink" type="button">Copy call ID</button><button id="callCloseMenu" type="button">Close</button></div>
- <div id="callControls">
-  <button id="callMore" type="button" aria-label="More options">•••</button>
-  <button id="toggleVideoMain" type="button" aria-label="Toggle camera">▣</button>
-  <button id="toggleSpeaker" type="button" aria-label="Toggle speaker">◖))</button>
-  <button id="toggleMute" type="button" aria-label="Mute microphone">🎙</button>
-  <button id="endCall" type="button" aria-label="End call">☎</button>
- </div>
+<div class="call-stage">
+<video id="remoteVideo" autoplay playsinline></video>
+</div>
+<video id="localVideo" autoplay muted playsinline></video>
+<div id="callTop">
+<p id="callName">AIN CHAT friend</p>
+<p id="callTimer">00:00</p>
+</div>
+<p id="callStatus">Connecting...</p>
+<button id="callExpand" class="call-fab">⛶</button>
+<button id="callAdd" class="call-fab">♙+</button>
+<div id="localActions">
+<button id="switchCamera">↻</button>
+<button id="toggleVideo">☼</button>
+</div>
+<div id="callMiniMenu" hidden>
+<button id="callCopyLink">Copy call ID</button>
+<button id="callCloseMenu">Close</button>
+</div>
+<div id="callControls">
+<button id="callMore">•••</button>
+<button id="toggleVideoMain">▣</button>
+<button id="toggleSpeaker">◖))</button>
+<button id="toggleMute">🎙</button>
+<button id="endCall">☎</button>
+</div>
 </div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,serverTimestamp,collection,query,where,getDocs,addDoc,updateDoc,limit,onSnapshot,orderBy} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import {getStorage,ref as storageRef,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
 
-const firebaseConfig={apiKey:"AIzaSyB4wW7cVfnMx0JnvBjviy8Y1snv4R3ByPM",authDomain:"aine-e6aad.firebaseapp.com",projectId:"aine-e6aad",storageBucket:"aine-e6aad.firebasestorage.app",messagingSenderId:"373259468392",appId:"1:373259468392:web:a36154a958359dc0eb85dd",measurementId:"G-WWBX8KXBSR"};
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app),provider=new GoogleAuthProvider();
+import {
+getAuth,createUserWithEmailAndPassword,
+signInWithEmailAndPassword,sendPasswordResetEmail,
+GoogleAuthProvider,signInWithPopup,signOut,
+onAuthStateChanged,updateProfile
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+getFirestore,doc,getDoc,setDoc,serverTimestamp,
+collection,query,where,getDocs,addDoc,
+updateDoc,limit,onSnapshot,orderBy
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+import {
+getStorage,ref as storageRef,uploadBytes,getDownloadURL
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyB4wW7cVfnMx0JnvBjviy8Y1snv4R3ByPM",
+authDomain:"aine-e6aad.firebaseapp.com",
+projectId:"aine-e6aad",
+storageBucket:"aine-e6aad.firebasestorage.app",
+messagingSenderId:"373259468392",
+appId:"1:373259468392:web:a36154a958359dc0eb85dd",
+measurementId:"G-WWBX8KXBSR"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const storage=getStorage(app);
+const provider=new GoogleAuthProvider();
 const $=id=>document.getElementById(id);
-let currentUser=null,activeConversation=null,activeFriend=null,stopMessages=null,stopIncomingCalls=null;
-let peerConnection=null,localStream=null,remoteStream=null,activeCallId=null,callRole=null,callDocUnsub=null,remoteCandidatesUnsub=null,incomingCallData=null;
-let pendingRemoteCandidates=[],localCandidateQueue=[],candidateWriteReady=false,remoteDescriptionReady=false,answerHandled=false,localAudioMuted=false;
-let callStartedAt=0,callTimerInterval=null,remoteAudioMuted=false,videoEnabled=true,currentFacingMode="user";
-const rtcConfig={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]};
-function status(t){$("accountStatus").textContent=t}function chatStatus(t){$("chatStatus").textContent=t}
-function err(e){const m={"auth/invalid-email":"Enter a valid email address.","auth/user-not-found":"No account found for that email.","auth/wrong-password":"Incorrect password.","auth/invalid-credential":"Email or password is incorrect.","auth/email-already-in-use":"This email already has an account.","auth/weak-password":"Use at least 6 characters.","auth/network-request-failed":"Check your internet connection.","auth/too-many-requests":"Too many attempts. Try again later.","auth/unauthorized-domain":"This website is not authorised in Firebase."};return m[e?.code]||e?.message||"Something went wrong."}
-function setAuthBusy(v){["register","login","google","forgotPassword"].forEach(id=>$(id).disabled=v)}
-async function authAction(label,fn){setAuthBusy(true);status(label);try{await fn()}catch(e){console.error(e);status(err(e))}finally{setAuthBusy(false)}}
-async function saveProfile(u){const name=u.displayName||u.email?.split("@")[0]||"AIN CHAT User",p={uid:u.uid,email:u.email||"",displayName:name,photoURL:u.photoURL||""};const r=doc(db,"users",u.uid),old=await getDoc(r);if(!old.exists())p.createdAt=serverTimestamp();await setDoc(r,p,{merge:true});await setDoc(doc(db,"publicProfiles",u.uid),{uid:u.uid,displayName:name,displayNameLower:name.toLowerCase(),photoURL:u.photoURL||""},{merge:true})}
-$("register").onclick=()=>{$("registerOverlay").hidden=false;$("newName").focus()};$("closeRegister").onclick=()=>{$("registerOverlay").hidden=true;$("registerStatus").textContent=""};
-$("createAccountNow").onclick=async()=>{const name=$("newName").value.trim(),email=$("newEmail").value.trim(),password=$("newPassword").value;if(!name){$("registerStatus").textContent="Enter your name.";return}if(password.length<6){$("registerStatus").textContent="Password must be at least 6 characters.";return}const b=$("createAccountNow");b.disabled=true;$("registerStatus").textContent="Creating account...";try{const c=await createUserWithEmailAndPassword(auth,email,password);await updateProfile(c.user,{displayName:name});await saveProfile(c.user);$("registerOverlay").hidden=true}catch(e){$("registerStatus").textContent=err(e)}finally{b.disabled=false}};
-$("togglePassword").onclick=()=>{const f=$("password"),show=f.type==="password";f.type=show?"text":"password";$("togglePassword").textContent=show?"◉":"●"};
-$("login").onclick=()=>authAction("Logging in...",()=>signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value));
-$("google").onclick=()=>authAction("Opening Google sign-in...",()=>signInWithPopup(auth,provider));
-$("forgotPassword").onclick=()=>{const e=$("email").value.trim();if(!e){status("Enter your email address first.");return}authAction("Sending reset email...",async()=>{await sendPasswordResetEmail(auth,e);status("Password reset link sent. Check your email.")})};
-$("logout").onclick=async()=>{if(activeCallId)await endCall();await signOut(auth)};
-function addText(parent,text,tag="p"){const el=document.createElement(tag);el.textContent=text;parent.appendChild(el);return el}
-function friendCard(p){const c=document.createElement("div");c.className="friend-card";if(p.photoURL){const i=document.createElement("img");i.src=p.photoURL;i.alt="";c.append(i)}else addText(c,"👤","span");addText(c,p.displayName||"AIN CHAT User","strong");return c}
-$("searchFriends").onclick=async()=>{const out=$("friendResults");out.replaceChildren();const term=$("friendSearch").value.trim().toLowerCase();if(term.length<2){addText(out,"Enter at least 2 letters.");return}addText(out,"Searching...");try{const s=await getDocs(query(collection(db,"publicProfiles"),where("displayNameLower",">=",term),where("displayNameLower","<=",term+"\uf8ff"),limit(10)));out.replaceChildren();for(const d of s.docs){const p=d.data();if(p.uid===currentUser.uid)continue;const c=friendCard(p),b=document.createElement("button");b.textContent="❤️ Send Friend Request";b.onclick=async()=>{b.disabled=true;try{const old=await getDocs(query(collection(db,"friendRequests"),where("fromUid","==",currentUser.uid),where("toUid","==",p.uid),where("status","==","pending"),limit(1)));if(!old.empty){b.textContent="Request Already Sent";return}await addDoc(collection(db,"friendRequests"),{fromUid:currentUser.uid,toUid:p.uid,status:"pending",createdAt:serverTimestamp()});b.textContent="Request Sent ❤️"}catch(e){b.disabled=false;alert(err(e))}};c.append(b);out.append(c)}if(!out.children.length)addText(out,"No other users found.")}catch(e){out.replaceChildren();addText(out,"Search failed: "+err(e))}};
-async function acceptedIds(){const [a,b]=await Promise.all([getDocs(query(collection(db,"friendRequests"),where("fromUid","==",currentUser.uid),where("status","==","accepted"))),getDocs(query(collection(db,"friendRequests"),where("toUid","==",currentUser.uid),where("status","==","accepted")))]);const ids=new Set();a.forEach(x=>ids.add(x.data().toUid));b.forEach(x=>ids.add(x.data().fromUid));return [...ids]}
-async function loadRequests(){const out=$("friendRequests");out.replaceChildren();const s=await getDocs(query(collection(db,"friendRequests"),where("toUid","==",currentUser.uid),where("status","==","pending")));if(s.empty){addText(out,"No new friend requests.").className="empty";return}for(const d of s.docs){const r=d.data(),ps=await getDoc(doc(db,"publicProfiles",r.fromUid)),p=ps.exists()?ps.data():{displayName:"AIN CHAT User"},c=friendCard(p),a=document.createElement("button"),x=document.createElement("button");a.textContent="Accept ❤️";a.onclick=async()=>{a.disabled=true;await updateDoc(d.ref,{status:"accepted"});await refreshFriends()};x.textContent="Reject";x.className="danger";x.onclick=async()=>{x.disabled=true;await updateDoc(d.ref,{status:"rejected"});await loadRequests()};c.append(a,x);out.append(c)}}
-async function loadFriends(){const out=$("myFriends");out.replaceChildren();for(const id of await acceptedIds()){const s=await getDoc(doc(db,"publicProfiles",id));if(s.exists())out.append(friendCard(s.data()))}if(!out.children.length)addText(out,"Your friends will appear here.").className="empty"}
-async function loadChatFriends(){const out=$("chatFriends");out.replaceChildren();for(const id of await acceptedIds()){const s=await getDoc(doc(db,"publicProfiles",id));if(!s.exists())continue;const p=s.data(),c=friendCard(p),b=document.createElement("button");b.textContent="💬 Open Chat";b.onclick=()=>openChat(p);c.append(b);out.append(c)}if(!out.children.length)addText(out,"Add friends and accept requests to start chatting.").className="empty"}
-async function refreshFriends(){await Promise.all([loadRequests(),loadFriends(),loadChatFriends()])}
-async function openChat(p){if(stopMessages)stopMessages();const ids=[currentUser.uid,p.uid].sort();activeConversation=ids.join("_");activeFriend=p;$("chatWindow").hidden=false;$("chatTitle").textContent="💬 "+p.displayName;$("chatMessages").replaceChildren();try{await setDoc(doc(db,"conversations",activeConversation),{participantIds:ids,updatedAt:serverTimestamp()},{merge:true});stopMessages=onSnapshot(query(collection(db,"conversations",activeConversation,"messages"),orderBy("createdAt","asc"),limit(100)),s=>{const out=$("chatMessages");out.replaceChildren();s.forEach(d=>{const m=d.data(),b=addText(out,m.text||"","div");b.className="bubble"+(m.senderUid===currentUser.uid?" mine":"");addText(b,m.createdAt?.toDate?m.createdAt.toDate().toLocaleString():"Sending...","small")});out.scrollTop=out.scrollHeight},e=>chatStatus(err(e)))}catch(e){chatStatus(err(e))}}
-async function sendMessage(){const t=$("messageInput").value.trim();if(!t||!activeConversation)return;try{await addDoc(collection(db,"conversations",activeConversation,"messages"),{text:t,senderUid:currentUser.uid,createdAt:serverTimestamp()});await setDoc(doc(db,"conversations",activeConversation),{updatedAt:serverTimestamp()},{merge:true});$("messageInput").value=""}catch(e){chatStatus(err(e))}}
-$("sendMessage").onclick=sendMessage;$("messageInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
-$("closeChat").onclick=async()=>{if(activeCallId)await endCall();if(stopMessages)stopMessages();activeConversation=null;activeFriend=null;$("chatWindow").hidden=true};
-$("profileUpload").onchange=async()=>{const f=$("profileUpload").files?.[0];if(!f||!currentUser)return;if(!f.type.startsWith("image/")||f.size>5*1024*1024){$("profileUploadStatus").textContent="Choose an image smaller than 5 MB.";return}try{$("profileUploadStatus").textContent="Uploading...";const r=storageRef(storage,"profilePhotos/"+currentUser.uid+"/"+Date.now()+"_"+f.name.replace(/[^\\w.-]/g,"_"));await uploadBytes(r,f,{contentType:f.type});const url=await getDownloadURL(r);await updateDoc(doc(db,"users",currentUser.uid),{photoURL:url});await setDoc(doc(db,"publicProfiles",currentUser.uid),{photoURL:url},{merge:true});$("profilePhoto").src=url;$("profilePhoto").style.display="block";$("profileUploadStatus").textContent="Profile picture updated ❤️"}catch(e){$("profileUploadStatus").textContent="Upload failed: "+err(e)}};
-function callStatus(t){$("callStatus").textContent=t}
-function stopCallListeners(){if(callDocUnsub)callDocUnsub();if(remoteCandidatesUnsub)remoteCandidatesUnsub();callDocUnsub=remoteCandidatesUnsub=null}
-function cleanupCall(t){stopCallListeners();if(callTimerInterval)clearInterval(callTimerInterval);callTimerInterval=null;callStartedAt=0;if(peerConnection)peerConnection.close();peerConnection=null;if(localStream)localStream.getTracks().forEach(x=>x.stop());localStream=null;if(remoteStream)remoteStream.getTracks().forEach(x=>x.stop());remoteStream=null;$("localVideo").srcObject=null;$("remoteVideo").srcObject=null;$("callArea").hidden=true;$("callArea").classList.remove("call-audio");activeCallId=null;callRole=null;pendingRemoteCandidates=[];localCandidateQueue=[];candidateWriteReady=false;remoteDescriptionReady=false;answerHandled=false;localAudioMuted=false;remoteAudioMuted=false;videoEnabled=true;$("voiceCall").disabled=$("videoCall").disabled=false;if(t)chatStatus(t)}
-function createPC(){peerConnection=new RTCPeerConnection(rtcConfig);remoteStream=new MediaStream();$("remoteVideo").srcObject=remoteStream;localStream.getTracks().forEach(t=>peerConnection.addTrack(t,localStream));peerConnection.ontrack=e=>{(e.streams[0]?.getTracks()||[e.track]).forEach(t=>{if(t&&!remoteStream.getTracks().some(x=>x.id===t.id))remoteStream.addTrack(t)})};peerConnection.onicecandidate=e=>{if(!e.candidate)return;if(candidateWriteReady)writeCandidate(e.candidate).catch(console.error);else localCandidateQueue.push(e.candidate)};peerConnection.onconnectionstatechange=()=>{if(peerConnection?.connectionState==="connected")callStatus("❤️ Connected!") ;if(peerConnection?.connectionState==="failed")callStatus("Connection failed. A TURN server may be needed.")}}
-async function writeCandidate(c){const folder=callRole==="caller"?"callerCandidates":"calleeCandidates";await addDoc(collection(db,"calls",activeCallId,folder),{candidate:c.candidate,sdpMid:c.sdpMid,sdpMLineIndex:c.sdpMLineIndex})}
-async function flushLocal(){for(const c of localCandidateQueue.splice(0))await writeCandidate(c)}
-async function flushRemote(){if(!remoteDescriptionReady)return;for(const c of pendingRemoteCandidates.splice(0))await peerConnection.addIceCandidate(c)}
-function listenCandidates(folder){remoteCandidatesUnsub=onSnapshot(collection(db,"calls",activeCallId,folder),s=>s.docChanges().forEach(ch=>{if(ch.type!=="added")return;const c=new RTCIceCandidate(ch.doc.data());if(remoteDescriptionReady)peerConnection.addIceCandidate(c).catch(console.error);else pendingRemoteCandidates.push(c)}))}
-function listenCallDoc(){callDocUnsub=onSnapshot(doc(db,"calls",activeCallId),async s=>{if(!s.exists())return;const d=s.data();if(["ended","rejected"].includes(d.status)){cleanupCall(d.status==="rejected"?"Call declined.":"Call ended.");return}if(callRole==="caller"&&d.answer&&!answerHandled){answerHandled=true;await peerConnection.setRemoteDescription(new RTCSessionDescription(d.answer));remoteDescriptionReady=true;await flushRemote()}})}
-function beginCallDisplay(name){$("callName").textContent=name||"AIN CHAT friend";callStartedAt=Date.now();$("callTimer").textContent="00:00";if(callTimerInterval)clearInterval(callTimerInterval);callTimerInterval=setInterval(()=>{if(!callStartedAt)return;const sec=Math.floor((Date.now()-callStartedAt)/1000);$("callTimer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")},1000)}
-async function startCall(video){if(!activeFriend||!activeConversation){chatStatus("Open a friend's chat first.");return}if(activeCallId)return;$("voiceCall").disabled=$("videoCall").disabled=true;$("callArea").hidden=false;try{if(!window.isSecureContext)throw Error("Use the HTTPS website.");localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:video});$("localVideo").srcObject=localStream;$("localVideo").hidden=!video;$("remoteVideo").hidden=!video;activeCallId=doc(collection(db,"calls")).id;callRole="caller";createPC();const offer=await peerConnection.createOffer();await peerConnection.setLocalDescription(offer);await setDoc(doc(db,"calls",activeCallId),{callerUid:currentUser.uid,calleeUid:activeFriend.uid,status:"ringing",offer:{type:offer.type,sdp:offer.sdp},createdAt:serverTimestamp()});candidateWriteReady=true;await flushLocal();listenCandidates("calleeCandidates");listenCallDoc();beginCallDisplay(activeFriend.displayName);callStatus("Calling "+activeFriend.displayName+"...")}catch(e){cleanupCall("Could not start call: "+err(e))}}
-async function endCall(){const id=activeCallId;if(id)try{await updateDoc(doc(db,"calls",id),{status:"ended",endedAt:serverTimestamp()})}catch(e){console.error(e)}cleanupCall("Call ended.")}
-$("voiceCall").onclick=()=>startCall(false);$("videoCall").onclick=()=>startCall(true);$("endCall").onclick=endCall;
-function setMicMuted(){if(!localStream)return;localAudioMuted=!localAudioMuted;localStream.getAudioTracks().forEach(t=>t.enabled=!localAudioMuted);$("toggleMute").textContent=localAudioMuted?"🔇":"🎙";$("toggleMute").setAttribute("aria-label",localAudioMuted?"Unmute microphone":"Mute microphone")}
+
+let currentUser=null;
+let activeConversation=null;
+let activeFriend=null;
+let stopMessages=null;
+let stopIncomingCalls=null;
+
+let peerConnection=null;
+let localStream=null;
+let remoteStream=null;
+let activeCallId=null;
+let callRole=null;
+let callDocUnsub=null;
+let remoteCandidatesUnsub=null;
+let incomingCallData=null;
+let pendingRemoteCandidates=[];
+let localCandidateQueue=[];
+let candidateWriteReady=false;
+let remoteDescriptionReady=false;
+let answerHandled=false;
+let localAudioMuted=false;
+let remoteAudioMuted=false;
+let videoEnabled=true;
+let callStartedAt=0;
+let callTimerInterval=null;
+let currentFacingMode="user";
+
+const rtcConfig={
+iceServers:[
+{urls:"stun:stun.l.google.com:19302"},
+{urls:"stun:stun1.l.google.com:19302"}
+]
+};
+
+function status(t){$("accountStatus").textContent=t}
+function chatStatus(t){$("chatStatus").textContent=t}
+
+function err(e){
+const messages={
+"auth/invalid-email":"Enter a valid email address.",
+"auth/user-not-found":"No account found.",
+"auth/wrong-password":"Incorrect password.",
+"auth/invalid-credential":"Email or password is incorrect.",
+"auth/email-already-in-use":"This email already has an account.",
+"auth/weak-password":"Use at least 6 characters.",
+"auth/network-request-failed":"Check your internet connection."
+};
+return messages[e?.code]||e?.message||"Something went wrong.";
+}
+
+async function saveProfile(u){
+const name=u.displayName||u.email?.split("@")[0]||"AIN CHAT User";
+const old=await getDoc(doc(db,"users",u.uid));
+const data={
+uid:u.uid,
+email:u.email||"",
+displayName:name,
+photoURL:u.photoURL||""
+};
+if(!old.exists())data.createdAt=serverTimestamp();
+
+await setDoc(doc(db,"users",u.uid),data,{merge:true});
+await setDoc(doc(db,"publicProfiles",u.uid),{
+uid:u.uid,
+displayName:name,
+displayNameLower:name.toLowerCase(),
+photoURL:u.photoURL||""
+},{merge:true});
+}
+
+/* AUTHENTICATION */
+
+$("register").onclick=()=>{
+$("registerOverlay").hidden=false;
+};
+
+$("closeRegister").onclick=()=>{
+$("registerOverlay").hidden=true;
+};
+
+$("createAccountNow").onclick=async()=>{
+const name=$("newName").value.trim();
+const email=$("newEmail").value.trim();
+const password=$("newPassword").value;
+
+if(!name){
+$("registerStatus").textContent="Enter your name.";
+return;
+}
+if(password.length<6){
+$("registerStatus").textContent="Password must have at least 6 characters.";
+return;
+}
+
+try{
+const result=await createUserWithEmailAndPassword(auth,email,password);
+await updateProfile(result.user,{displayName:name});
+await saveProfile(result.user);
+$("registerOverlay").hidden=true;
+}catch(e){
+$("registerStatus").textContent=err(e);
+}
+};
+
+$("login").onclick=async()=>{
+try{
+status("Logging in...");
+await signInWithEmailAndPassword(
+auth,$("email").value.trim(),$("password").value
+);
+}catch(e){status(err(e))}
+};
+
+$("google").onclick=async()=>{
+try{
+status("Opening Google sign-in...");
+await signInWithPopup(auth,provider);
+}catch(e){status(err(e))}
+};
+
+$("togglePassword").onclick=()=>{
+const f=$("password");
+f.type=f.type==="password"?"text":"password";
+};
+
+$("forgotPassword").onclick=async()=>{
+const email=$("email").value.trim();
+if(!email){status("Enter your email first.");return}
+try{
+await sendPasswordResetEmail(auth,email);
+status("Password reset email sent.");
+}catch(e){status(err(e))}
+};
+
+$("logout").onclick=async()=>{
+if(activeCallId)await endCall();
+await signOut(auth);
+};
+
+/* FRIENDS */
+
+function addText(parent,text,tag="p"){
+const el=document.createElement(tag);
+el.textContent=text;
+parent.appendChild(el);
+return el;
+}
+
+function friendCard(p){
+const c=document.createElement("div");
+c.className="friend-card";
+
+if(p.photoURL){
+const img=document.createElement("img");
+img.src=p.photoURL;
+img.alt="";
+c.append(img);
+}
+
+addText(c,p.displayName||"AIN CHAT User","strong");
+return c;
+}
+
+$("searchFriends").onclick=async()=>{
+const out=$("friendResults");
+out.replaceChildren();
+
+const term=$("friendSearch").value.trim().toLowerCase();
+if(term.length<2){
+addText(out,"Enter at least 2 letters.");
+return;
+}
+
+try{
+const results=await getDocs(query(
+collection(db,"publicProfiles"),
+where("displayNameLower",">=",term),
+where("displayNameLower","<=",term+"\uf8ff"),
+limit(10)
+));
+
+for(const d of results.docs){
+const p=d.data();
+if(p.uid===currentUser.uid)continue;
+
+const c=friendCard(p);
+const b=document.createElement("button");
+b.textContent="❤️ Send Friend Request";
+
+b.onclick=async()=>{
+b.disabled=true;
+try{
+await addDoc(collection(db,"friendRequests"),{
+fromUid:currentUser.uid,
+toUid:p.uid,
+status:"pending",
+createdAt:serverTimestamp()
+});
+b.textContent="Request Sent ❤️";
+}catch(e){
+b.disabled=false;
+alert(err(e));
+}
+};
+
+c.append(b);
+out.append(c);
+}
+
+if(!out.children.length)addText(out,"No other users found.");
+}catch(e){
+addText(out,err(e));
+}
+};
+
+async function acceptedIds(){
+const [a,b]=await Promise.all([
+getDocs(query(collection(db,"friendRequests"),
+where("fromUid","==",currentUser.uid),
+where("status","==","accepted"))),
+getDocs(query(collection(db,"friendRequests"),
+where("toUid","==",currentUser.uid),
+where("status","==","accepted")))
+]);
+
+const ids=new Set();
+a.forEach(x=>ids.add(x.data().toUid));
+b.forEach(x=>ids.add(x.data().fromUid));
+return [...ids];
+}
+
+async function loadRequests(){
+const out=$("friendRequests");
+out.replaceChildren();
+
+const s=await getDocs(query(
+collection(db,"friendRequests"),
+where("toUid","==",currentUser.uid),
+where("status","==","pending")
+));
+
+if(s.empty){
+addText(out,"No new friend requests.");
+return;
+}
+
+for(const d of s.docs){
+const r=d.data();
+const ps=await getDoc(doc(db,"publicProfiles",r.fromUid));
+const p=ps.exists()?ps.data():{displayName:"AIN CHAT User"};
+const c=friendCard(p);
+
+const accept=document.createElement("button");
+accept.textContent="Accept ❤️";
+accept.onclick=async()=>{
+await updateDoc(d.ref,{status:"accepted"});
+await refreshFriends();
+};
+
+const reject=document.createElement("button");
+reject.textContent="Reject";
+reject.className="danger";
+reject.onclick=async()=>{
+await updateDoc(d.ref,{status:"rejected"});
+await loadRequests();
+};
+
+c.append(accept,reject);
+out.append(c);
+}
+}
+
+async function loadFriends(){
+const out=$("myFriends");
+out.replaceChildren();
+
+for(const id of await acceptedIds()){
+const s=await getDoc(doc(db,"publicProfiles",id));
+if(s.exists())out.append(friendCard(s.data()));
+}
+if(!out.children.length)addText(out,"Your friends will appear here.");
+}
+
+async function loadChatFriends(){
+const out=$("chatFriends");
+out.replaceChildren();
+
+for(const id of await acceptedIds()){
+const s=await getDoc(doc(db,"publicProfiles",id));
+if(!s.exists())continue;
+
+const p=s.data();
+const c=friendCard(p);
+const b=document.createElement("button");
+b.textContent="💬 Open Chat";
+b.onclick=()=>openChat(p);
+c.append(b);
+out.append(c);
+}
+
+if(!out.children.length)addText(out,"Add friends and accept requests to start chatting.");
+}
+
+async function refreshFriends(){
+await Promise.all([loadRequests(),loadFriends(),loadChatFriends()]);
+}
+
+/* PRIVATE CHAT */
+
+async function openChat(p){
+if(stopMessages)stopMessages();
+
+activeFriend=p;
+activeConversation=[currentUser.uid,p.uid].sort().join("_");
+
+$("chatWindow").hidden=false;
+$("chatTitle").textContent="💬 "+p.displayName;
+$("chatMessages").replaceChildren();
+
+await setDoc(doc(db,"conversations",activeConversation),{
+participantIds:[currentUser.uid,p.uid].sort(),
+updatedAt:serverTimestamp()
+},{merge:true});
+
+stopMessages=onSnapshot(
+query(collection(db,"conversations",activeConversation,"messages"),
+orderBy("createdAt","asc"),limit(100)),
+s=>{
+const out=$("chatMessages");
+out.replaceChildren();
+
+s.forEach(d=>{
+const m=d.data();
+const b=addText(out,m.text||"","div");
+b.className="bubble"+(m.senderUid===currentUser.uid?" mine":"");
+addText(b,m.createdAt?.toDate?m.createdAt.toDate().toLocaleString():"Sending...","small");
+});
+out.scrollTop=out.scrollHeight;
+},
+e=>chatStatus(err(e))
+);
+}
+
+async function sendMessage(){
+const t=$("messageInput").value.trim();
+if(!t||!activeConversation)return;
+
+try{
+await addDoc(collection(db,"conversations",activeConversation,"messages"),{
+text:t,
+senderUid:currentUser.uid,
+createdAt:serverTimestamp()
+});
+await setDoc(doc(db,"conversations",activeConversation),{
+updatedAt:serverTimestamp()
+},{merge:true});
+$("messageInput").value="";
+}catch(e){chatStatus(err(e))}
+}
+
+$("sendMessage").onclick=sendMessage;
+$("messageInput").addEventListener("keydown",e=>{
+if(e.key==="Enter")sendMessage();
+});
+
+$("closeChat").onclick=()=>{
+if(stopMessages)stopMessages();
+activeConversation=null;
+activeFriend=null;
+$("chatWindow").hidden=true;
+};
+
+/* PROFILE PAGE */
+
+function updateProfilePage(){
+if(!currentUser)return;
+
+$("newProfileName").textContent=
+currentUser.displayName||"AIN CHAT User";
+
+$("newProfilePhoto").src=
+currentUser.photoURL||
+"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400";
+
+$("followingCount").textContent="0";
+}
+
+$("openProfile").onclick=e=>{
+e.preventDefault();
+$("appScreen").hidden=true;
+$("profileScreen").hidden=false;
+updateProfilePage();
+};
+
+$("closeProfile").onclick=()=>{
+$("profileScreen").hidden=true;
+$("appScreen").hidden=false;
+};
+
+$("editProfileButton").onclick=async()=>{
+const s=await getDoc(doc(db,"users",currentUser.uid));
+const p=s.exists()?s.data():{};
+
+$("editName").value=p.displayName||currentUser.displayName||"";
+$("editBio").value=p.bio||"";
+$("editLocation").value=p.location||"";
+$("editProfileForm").hidden=false;
+};
+
+$("cancelProfileChanges").onclick=()=>{
+$("profileEditForm").hidden=true;
+};
+
+$("saveProfileChanges").onclick=async()=>{
+const name=$("editName").value.trim();
+const bio=$("editBio").value.trim();
+const location=$("editLocation").value.trim();
+const file=$("editPhoto").files[0];
+const button=$("saveProfileChanges");
+
+if(!name){
+$("editProfileStatus").textContent="Enter your name.";
+return;
+}
+
+try{
+button.disabled=true;
+$("editProfileStatus").textContent="Saving profile...";
+
+let photoURL=currentUser.photoURL||"";
+
+if(file){
+if(!file.type.startsWith("image/")||file.size>5*1024*1024){
+throw Error("Choose an image smaller than 5 MB.");
+}
+
+const r=storageRef(
+storage,
+"profilePhotos/"+currentUser.uid+"/"+Date.now()
+);
+
+await uploadBytes(r,file,{contentType:file.type});
+photoURL=await getDownloadURL(r);
+}
+
+await updateProfile(currentUser,{
+displayName:name,
+photoURL
+});
+
+await setDoc(doc(db,"users",currentUser.uid),{
+displayName:name,
+photoURL,
+bio,
+location
+},{merge:true});
+
+await setDoc(doc(db,"publicProfiles",currentUser.uid),{
+displayName:name,
+displayNameLower:name.toLowerCase(),
+photoURL,
+bio,
+location
+},{merge:true});
+
+$("newProfileName").textContent=name;
+$("newProfilePhoto").src=photoURL||
+"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400";
+
+$("newProfileBio").textContent=bio||"Welcome to my profile ❤️";
+$("newProfileLocation").textContent=location?"📍 "+location:"";
+
+$("profileName")?.textContent;
+$("profileEditForm").hidden=true;
+$("editProfileStatus").textContent="Profile updated ❤️";
+
+}catch(e){
+$("editProfileStatus").textContent=err(e);
+}finally{
+button.disabled=false;
+}
+};
+
+document.querySelectorAll(".profile-tabs button").forEach(button=>{
+button.onclick=()=>{
+document.querySelectorAll(".profile-tabs button")
+.forEach(b=>b.classList.remove("active"));
+
+button.classList.add("active");
+
+["topics","media","likes"].forEach(tab=>{
+$("profile"+tab[0].toUpperCase()+tab.slice(1)).hidden=
+button.dataset.tab!==tab;
+});
+};
+});
+
+/* VIDEO AND VOICE CALLS */
+
+function callStatus(t){
+$("callStatus").textContent=t;
+}
+
+function stopCallListeners(){
+if(callDocUnsub)callDocUnsub();
+if(remoteCandidatesUnsub)remoteCandidatesUnsub();
+callDocUnsub=null;
+remoteCandidatesUnsub=null;
+}
+
+function cleanupCall(t){
+stopCallListeners();
+
+if(callTimerInterval)clearInterval(callTimerInterval);
+callTimerInterval=null;
+
+if(peerConnection)peerConnection.close();
+peerConnection=null;
+
+if(localStream)localStream.getTracks().forEach(x=>x.stop());
+if(remoteStream)remoteStream.getTracks().forEach(x=>x.stop());
+
+localStream=null;
+remoteStream=null;
+
+$("localVideo").srcObject=null;
+$("remoteVideo").srcObject=null;
+$("callArea").hidden=true;
+$("callArea").classList.remove("call-audio");
+
+activeCallId=null;
+callRole=null;
+pendingRemoteCandidates=[];
+localCandidateQueue=[];
+candidateWriteReady=false;
+remoteDescriptionReady=false;
+answerHandled=false;
+localAudioMuted=false;
+remoteAudioMuted=false;
+videoEnabled=true;
+
+$("voiceCall").disabled=false;
+$("videoCall").disabled=false;
+
+if(t)chatStatus(t);
+}
+
+function createPC(){
+peerConnection=new RTCPeerConnection(rtcConfig);
+remoteStream=new MediaStream();
+$("remoteVideo").srcObject=remoteStream;
+
+localStream.getTracks().forEach(t=>{
+peerConnection.addTrack(t,localStream);
+});
+
+peerConnection.ontrack=e=>{
+(e.streams[0]?.getTracks()||[e.track]).forEach(t=>{
+if(t&&!remoteStream.getTracks().some(x=>x.id===t.id)){
+remoteStream.addTrack(t);
+}
+});
+};
+
+peerConnection.onicecandidate=e=>{
+if(!e.candidate)return;
+if(candidateWriteReady)writeCandidate(e.candidate).catch(console.error);
+else localCandidateQueue.push(e.candidate);
+};
+
+peerConnection.onconnectionstatechange=()=>{
+if(peerConnection?.connectionState==="connected")callStatus("❤️ Connected!");
+if(peerConnection?.connectionState==="failed")callStatus("Connection failed. A TURN server may be needed.");
+};
+}
+
+async function writeCandidate(c){
+const folder=callRole==="caller"?"callerCandidates":"calleeCandidates";
+await addDoc(collection(db,"calls",activeCallId,folder),{
+candidate:c.candidate,
+sdpMid:c.sdpMid,
+sdpMLineIndex:c.sdpMLineIndex
+});
+}
+
+async function flushLocal(){
+for(const c of localCandidateQueue.splice(0))await writeCandidate(c);
+}
+
+async function flushRemote(){
+if(!remoteDescriptionReady)return;
+for(const c of pendingRemoteCandidates.splice(0)){
+await peerConnection.addIceCandidate(c);
+}
+}
+
+function listenCandidates(folder){
+remoteCandidatesUnsub=onSnapshot(
+collection(db,"calls",activeCallId,folder),
+s=>{
+s.docChanges().forEach(ch=>{
+if(ch.type!=="added")return;
+const c=new RTCIceCandidate(ch.doc.data());
+
+if(remoteDescriptionReady)peerConnection.addIceCandidate(c).catch(console.error);
+else pendingRemoteCandidates.push(c);
+});
+}
+);
+}
+
+function listenCallDoc(){
+callDocUnsub=onSnapshot(doc(db,"calls",activeCallId),async s=>{
+if(!s.exists())return;
+
+const d=s.data();
+
+if(["ended","rejected"].includes(d.status)){
+cleanupCall(d.status==="rejected"?"Call declined.":"Call ended.");
+return;
+}
+
+if(callRole==="caller"&&d.answer&&!answerHandled){
+answerHandled=true;
+await peerConnection.setRemoteDescription(
+new RTCSessionDescription(d.answer)
+);
+remoteDescriptionReady=true;
+await flushRemote();
+}
+});
+}
+
+function beginCallDisplay(name){
+$("callName").textContent=name||"AIN CHAT friend";
+callStartedAt=Date.now();
+
+if(callTimerInterval)clearInterval(callTimerInterval);
+
+callTimerInterval=setInterval(()=>{
+const sec=Math.floor((Date.now()-callStartedAt)/1000);
+$("callTimer").textContent=
+String(Math.floor(sec/60)).padStart(2,"0")+":"+
+String(sec%60).padStart(2,"0");
+},1000);
+}
+
+async function startCall(video){
+if(!activeFriend||!activeConversation){
+chatStatus("Open a friend's chat first.");
+return;
+}
+
+if(activeCallId)return;
+
+$("voiceCall").disabled=true;
+$("videoCall").disabled=true;
+$("callArea").hidden=false;
+
+try{
+if(!window.isSecureContext)throw Error("Use an HTTPS website.");
+
+localStream=await navigator.mediaDevices.getUserMedia({
+audio:true,
+video
+});
+
+$("localVideo").srcObject=localStream;
+$("localVideo").hidden=!video;
+$("remoteVideo").hidden=!video;
+
+activeCallId=doc(collection(db,"calls")).id;
+callRole="caller";
+
+createPC();
+
+const offer=await peerConnection.createOffer();
+await peerConnection.setLocalDescription(offer);
+
+await setDoc(doc(db,"calls",activeCallId),{
+callerUid:currentUser.uid,
+calleeUid:activeFriend.uid,
+status:"ringing",
+offer:{type:offer.type,sdp:offer.sdp},
+createdAt:serverTimestamp()
+});
+
+candidateWriteReady=true;
+await flushLocal();
+
+listenCandidates("calleeCandidates");
+listenCallDoc();
+
+beginCallDisplay(activeFriend.displayName);
+callStatus("Calling "+activeFriend.displayName+"...");
+
+}catch(e){
+cleanupCall("Could not start call: "+err(e));
+}
+}
+
+async function endCall(){
+const id=activeCallId;
+if(id){
+try{
+await updateDoc(doc(db,"calls",id),{
+status:"ended",
+endedAt:serverTimestamp()
+});
+}catch(e){console.error(e)}
+}
+cleanupCall("Call ended.");
+}
+
+$("voiceCall").onclick=()=>startCall(false);
+$("videoCall").onclick=()=>startCall(true);
+$("endCall").onclick=endCall;
+
+function setMicMuted(){
+if(!localStream)return;
+localAudioMuted=!localAudioMuted;
+localStream.getAudioTracks().forEach(t=>t.enabled=!localAudioMuted);
+$("toggleMute").textContent=localAudioMuted?"🔇":"🎙";
+}
+
 $("toggleMute").onclick=setMicMuted;
-function setVideoEnabled(){if(!localStream)return;videoEnabled=!videoEnabled;localStream.getVideoTracks().forEach(t=>t.enabled=videoEnabled);$("localVideo").style.opacity=videoEnabled?"1":".35";$("toggleVideo").textContent=videoEnabled?"☼":"◌";$("toggleVideoMain").textContent=videoEnabled?"▣":"▧"}
-$("toggleVideo").onclick=setVideoEnabled;$("toggleVideoMain").onclick=setVideoEnabled;
-$("toggleSpeaker").onclick=()=>{remoteAudioMuted=!remoteAudioMuted;$("remoteVideo").muted=remoteAudioMuted;$("toggleSpeaker").textContent=remoteAudioMuted?"◖×":"◖))"};
-$("callMore").onclick=()=>{$("callMiniMenu").hidden=!$("callMiniMenu").hidden};
-$("callCloseMenu").onclick=()=>{$("callMiniMenu").hidden=true};
-$("callCopyLink").onclick=async()=>{try{await navigator.clipboard.writeText(activeCallId||"");$("callCopyLink").textContent="Copied"}catch(e){$("callCopyLink").textContent="Copy unavailable"}};
-$("callExpand").onclick=async()=>{try{if(!document.fullscreenElement)await $("callArea").requestFullscreen();else await document.exitFullscreen()}catch(e){}};
-$("callChat").onclick=()=>{$("callMiniMenu").hidden=true;if(activeConversation){$("callArea").hidden=true;$("chatWindow").scrollIntoView({behavior:"smooth",block:"start"});$("callArea").hidden=false}};
-$("callAdd").onclick=()=>{chatStatus("End the call before starting another conversation.");};
-$("switchCamera").onclick=async()=>{if(!localStream||!peerConnection)return;const oldTrack=localStream.getVideoTracks()[0];if(!oldTrack)return;currentFacingMode=currentFacingMode==="user"?"environment":"user";try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:currentFacingMode}},audio:false});const nextTrack=stream.getVideoTracks()[0];const sender=peerConnection.getSenders().find(x=>x.track&&x.track.kind==="video");if(sender)await sender.replaceTrack(nextTrack);localStream.removeTrack(oldTrack);oldTrack.stop();localStream.addTrack(nextTrack);$("localVideo").srcObject=localStream}catch(e){currentFacingMode=currentFacingMode==="user"?"environment":"user";chatStatus("Could not switch camera: "+err(e))}};
-async function rejectCall(){if(!incomingCallData)return;const c=incomingCallData;incomingCallData=null;$("incomingCall").hidden=true;await updateDoc(doc(db,"calls",c.id),{status:"rejected"})}
-async function acceptCall(){if(!incomingCallData||activeCallId)return;const c=incomingCallData;try{activeCallId=c.id;callRole="callee";$("incomingCall").hidden=true;$("callArea").hidden=false;const video=c.offer.sdp.includes("m=video");localStream=await navigator.mediaDevices.getUserMedia({audio:true,video});$("localVideo").srcObject=localStream;$("localVideo").hidden=!video;$("remoteVideo").hidden=!video;createPC();await peerConnection.setRemoteDescription(new RTCSessionDescription(c.offer));remoteDescriptionReady=true;await flushRemote();candidateWriteReady=true;listenCandidates("callerCandidates");const answer=await peerConnection.createAnswer();await peerConnection.setLocalDescription(answer);await updateDoc(doc(db,"calls",c.id),{status:"accepted",answer:{type:answer.type,sdp:answer.sdp}});incomingCallData=null;listenCallDoc();callStatus("Connecting...")}catch(e){cleanupCall("Could not answer: "+err(e));await updateDoc(doc(db,"calls",c.id),{status:"rejected"})}}
-$("acceptCall").onclick=acceptCall;$("rejectCall").onclick=rejectCall;
-function incomingListener(){if(stopIncomingCalls)stopIncomingCalls();stopIncomingCalls=onSnapshot(query(collection(db,"calls"),where("calleeUid","==",currentUser.uid)),async s=>{const d=s.docs.find(x=>x.data().status==="ringing");if(!d){$("incomingCall").hidden=true;incomingCallData=null;return}if(activeCallId||incomingCallData?.id===d.id)return;incomingCallData={id:d.id,...d.data()};let name="AIN CHAT friend";try{const p=await getDoc(doc(db,"publicProfiles",incomingCallData.callerUid));if(p.exists())name=p.data().displayName||name}catch(e){}incomingCallData.callerName=name;$("incomingCaller").textContent=name+" is calling you ❤️";$("incomingCall").hidden=false},e=>console.error(e))}
-document.querySelectorAll(".roomInfo").forEach(b=>b.onclick=()=>alert("AIN CHAT group voice rooms are not connected yet. A group calling service and secure room tokens are required."));
-onAuthStateChanged(auth,async user=>{currentUser=user;if(user){$("loginScreen").hidden=true;$("appScreen").hidden=false;$("userEmail").textContent="Email: "+(user.email||"Google user");$("profileName").textContent="Name: "+(user.displayName||user.email?.split("@")[0]||"AIN CHAT User");if(user.photoURL){$("profilePhoto").src=user.photoURL;$("profilePhoto").style.display="block"}else $("profilePhoto").style.display="none";incomingListener();try{await saveProfile(user);await refreshFriends()}catch(e){console.error(e);status("Signed in, but some profile data could not load: "+err(e))}}else{if(activeCallId)cleanupCall("Signed out.");if(stopMessages)stopMessages();if(stopIncomingCalls)stopIncomingCalls();activeConversation=null;activeFriend=null;$("incomingCall").hidden=true;$("loginScreen").hidden=false;$("appScreen").hidden=true}});
+
+function setVideoEnabled(){
+if(!localStream)return;
+videoEnabled=!videoEnabled;
+localStream.getVideoTracks().forEach(t=>t.enabled=videoEnabled);
+$("localVideo").style.opacity=videoEnabled?"1":".35";
+$("toggleVideo").textContent=videoEnabled?"☼":"◌";
+$("toggleVideoMain").textContent=videoEnabled?"▣":"▧";
+}
+
+$("toggleVideo").onclick=setVideoEnabled;
+$("toggleVideoMain").onclick=setVideoEnabled;
+
+$("toggleSpeaker").onclick=()=>{
+remoteAudioMuted=!remoteAudioMuted;
+$("remoteVideo").muted=remoteAudioMuted;
+$("toggleSpeaker").textContent=remoteAudioMuted?"◖×":"◖))";
+};
+
+$("callMore").onclick=()=>{
+$("callMiniMenu").hidden=!$("callMiniMenu").hidden;
+};
+
+$("callCloseMenu").onclick=()=>{
+$("callMiniMenu").hidden=true;
+};
+
+$("callCopyLink").onclick=async()=>{
+try{
+await navigator.clipboard.writeText(activeCallId||"");
+$("callCopyLink").textContent="Copied";
+}catch(e){
+$("callCopyLink").textContent="Unavailable";
+}
+};
+
+$("callExpand").onclick=async()=>{
+try{
+if(!document.fullscreenElement){
+await $("callArea").requestFullscreen();
+}else{
+await document.exitFullscreen();
+}
+}catch(e){}
+};
+
+$("callAdd").onclick=()=>{
+chatStatus("End the call before starting another conversation.");
+};
+
+$("switchCamera").onclick=async()=>{
+if(!localStream||!peerConnection)return;
+
+const oldTrack=localStream.getVideoTracks()[0];
+if(!oldTrack)return;
+
+currentFacingMode=currentFacingMode==="user"?"environment":"user";
+
+try{
+const stream=await navigator.mediaDevices.getUserMedia({
+video:{facingMode:{ideal:currentFacingMode}},
+audio:false
+});
+
+const nextTrack=stream.getVideoTracks()[0];
+const sender=peerConnection.getSenders().find(x=>x.track?.kind==="video");
+
+if(sender)await sender.replaceTrack(nextTrack);
+
+localStream.removeTrack(oldTrack);
+oldTrack.stop();
+localStream.addTrack(nextTrack);
+$("localVideo").srcObject=localStream;
+
+}catch(e){
+chatStatus("Could not switch camera: "+err(e));
+}
+};
+
+/* INCOMING CALLS */
+
+async function rejectCall(){
+if(!incomingCallData)return;
+const c=incomingCallData;
+incomingCallData=null;
+$("incomingCall").hidden=true;
+
+await updateDoc(doc(db,"calls",c.id),{
+status:"rejected"
+});
+}
+
+async function acceptCall(){
+if(!incomingCallData||activeCallId)return;
+
+const c=incomingCallData;
+
+try{
+activeCallId=c.id;
+callRole="callee";
+
+$("incomingCall").hidden=true;
+$("callArea").hidden=false;
+
+const video=c.offer.sdp.includes("m=video");
+
+localStream=await navigator.mediaDevices.getUserMedia({
+audio:true,
+video
+});
+
+$("localVideo").srcObject=localStream;
+$("localVideo").hidden=!video;
+$("remoteVideo").hidden=!video;
+
+createPC();
+
+await peerConnection.setRemoteDescription(
+new RTCSessionDescription(c.offer)
+);
+
+remoteDescriptionReady=true;
+await flushRemote();
+
+candidateWriteReady=true;
+listenCandidates("callerCandidates");
+
+const answer=await peerConnection.createAnswer();
+await peerConnection.setLocalDescription(answer);
+
+await updateDoc(doc(db,"calls",c.id),{
+status:"accepted",
+answer:{type:answer.type,sdp:answer.sdp}
+});
+
+incomingCallData=null;
+listenCallDoc();
+
+beginCallDisplay(c.callerName);
+callStatus("Connecting...");
+
+}catch(e){
+cleanupCall("Could not answer: "+err(e));
+}
+}
+
+$("acceptCall").onclick=acceptCall;
+$("rejectCall").onclick=rejectCall;
+
+function incomingListener(){
+if(stopIncomingCalls)stopIncomingCalls();
+
+stopIncomingCalls=onSnapshot(
+query(collection(db,"calls"),
+where("calleeUid","==",currentUser.uid)),
+async s=>{
+const d=s.docs.find(x=>x.data().status==="ringing");
+
+if(!d){
+$("incomingCall").hidden=true;
+incomingCallData=null;
+return;
+}
+
+if(activeCallId||incomingCallData?.id===d.id)return;
+
+incomingCallData={id:d.id,...d.data()};
+
+let name="AIN CHAT friend";
+
+try{
+const p=await getDoc(doc(db,"publicProfiles",incomingCallData.callerUid));
+if(p.exists())name=p.data().displayName||name;
+}catch(e){}
+
+incomingCallData.callerName=name;
+$("incomingCaller").textContent=name+" is calling you ❤️";
+$("incomingCall").hidden=false;
+},
+e=>console.error(e)
+);
+}
+
+/* ROOM PLACEHOLDER */
+
+document.querySelectorAll(".roomInfo").forEach(b=>{
+b.onclick=()=>alert(
+"AIN CHAT group voice rooms are not connected yet."
+);
+});
+
+/* LOGIN STATE */
+
+onAuthStateChanged(auth,async user=>{
+currentUser=user;
+
+if(user){
+$("loginScreen").hidden=true;
+$("appScreen").hidden=false;
+$("profileScreen").hidden=true;
+
+$("userEmail")?.textContent;
+$("profileName")?.textContent;
+
+incomingListener();
+
+try{
+await saveProfile(user);
+await refreshFriends();
+updateProfilePage();
+}catch(e){
+console.error(e);
+status("Some profile information could not load: "+err(e));
+}
+
+}else{
+if(activeCallId)cleanupCall("Signed out.");
+if(stopMessages)stopMessages();
+if(stopIncomingCalls)stopIncomingCalls();
+
+activeConversation=null;
+activeFriend=null;
+
+$("incomingCall").hidden=true;
+$("profileScreen").hidden=true;
+$("loginScreen").hidden=false;
+$("appScreen").hidden=true;
+}
+});
+
 </script>
 </body>
 </html>
